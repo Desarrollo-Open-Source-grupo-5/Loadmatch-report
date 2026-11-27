@@ -1,0 +1,47 @@
+<style>
+@page {
+  size: A4;
+  margin: 12mm;
+
+  @bottom-center {
+    content: counter(page);
+    font-family: Arial, sans-serif;
+    font-size: 9pt;
+    color: #333;
+  }
+}
+
+@media print {
+  html {
+    font-size: 10.5pt;
+  }
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .report-cover img {
+    width: auto;
+    max-height: 36mm;
+  }
+  .report-page-start {
+    break-before: page;
+  }
+  img {
+    max-width: 100%;
+    max-height: 220mm;
+    object-fit: contain;
+  }
+  table {
+    display: table;
+    width: 100%;
+    overflow: visible;
+  }
+  td, th {
+    overflow-wrap: anywhere;
+  }
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+</style>
