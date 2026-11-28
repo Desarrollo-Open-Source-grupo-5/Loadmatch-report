@@ -1507,65 +1507,74 @@ La participante mostró interés en utilizar LoadMatch, aunque consideró necesa
 
 ### 5.3.3. Evaluaciones según heurísticas
 
-Con el propósito de analizar la experiencia de usuario de LoadMatch, el equipo Cargo Link Labs realizó una evaluación de los principales hallazgos obtenidos durante las entrevistas de validación. Esta evaluación tomó como referencia los principios de **Usability, Information Architecture e Inclusive Design**, de acuerdo con el formato establecido en el Anexo D del enunciado del Trabajo Final.
+La evaluación se realizó el 28 de noviembre de 2026 sobre la Landing Page (rama `main` del repositorio `Loadmatch-landing-page`, publicada en GitHub Pages) y la Frontend Web Application (rama `main` del repositorio `Loadmatch-frontend-application`, commit `7ead7d8`), siguiendo el formato del Anexo D del enunciado. La versión publicada en Vercel todavía corresponde al Sprint 2 (selección de perfiles de demostración sin inicio de sesión); por ello, la Web Application se recorrió a partir del código de `main`, ejecutado con los datos de muestra del repositorio, y los problemas 2, 5 y 10 se comprobaron también en la versión publicada.
 
-Se analizaron las observaciones de los participantes de los segmentos **Shippers** y **Carriers**, prestando especial atención a la claridad de los formularios, la organización de la información, la visibilidad de los estados de las operaciones, la confianza y las condiciones de uso de la plataforma.
+Los problemas se identificaron a partir de dos fuentes: lo que los participantes manifestaron durante las entrevistas de validación registradas en la sección 5.3.2 y la inspección del equipo al recorrer las mismas tareas de los flujos definidos en la sección 5.3.1. Cada problema indica el producto y la pantalla donde ocurre, lo que observa el usuario y, cuando corresponde, la entrevista que lo respalda. Las capturas se tomaron con la interfaz en español; el recuadro rojo señala el elemento observado.
 
-Los problemas identificados fueron clasificados según su impacto potencial sobre la experiencia de usuario. Las severidades representan una valoración preliminar del equipo basada en los testimonios y deben contrastarse con la revisión de la interfaz.
+| Campo | Detalle |
+| :--- | :--- |
+| **CARRERA** | Ingeniería de Software |
+| **CURSO** | Desarrollo de Aplicaciones Open Source (1ASI0729) |
+| **SECCIÓN** | 7729 |
+| **PROFESOR** | Mori Paiva, Hugo Allan |
+| **AUDITOR** | CargoLink Labs |
+| **CLIENTE(S)** | Ronald Cortez, Víctor Miñope, participante del negocio de repostería (Jeanette, por confirmar) y Carmen Rosa Rojas |
+| **SITE O APP A EVALUAR** | LoadMatch: Landing Page ([GitHub Pages](https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/)) y Frontend Web Application ([loadmatch-frontend-application.vercel.app](https://loadmatch-frontend-application.vercel.app/)) |
 
-#### Datos generales de la evaluación
+*Tabla: Datos generales de la evaluación*
 
-| Campo                   | Descripción                                                                              |
-| ----------------------- | ---------------------------------------------------------------------------------------- |
-| Producto evaluado       | LoadMatch                                                                                |
-| Startup                 | Cargo Link Labs                                                                          |
-| Curso                   | Desarrollo de Aplicaciones Open Source                                                   |
-| Periodo académico       | 2026-2                                                                                   |
-| Equipo evaluador        | Cargo Link Labs                                                                          |
-| Segmentos evaluados     | Shippers y Carriers                                                                      |
-| Técnica empleada        | Análisis heurístico de los hallazgos de entrevistas de validación                        |
-| Participantes           | Ronald Cortez, Víctor Miñope, participante del negocio de repostería y Carmen Rosa Rojas |
-| Cantidad de entrevistas | 4                                                                                        |
+**Tareas a evaluar.** El alcance de esta evaluación incluye la revisión de las siguientes tareas:
 
-#### Tareas y escenarios considerados
+1. Comprender la propuesta de valor de LoadMatch en la Landing Page según el segmento (empresas o transportistas).
+2. Encontrar desde la Landing Page el acceso a la Web Application y crear una cuenta o iniciar sesión.
+3. Como empresa, iniciar sesión, revisar el dashboard y cambiar el idioma.
+4. Como empresa, publicar una solicitud de carga y consultarla en *Mis Cargas* y en su detalle.
+5. Como empresa, revisar el seguimiento de una carga y confirmar su recepción.
+6. Como transportista, buscar fletes disponibles, aplicar filtros, revisar el detalle de un flete y aceptarlo.
+7. Como transportista, consultar sus viajes y el estado de validación de sus documentos.
+8. Usar la Web Application desde una pantalla móvil.
 
-La evaluación tomó como referencia los siguientes escenarios de interacción con LoadMatch.
+**Tareas no incluidas.** No están incluidas en esta versión de la evaluación las siguientes tareas, porque aún no forman parte del producto o dependen de integraciones no disponibles:
 
-| N.º | Tarea o escenario                                               | Segmento | Aspecto evaluado                                   |
-| --- | --------------------------------------------------------------- | -------- | -------------------------------------------------- |
-| 1   | Iniciar sesión y explorar el dashboard                          | Shippers | Comprensión y navegación                           |
-| 2   | Consultar el historial y los detalles de las cargas             | Shippers | Arquitectura de información                        |
-| 3   | Completar y publicar una solicitud de transporte                | Shippers | Usabilidad de formularios                          |
-| 4   | Revisar la confirmación y el estado de una solicitud            | Shippers | Visibilidad del estado del sistema                 |
-| 5   | Consultar información del transportista y seguimiento del envío | Shippers | Información para tomar decisiones                  |
-| 6   | Utilizar la plataforma desde una pantalla móvil                 | Shippers | Diseño adaptable y accesibilidad                   |
-| 7   | Consultar oportunidades de carga y condiciones de contratación  | Carriers | Claridad de la información y facilidad de búsqueda |
+1. Recuperación de contraseña (US30).
+2. Pago real del servicio mediante PayPal o tarjeta.
+3. Validación automática de documentos con el MTC.
+4. Registro de incidencias y notificaciones, que solo operan con viajes creados en los Web Services.
+5. Gestión de vehículos del transportista desde la Web Application.
 
-Las primeras seis tareas fueron abordadas en las entrevistas del segmento Shippers mediante interacción directa o demostraciones guiadas. El último escenario fue considerado a partir de las necesidades descritas por Carmen Rosa Rojas, sin asumir que completó todas las tareas de forma autónoma.
+**Escala de severidad.** Los problemas se puntúan con la siguiente escala:
 
-#### Escala de severidad
+| Nivel | Descripción |
+| :---: | :--- |
+| 1 | Problema superficial: puede ser fácilmente superado por el usuario u ocurre con muy poca frecuencia. No necesita ser arreglado a no ser que exista disponibilidad de tiempo. |
+| 2 | Problema menor: puede ocurrir con mayor frecuencia o es un poco más difícil de superar para el usuario. Se le debe asignar una prioridad baja de cara al siguiente release. |
+| 3 | Problema mayor: ocurre frecuentemente o los usuarios no son capaces de resolverlo. Es importante corregirlo y se le debe asignar una prioridad alta. |
+| 4 | Problema muy grave: impide al usuario continuar con el uso de la herramienta. Es imperativo corregirlo antes del lanzamiento. |
 
-Para clasificar los problemas se utilizó la escala de severidad de cuatro niveles indicada en el Anexo D.
+*Tabla: Escala de severidad*
 
-| Severidad | Nivel                | Descripción                                                                                      |
-| --------- | -------------------- | ------------------------------------------------------------------------------------------------ |
-| 1         | Problema superficial | Inconveniente de bajo impacto que puede ser superado fácilmente.                                 |
-| 2         | Problema menor       | Dificultad que afecta parcialmente la experiencia y cuya corrección no resulta urgente.          |
-| 3         | Problema mayor       | Dificultad importante que puede comprometer tareas relevantes o generar confusión significativa. |
-| 4         | Problema muy grave   | Inconveniente crítico que impide continuar con una tarea esencial.                               |
+**Tabla resumen.** Cada fila describe qué observa el usuario y en qué pantalla.
 
-#### Tabla resumen de problemas identificados
+| # | Producto | Problema | Sev. | Heurística o principio violado |
+| :---: | :--- | :--- | :---: | :--- |
+| 1 | Landing Page y Web App | No existe un camino visible para crear una cuenta: los botones de la Landing Page llevan a la pantalla de perfiles de demostración y la pantalla de inicio de sesión no enlaza con el registro de empresa ni de transportista. | 4 | Information Architecture: Is it findable? |
+| 2 | Web App | En el detalle de un flete, el botón “Aceptar viaje · S/ 1,500.00” aparece deshabilitado y no explica por qué; el transportista no puede tomar ninguna carga. | 4 | Information Architecture: Is it usable? |
+| 3 | Web App | En el seguimiento de una carga entregada, el mensaje pide “Confirma la recepción para cerrar el servicio”, pero el botón “Confirmar recepción” está deshabilitado; las pantallas de pago y calificación no tienen acceso desde la interfaz. | 3 | Usability: Visibilidad del estado del sistema |
+| 4 | Web App | Los mensajes de error se dirigen al equipo de desarrollo (“Verifica que la API simulada esté en ejecución (npm run api)”) y, en *Mis Cargas*, el error aparece junto al mensaje “Aún no has publicado solicitudes de carga”. | 3 | Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores |
+| 5 | Web App | La pantalla de inicio muestra empresas y transportistas de demostración con su RUC y permite que un usuario que ya inició sesión entre como otra empresa; “Cambiar perfil” lleva a la pantalla de inicio de sesión sin cerrar la sesión. | 3 | Information Architecture: Is it credible? |
+| 6 | Web App | El formulario de publicación solo tiene un campo libre “Tipo de carga”; no permite indicar carga frágil o alimentos ni instrucciones de manipulación. | 3 | Usability: Coincidencia entre el sistema y el mundo real |
+| 7 | Web App | Si la página se recarga o se pierde la conexión, el formulario de publicación se vacía; no se guarda un borrador. | 3 | Usability: Prevención de errores |
+| 8 | Web App | El transportista solo ve el nombre y la calificación de la empresa antes de aceptar; no ve su RUC, si está verificada ni las condiciones de pago. La empresa tampoco ve si los documentos del transportista asignado están validados. | 3 | Information Architecture: Is it credible? |
+| 9 | Web App | En *Mis documentos*, la indicación “Qué hacer: sube el documento renovado” aparece junto a un botón “Subir archivo” deshabilitado. | 3 | Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores |
+| 10 | Web App y Landing Page | La Web Application siempre se abre en inglés y vuelve al inglés al recargar la página, aunque el usuario haya elegido español; la Landing Page también se abre en inglés. | 2 | Inclusive Design: Considera la situación |
+| 11 | Web App | Con la interfaz en español, los tipos de vehículo y de carga se muestran en inglés (“Van”, “Light truck”, “Medium truck”, “Pharmaceutical supplies”). | 2 | Usability: Consistencia y estándares |
+| 12 | Web App | El seguimiento muestra solo una línea de tiempo de estados; no hay mapa, ubicación de la unidad ni hora estimada de llegada. | 2 | Usability: Visibilidad del estado del sistema |
+| 13 | Web App y Landing Page | La Web Application no ofrece ayuda, guía inicial ni canal de soporte; en la Landing Page el formulario de contacto es de demostración y los datos de contacto se declaran ilustrativos. | 2 | Usability: Ayuda y documentación |
+| 14 | Web App | En pantallas móviles, “Cambiar perfil”, “Cerrar sesión” y “Acerca de” se muestran como íconos contiguos sin texto. | 2 | Usability: Reconocer antes que recordar |
+| 15 | Landing Page | La página promete funciones que la Web Application no ofrece: comparar transportistas, trazabilidad en tiempo real, foto del conductor, historial de incidencias y reseñas verificadas. | 2 | Information Architecture: Is it credible? |
+| 16 | Landing Page | La sección “Conoce LoadMatch” muestra “Video disponible próximamente” en lugar de los videos About-the-Product y About-the-Team. | 1 | Information Architecture: Is it usable? |
 
-| N.º | Problema identificado                                                                         | Principio evaluado                                                          | Severidad |
-| --- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
-| 1   | Clasificación insuficiente para comunicar las condiciones de transporte de mercancía delicada | Usability — Correspondencia entre el sistema y el mundo real                | 3         |
-| 2   | Información de seguimiento insuficiente para visualizar el recorrido de una carga             | Information Architecture — Visibilidad y claridad de la información         | 2         |
-| 3   | Ausencia de orientación inicial y acceso poco evidente a canales de ayuda                     | Usability — Ayuda y documentación                                           | 2         |
-| 4   | Falta de mecanismos evidentes para conservar formularios ante interrupciones de conexión      | Usability — Prevención de errores y recuperación                            | 3         |
-| 5   | Necesidad de ampliar la información de verificación y confianza entre Shippers y Carriers     | Information Architecture — Información relevante para la toma de decisiones | 3         |
-| 6   | Presencia de etiquetas en inglés durante flujos utilizados por usuarios hispanohablantes      | Inclusive Design — Claridad y comprensión del lenguaje                      | 2         |
-
-Las severidades se asignaron considerando la importancia de cada problema para los procesos logísticos. No se identificó evidencia suficiente para clasificar alguno de los hallazgos como problema crítico de nivel 4.
+*Tabla: Resumen de problemas identificados en la evaluación heurística*
 
 ---
 
