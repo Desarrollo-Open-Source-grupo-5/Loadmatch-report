@@ -1630,34 +1630,23 @@ Los problemas se identificaron a partir de dos fuentes: lo que los participantes
 
 ---
 
-#### Problema N.º 3: Orientación inicial y canales de ayuda poco evidentes
+#### PROBLEMA #3: La empresa no puede cerrar el servicio
 
-**Principio evaluado:** Usability — Ayuda y documentación.
+**Severidad:** 3
 
-**Severidad:** 2 — Problema menor.
+**Heurística violada:** Usability: Visibilidad del estado del sistema
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, seguimiento de una carga entregada (rol empresa).
 
-Durante la primera entrevista, Ronald Cortez consideró que la interfaz de LoadMatch era intuitiva y que las principales opciones resultaban fáciles de identificar. No obstante, recomendó incorporar un recorrido introductorio que explique las funciones disponibles.
+**Problema:** cuando el transportista reporta la entrega, el seguimiento muestra “El transportista reportó la entrega. Confirma la recepción para cerrar el servicio”, pero el botón “Confirmar recepción” está deshabilitado. La carga queda en estado *Entregado* y el paso *Completado* permanece pendiente. Las pantallas de pago (`/shipper/payments/:tripId`) y de calificación existen, pero ningún enlace lleva a ellas; además, el pago pide escribir a mano el monto y un “Token de orden de pago”, un dato que el usuario no conoce.
 
-También mencionó que no identificó un apartado de contacto o soporte mediante el cual pudiera solicitar asistencia ante dificultades durante una operación.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p02_confirm.png" alt="Mensaje de entrega con botón Confirmar recepción deshabilitado" width="800">
+  <p>
+    <strong>Recomendación:</strong> habilitar la confirmación con el endpoint <code>POST /api/v1/trips/{tripId}/delivery-confirmation</code> y, tras confirmar, llevar al pago con el monto precargado y luego a la calificación del transportista. El token de PayPal debe obtenerse del flujo de la pasarela, no pedirse al usuario.
+  </p>
+</div>
 
-Estas observaciones muestran una oportunidad para mejorar el acompañamiento de nuevos usuarios y hacer más accesibles los canales de atención.
-
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **03:21–03:49**: propone un recorrido de primeros pasos con ventanas informativas.
-- Ronald Cortez, aproximadamente **11:23–11:36**: indica que no encontró una sección de contacto o ayuda al cliente.
-
-**Recomendación:**
-
-Implementar una guía introductoria opcional para los usuarios nuevos, que explique las funciones principales del dashboard, la publicación de cargas y la consulta de operaciones.
-
-Además, incorporar un acceso visible a soporte o ayuda, con información sobre los canales de comunicación disponibles.
-
-**Resultado esperado:**
-
-Facilitar la adaptación de nuevos usuarios y reducir las dificultades para encontrar asistencia cuando se presente una consulta o un inconveniente.
 
 ---
 
