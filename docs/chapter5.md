@@ -1990,32 +1990,46 @@ Además, la versión publicada en Vercel todavía corresponde al Sprint 2, por l
 
 ## 5.4. Video About-the-Product
 
-Como parte de las actividades de presentación y difusión del producto, el equipo **Cargo Link Labs** elaboró el video _About-the-Product_ de **LoadMatch**, con el objetivo de presentar la propuesta de valor, las funcionalidades principales y los beneficios de la plataforma para sus segmentos objetivo.
+Como parte de la presentación y difusión del producto, el equipo de **CargoLink Labs** elaboró el video *About-the-Product* de **LoadMatch**. El video presenta la propuesta de valor, las funcionalidades principales y los beneficios de la plataforma para sus dos segmentos objetivo:
 
-LoadMatch es una solución digital que conecta a los **Shippers**, personas y empresas que necesitan transportar mercancías, con los **Carriers**, transportistas que buscan oportunidades para ofrecer sus servicios de transporte de carga.
+- **Shippers:** personas y empresas que necesitan transportar mercancías y buscan un transportista confiable sin contar con flota propia.
+- **Carriers:** transportistas independientes y pequeñas flotas que buscan cargas compatibles con su unidad para reducir los viajes en vacío.
 
-El video promocional presenta la solución y sus principales funcionalidades mediante un recorrido por la aplicación web, incluyendo la publicación de solicitudes de carga, la consulta de operaciones y la gestión del transporte.
+El video combina la explicación del problema que resuelve LoadMatch con un recorrido por la aplicación web, en el que se muestran la publicación de solicitudes de carga, la consulta de operaciones y el seguimiento del transporte.
 
-### Video About-the-Product de LoadMatch
+<div align="center">
 
-| Campo            | Información                                                                                                                                                                                                                                                                                                                               |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Título           | LoadMatch — About the Product                                                                                                                                                                                                                                                                                                             |
-| Startup          | Cargo Link Labs                                                                                                                                                                                                                                                                                                                           |
-| Producto         | LoadMatch                                                                                                                                                                                                                                                                                                                                 |
-| Duración         | 3 minutos y 8 segundos                                                                                                                                                                                                                                                                                                                    |
-| Publicación      | YouTube y Microsoft Stream                                                                                                                                                                                                                                                                                                                |
-| YouTube          | [Ver video](https://youtu.be/SqLulXvf-64)                                                                                                                                                                                                                                                                                                 |
-| Microsoft Stream | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQAbXg4pk9VMR7BhMRjlDivvAX8lw_XnXH-JxP_goUCjSF0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=EvrPE2) |
+| Campo | Información |
+| :--- | :--- |
+| **Título** | LoadMatch — About the Product |
+| **Startup** | CargoLink Labs |
+| **Producto** | LoadMatch |
+| **Duración** | 3 min 8 s |
+| **Plataformas de publicación** | YouTube y Microsoft Stream |
+| **Enlace en YouTube** | [Ver video en YouTube](https://youtu.be/SqLulXvf-64) |
+| **Enlace en Microsoft Stream** | [Ver video en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQAbXg4pk9VMR7BhMRjlDivvAX8lw_XnXH-JxP_goUCjSF0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=EvrPE2) |
 
-**Evidencia audiovisual:**
+</div>
 
-[![LoadMatch — About the Product](https://img.youtube.com/vi/SqLulXvf-64/hqdefault.jpg)](https://youtu.be/SqLulXvf-64)
+<p align="center">
+  <em>Tabla: Ficha técnica del video About-the-Product</em>
+</p>
 
-**Descripción del contenido:**
+<div align="center">
+  <a href="https://youtu.be/SqLulXvf-64">
+    <img src="https://img.youtube.com/vi/SqLulXvf-64/hqdefault.jpg" alt="Miniatura del video LoadMatch — About the Product" width="560">
+  </a>
+  <p><em>Figura: Video About-the-Product de LoadMatch (clic en la imagen para reproducirlo en YouTube)</em></p>
+</div>
 
-El material audiovisual presenta la propuesta de valor de LoadMatch, una plataforma diseñada para facilitar la conexión entre quienes necesitan transportar mercancías y quienes ofrecen servicios de transporte.
+### Descripción del contenido
 
-A través de la demostración de las interfaces, se expone cómo los usuarios pueden acceder a las funcionalidades principales de la aplicación, registrar solicitudes de transporte, consultar cargas y visualizar información relacionada con el estado de las operaciones.
+**Problema y propuesta de valor.** El video parte de la dificultad que enfrentan las empresas y los emprendedores para encontrar transporte de carga confiable y de la capacidad ociosa de los transportistas que viajan sin carga. A partir de ello, presenta a LoadMatch como una plataforma que reúne en un solo lugar la oferta y la demanda de transporte.
 
-El video busca transmitir los beneficios de centralizar estos procesos en una única plataforma digital, facilitando la comunicación, la organización y la gestión de servicios logísticos.
+**Recorrido por la aplicación.** Mediante la demostración de las interfaces, se muestra cómo los usuarios acceden a las funcionalidades principales: registrar solicitudes de transporte, consultar sus cargas por estado y revisar la información de cada operación.
+
+**Beneficios.** El video destaca las ventajas de centralizar estos procesos en una única plataforma digital: menos tiempo para conseguir un transportista, información ordenada de cada servicio y una comunicación más clara entre empresas y transportistas.
+
+### Relación con el desarrollo del producto
+
+El video complementa la Landing Page (sección 5.2) y las entrevistas de validación (sección 5.3), porque permite a un visitante comprender en pocos minutos qué ofrece LoadMatch antes de crear una cuenta. Una vez publicado, el video debe insertarse en la sección "Conoce LoadMatch" de la Landing Page, en lugar del aviso "Video disponible próximamente" señalado en el problema 16 de la evaluación heurística.
