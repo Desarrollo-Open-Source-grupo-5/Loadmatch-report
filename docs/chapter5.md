@@ -1925,40 +1925,68 @@ Las recomendaciones de severidad 4 (problemas 1 y 2) deben resolverse antes del 
 
 ---
 
-#### Resultados generales de la evaluación
+**Resultados generales de la evaluación**
 
-La evaluación de los hallazgos permitió identificar seis oportunidades de mejora relacionadas con la experiencia de usuario de LoadMatch.
+La evaluación heurística de la Landing Page y de la Frontend Web Application identificó dieciséis problemas de usabilidad, arquitectura de información y diseño inclusivo en LoadMatch. Seis provienen de necesidades expresadas en las entrevistas de validación; los diez restantes se detectaron al recorrer las mismas tareas sobre la rama `main` de los repositorios.
 
-De acuerdo con las severidades propuestas, tres hallazgos corresponden a problemas mayores y tres a problemas menores.
+De acuerdo con la escala de severidad, dos hallazgos corresponden a problemas muy graves, siete a problemas mayores, seis a problemas menores y uno a un problema superficial.
 
-| Severidad       | Cantidad de hallazgos |
-| --------------- | --------------------: |
-| 1 — Superficial |                     0 |
-| 2 — Menor       |                     3 |
-| 3 — Mayor       |                     3 |
-| 4 — Muy grave   |                     0 |
-| **Total**       |                 **6** |
+<div align="center">
 
-Las oportunidades de mayor prioridad están relacionadas con la comunicación de condiciones especiales de transporte, la recuperación de información ante interrupciones y la transparencia de los datos necesarios para contratar servicios de carga.
+| Severidad | Cantidad de hallazgos |
+| :--- | :---: |
+| 1 — Superficial | 1 |
+| 2 — Menor | 6 |
+| 3 — Mayor | 7 |
+| 4 — Muy grave | 2 |
+| **Total** | **16** |
 
-Asimismo, se identificaron oportunidades de mejora en la visualización del seguimiento, la orientación inicial y la consistencia del idioma de la interfaz.
+</div>
 
-#### Conclusiones y recomendaciones
+<p align="center">
+  <em>Tabla: Cantidad de hallazgos por severidad</em>
+</p>
 
-Las entrevistas de validación muestran que LoadMatch cuenta con elementos valorados positivamente por los participantes, como la organización de la interfaz, la facilidad para localizar las principales funcionalidades, el proceso de publicación de cargas y la adaptación a pantallas móviles.
+Por producto, trece hallazgos afectan a la Web Application y cinco a la Landing Page; los problemas 1, 10 y 13 se presentan en ambos productos.
 
-Ronald Cortez y Víctor Miñope pudieron completar las actividades de publicación de cargas durante sus respectivas sesiones y expresaron una disposición favorable hacia el uso de la plataforma.
+<div align="center">
 
-Sin embargo, también se identificaron necesidades que deben considerarse durante futuras iteraciones del producto:
+| Heurística o principio | Hallazgos |
+| :--- | :---: |
+| Usability (Nielsen) | 10 |
+| Information Architecture | 5 |
+| Inclusive Design | 1 |
 
-1. Mejorar la descripción de mercancías y condiciones especiales de transporte.
-2. Fortalecer la información de seguimiento disponible para los Shippers.
-3. Facilitar el acceso a orientación y canales de soporte.
-4. Evaluar mecanismos de recuperación de datos ante problemas de conectividad.
-5. Ampliar la información de verificación y confianza entre usuarios.
-6. Mantener una experiencia consistente y accesible en español.
+</div>
 
-En conjunto, estos resultados proporcionan información útil para la planificación de mejoras del producto. Los hallazgos deberán complementarse con capturas de pantalla de las interfaces evaluadas y pruebas específicas cuando corresponda, especialmente en aquellos casos en que los participantes expresaron necesidades sin comprobar directamente un fallo funcional.
+<p align="center">
+  <em>Tabla: Cantidad de hallazgos por tipo de heurística</em>
+</p>
+
+Los hallazgos de mayor prioridad impiden completar el ciclo principal del servicio: un nuevo usuario no encuentra cómo crear su cuenta, el transportista no puede aceptar un flete y la empresa no puede confirmar la recepción para pasar al pago y a la calificación. En el mismo nivel de prioridad se encuentran los mensajes de error redactados para el equipo de desarrollo, la pantalla de perfiles de demostración que permite entrar como otra empresa, la falta de opciones para describir mercancía delicada, la pérdida de datos al recargar el formulario, la escasa información de verificación entre empresas y transportistas y el botón deshabilitado para subir documentos renovados.
+
+Asimismo, se identificaron oportunidades de mejora en la consistencia del idioma español, la visualización del seguimiento en un mapa, el acceso a ayuda y soporte, la claridad de la barra superior en pantallas móviles y la coherencia entre lo que promete la Landing Page y lo que ofrece la aplicación.
+
+**Conclusiones y recomendaciones**
+
+Las entrevistas de validación y la inspección muestran que LoadMatch cuenta con elementos valorados positivamente: una interfaz ordenada y minimalista, menús fáciles de identificar, un formulario de publicación que resume los campos pendientes y valida el peso y la fecha de recojo, estados de carga comprensibles y una adaptación correcta a pantallas móviles. Ronald Cortez y Víctor Miñope completaron la publicación de una carga y expresaron una disposición favorable hacia el uso de la plataforma, con calificaciones de 5 y 4 sobre 5, respectivamente.
+
+Sin embargo, el producto aún no permite completar de principio a fin el servicio que promete. Se recomienda atender las mejoras en el siguiente orden:
+
+1. Habilitar el registro desde la Landing Page y la pantalla de inicio de sesión (problema 1).
+2. Habilitar la aceptación de fletes y la confirmación de recepción, y enlazar el pago y la calificación (problemas 2 y 3).
+3. Retirar la selección de perfiles de demostración y validar que el perfil activo pertenezca al usuario autenticado (problema 5).
+4. Reescribir los mensajes de error en lenguaje sencillo y ofrecer la opción de reintentar (problema 4).
+5. Incorporar categorías de carga, instrucciones de manipulación y guardado automático de borradores (problemas 6 y 7).
+6. Ampliar la información de verificación, pago y comisión entre empresas y transportistas, y habilitar la carga de documentos (problemas 8 y 9).
+7. Mantener la interfaz y los datos en español de forma consistente (problemas 10 y 11).
+8. Agregar el mapa de seguimiento, la ayuda y un canal de soporte real, y ajustar la barra móvil y los textos de la Landing Page (problemas 12 a 16).
+
+Además, la versión publicada en Vercel todavía corresponde al Sprint 2, por lo que debe desplegarse nuevamente la rama `main` antes de las próximas sesiones de validación. Una vez corregidos los problemas de severidad 4 y 3, se recomienda repetir las tareas de la sección 5.3.1 con los mismos segmentos, para comprobar con usuarios reales que el ciclo de publicación, aceptación, entrega, pago y calificación se completa sin bloqueos.
+
+
+
+---
 
 ## 5.4. Video About-the-Product
 
