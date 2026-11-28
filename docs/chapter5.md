@@ -1611,32 +1611,22 @@ Los problemas se identificaron a partir de dos fuentes: lo que los participantes
 
 ---
 
-#### Problema N.º 2: Información limitada sobre el recorrido de las cargas
+#### PROBLEMA #2: El transportista no puede aceptar un flete
 
-**Principio evaluado:** Information Architecture — Visibilidad y claridad de la información.
+**Severidad:** 4
 
-**Severidad:** 2 — Problema menor.
+**Heurística violada:** Information Architecture: Is it usable?
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, detalle de un flete disponible (rol transportista).
 
-Los participantes Ronald Cortez y Víctor Miñope valoraron positivamente los estados y detalles de las operaciones presentados por LoadMatch. Sin embargo, ambos expresaron interés en conocer con mayor precisión el recorrido de sus mercancías.
+**Problema:** el detalle del flete presenta el botón principal “Aceptar viaje · S/ 1,500.00”, pero está deshabilitado y no hay ningún texto que explique el motivo ni qué debe hacer el transportista. Aceptar una carga es la tarea central del segmento Carriers (flujo 5 de la sección 5.3.1); Carmen Rosa Rojas (entrevista 4) indicó que esperaría recibir una confirmación clara al aceptar un servicio. En la versión publicada en Vercel, el detalle del flete ni siquiera muestra el botón.
 
-Ronald destacó que sería útil visualizar una ruta interactiva, mientras que Víctor manifestó que conocer la ubicación y el tiempo estimado de llegada le proporcionaría mayor tranquilidad durante el traslado.
-
-Aunque la plataforma ofrece información sobre los estados de los envíos, la incorporación de una representación geográfica permitiría complementar la información disponible.
-
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **10:55–11:13**: recomienda representar la ruta mediante un mapa interactivo.
-- Víctor Miñope, aproximadamente **18:52–19:14**: solicita información sobre la ubicación de la carga y su tiempo estimado de llegada.
-
-**Recomendación:**
-
-Evaluar la incorporación de un mapa interactivo que permita representar el recorrido de las cargas y, cuando los datos estén disponibles, mostrar su ubicación y tiempo estimado de llegada.
-
-**Resultado esperado:**
-
-Mejorar la comprensión del progreso de las operaciones y facilitar que los Shippers consulten la información de sus envíos desde una única interfaz.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p01_accept.png" alt="Botón Aceptar viaje deshabilitado" width="800">
+  <p>
+    <strong>Recomendación:</strong> habilitar la aceptación conectando el botón con el endpoint <code>POST /api/v1/trips</code> y, cuando el transportista no pueda aceptar (por ejemplo, por un documento vencido o un vehículo incompatible), mostrar el motivo junto al botón.
+  </p>
+</div>
 
 ---
 
