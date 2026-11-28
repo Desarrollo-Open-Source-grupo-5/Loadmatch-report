@@ -1521,7 +1521,9 @@ Los problemas se identificaron a partir de dos fuentes: lo que los participantes
 | **CLIENTE(S)** | Ronald Cortez, Víctor Miñope, participante del negocio de repostería (Jeanette, por confirmar) y Carmen Rosa Rojas |
 | **SITE O APP A EVALUAR** | LoadMatch: Landing Page ([GitHub Pages](https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/)) y Frontend Web Application ([loadmatch-frontend-application.vercel.app](https://loadmatch-frontend-application.vercel.app/)) |
 
-*Tabla: Datos generales de la evaluación*
+<p align="center">
+  <em>Tabla: Datos generales de la evaluación</em>
+</p>
 
 **Tareas a evaluar.** El alcance de esta evaluación incluye la revisión de las siguientes tareas:
 
@@ -1551,7 +1553,10 @@ Los problemas se identificaron a partir de dos fuentes: lo que los participantes
 | 3 | Problema mayor: ocurre frecuentemente o los usuarios no son capaces de resolverlo. Es importante corregirlo y se le debe asignar una prioridad alta. |
 | 4 | Problema muy grave: impide al usuario continuar con el uso de la herramienta. Es imperativo corregirlo antes del lanzamiento. |
 
-*Tabla: Escala de severidad*
+<p align="center">
+  <em>Tabla: Escala de severidad</em>
+</p>
+
 
 **Tabla resumen.** Cada fila describe qué observa el usuario y en qué pantalla.
 
@@ -1574,35 +1579,35 @@ Los problemas se identificaron a partir de dos fuentes: lo que los participantes
 | 15 | Landing Page | La página promete funciones que la Web Application no ofrece: comparar transportistas, trazabilidad en tiempo real, foto del conductor, historial de incidencias y reseñas verificadas. | 2 | Information Architecture: Is it credible? |
 | 16 | Landing Page | La sección “Conoce LoadMatch” muestra “Video disponible próximamente” en lugar de los videos About-the-Product y About-the-Team. | 1 | Information Architecture: Is it usable? |
 
-*Tabla: Resumen de problemas identificados en la evaluación heurística*
+<p align="center">
+  <em>Tabla: Resumen de problemas identificados en la evaluación heurística</em>
+</p>
+
+
+**Descripción de problemas.**
 
 ---
 
-#### Problema N.º 1: Clasificación insuficiente para mercancía delicada
+#### PROBLEMA #1: No existe un camino visible para crear una cuenta
 
-**Principio evaluado:** Usability — Correspondencia entre el sistema y el mundo real.
+**Severidad:** 4
 
-**Severidad:** 3 — Problema mayor.
+**Heurística violada:** Information Architecture: Is it findable?
 
-**Descripción del problema:**
+**Producto y pantalla:** Landing Page (encabezado, sección principal y cierre) y Web Application (pantalla de inicio de sesión).
 
-Durante la tercera entrevista del segmento Shippers, la participante dedicada a la repostería explicó que necesita transportar tortas y productos que requieren condiciones especiales de manipulación.
+**Problema:** los ocho botones de acción de la Landing Page (“Iniciar sesión”, “Necesito transportar carga” y “Soy transportista”) llevan a `/home`, que es la selección de perfiles de demostración. En la Web Application, la pantalla de inicio de sesión solo muestra el correo, la contraseña y el botón “Iniciar sesión”. Las vistas de registro de empresa y de transportista existen (`/register/shipper` y `/register/carrier`), pero ninguna pantalla enlaza con ellas, por lo que una empresa o un transportista que llega desde la Landing Page no puede crear su cuenta. En las entrevistas, los participantes usaron cuentas preparadas por el equipo, por lo que no llegaron a enfrentar este paso.
 
-Al revisar el formulario de publicación de cargas, manifestó que las categorías generales no expresaban adecuadamente las particularidades de su mercancía. Por ejemplo, necesitaba indicar que determinados productos son frágiles, no deben apilarse y deben mantenerse en posición horizontal durante el transporte.
 
-Esta limitación podría generar que un transportista acepte una solicitud sin conocer todas las condiciones necesarias para preservar la mercancía.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p03_landing.png" alt="Botones de acción de la Landing Page señalados" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p03_signin.png" alt="Pantalla de inicio de sesión sin enlace de registro" width="800">
+  <p>
+    <strong>Recomendación:</strong> dirigir “Iniciar sesión” a <code>/sign-in</code>, “Necesito transportar carga” a <code>/register/shipper</code> y “Soy transportista” a <code>/register/carrier</code>, y agregar en la pantalla de inicio de sesión los enlaces “Registrar mi empresa” y “Registrarme como transportista”.
+  </p>
+</div>
 
-**Evidencia de validación:**
-
-En la grabación de la tercera entrevista, aproximadamente entre los minutos **06:30 y 08:42**, la participante propone incluir categorías como carga frágil y alimentos delicados, junto con instrucciones específicas de manipulación.
-
-**Recomendación:**
-
-Ampliar las opciones del formulario de publicación de cargas para incorporar categorías específicas, como "Carga frágil" y "Alimentos". Asimismo, incluir un campo de instrucciones especiales que permita comunicar las restricciones de manipulación y transporte.
-
-**Resultado esperado:**
-
-Reducir la ambigüedad en las solicitudes y permitir que los transportistas evalúen si cuentan con las condiciones necesarias para trasladar la mercancía de forma adecuada.
 
 ---
 
