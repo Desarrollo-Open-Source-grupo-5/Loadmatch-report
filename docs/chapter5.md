@@ -1650,105 +1650,110 @@ Los problemas se identificaron a partir de dos fuentes: lo que los participantes
 
 ---
 
-#### Problema N.º 4: Recuperación de datos ante interrupciones de conexión
+#### PROBLEMA #4: Los mensajes de error no están escritos para el usuario
 
-**Principio evaluado:** Usability — Prevención de errores y recuperación.
+**Severidad:** 3
 
-**Severidad:** 3 — Problema mayor.
+**Heurística violada:** Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, inicio de sesión y *Mis Cargas*.
 
-Durante las entrevistas del segmento Shippers, los participantes manifestaron su preocupación por la posibilidad de perder la información ingresada en el formulario de publicación de cargas si se interrumpe la conexión a internet.
+**Problema:** cuando los servicios no responden (por ejemplo, mientras el plan gratuito de Render reactiva la API), el inicio de sesión muestra “La plataforma LoadMatch no está disponible. Verifica que el backend esté en ejecución e inténtalo de nuevo” y las listas muestran “Verifica que la API simulada esté en ejecución (npm run api)”. Son instrucciones para el equipo de desarrollo, no para una empresa o un transportista. En *Mis Cargas*, además, el error aparece junto a “0 solicitudes” y al mensaje “Aún no has publicado solicitudes de carga”, por lo que el usuario puede creer que perdió sus publicaciones. Víctor Miñope (entrevista 2) y la participante de repostería (entrevista 3) pidieron mensajes de error comprensibles.
 
-Ronald y Víctor señalaron que esperan recuperar los datos cuando vuelva la conexión. La participante dedicada a la repostería también consideró importante conservar los formularios y mostrar mensajes comprensibles ante errores de comunicación.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p05_list_error.png" alt="Mis Cargas con mensaje técnico y estado vacío a la vez" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p05_signin_error.png" alt="Mensaje técnico al iniciar sesión" width="800">
+  <p>
+    <strong>Recomendación:</strong> reemplazar los textos por mensajes en lenguaje sencillo, por ejemplo “No pudimos conectarnos con LoadMatch. Tus datos están guardados; vuelve a intentarlo en unos segundos”, ofrecer un botón “Reintentar” y ocultar el estado vacío y los contadores en cero mientras exista un error de carga.
+  </p>
+</div>
 
-La falta de mecanismos de recuperación, en caso de confirmarse mediante pruebas técnicas, podría obligar a los usuarios a repetir el ingreso de información y generar frustración durante el registro de solicitudes.
-
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **08:08–08:32**: recomienda conservar la información como borrador.
-- Víctor Miñope, aproximadamente **15:08–15:32**: espera recuperar los datos ingresados tras una interrupción.
-- Tercera entrevista Shippers, aproximadamente **18:32–19:02**: propone guardar borradores automáticamente.
-
-**Recomendación:**
-
-Implementar un mecanismo de guardado temporal o recuperación de borradores durante el registro de solicitudes.
-
-Cuando ocurra una interrupción, mostrar un mensaje claro sobre el estado de la conexión y ofrecer la posibilidad de reintentar la operación sin perder la información disponible.
-
-**Resultado esperado:**
-
-Disminuir la pérdida de datos, evitar tareas repetitivas y mejorar la continuidad de las operaciones ante problemas de conectividad.
-
-**Nota de validación:** las entrevistas muestran una necesidad de recuperación de datos; no documentan una prueba técnica en la que se haya comprobado que LoadMatch pierde información.
 
 ---
 
-#### Problema N.º 5: Información de verificación y confianza entre usuarios
+#### PROBLEMA #5: La pantalla de perfiles de demostración permite entrar como otra empresa
 
-**Principio evaluado:** Information Architecture — Información relevante para la toma de decisiones.
+**Severidad:** 3
 
-**Severidad:** 3 — Problema mayor.
+**Heurística violada:** Information Architecture: Is it credible?
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, pantalla de inicio (`/home`) y botón “Cambiar perfil”.
 
-Los participantes de ambos segmentos consideraron que la confianza es un factor determinante para contratar servicios de transporte mediante una plataforma digital.
+**Problema:** la pantalla de inicio, heredada del Sprint 2, sigue disponible y lista cuatro empresas con su RUC y tres transportistas. En la prueba, con la sesión iniciada como *Distribuidora Andina S.A.C.*, bastó con pulsar *Ferretería Industrial Sur E.I.R.L.* para ver su dashboard y sus cargas. Además, “Cambiar perfil” lleva a la pantalla de inicio de sesión sin cerrar la sesión. Para usuarios que, como Carmen Rosa Rojas (entrevista 4) y la participante de repostería (entrevista 3), condicionan su confianza a la protección de sus datos comerciales, ver datos de otras empresas resta credibilidad a la plataforma.
 
-Ronald Cortez señaló que sería importante disponer de indicadores que permitan reconocer a transportistas verificados y consultar sus calificaciones. Víctor Miñope mostró interés en acceder al historial y los antecedentes de los conductores.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p04_home.png" alt="Pantalla de inicio con empresas de demostración y su RUC" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p04_impersonate.png" alt="Dashboard de otra empresa abierto desde la pantalla de inicio" width="800">
+  <p>
+    <strong>Recomendación:</strong> retirar la selección de perfiles de la versión publicada, redirigir <code>/home</code> al dashboard del rol de la sesión y validar que el perfil activo pertenezca al usuario autenticado. Quitar “Cambiar perfil” mientras cada cuenta tenga un único perfil.
+  </p>
+</div>
 
-Por su parte, Carmen Rosa Rojas explicó que necesita comprobar que las empresas contratantes son confiables, conocer las condiciones de pago y disponer de mecanismos de atención ante posibles incumplimientos.
-
-Estas observaciones indican que la información de reputación y verificación debe ser clara, accesible y suficiente para respaldar la toma de decisiones.
-
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **09:24–09:59**: solicita indicadores de verificación y calificación de transportistas.
-- Víctor Miñope, aproximadamente **17:01–17:45**: recomienda ampliar la información disponible en los perfiles de conductores.
-- Carmen Rosa Rojas: destaca la verificación de empresas, la transparencia de las condiciones comerciales y el soporte ante conflictos.
-
-**Recomendación:**
-
-Fortalecer la presentación de la información de verificación de los usuarios, distinguiendo claramente los datos comprobados de los proporcionados por cada participante.
-
-Facilitar el acceso al historial de servicios, calificaciones y condiciones comerciales relevantes. Asimismo, presentar de forma comprensible las políticas de privacidad y los canales de soporte disponibles.
-
-**Resultado esperado:**
-
-Incrementar la transparencia de las operaciones y ayudar a Shippers y Carriers a evaluar mejor las condiciones y riesgos antes de concretar un servicio.
 
 ---
 
-#### Problema N.º 6: Consistencia del idioma en la interfaz
+#### PROBLEMA #6: El formulario no permite describir mercancía delicada
 
-**Principio evaluado:** Inclusive Design — Claridad y comprensión del lenguaje.
+**Severidad:** 3
 
-**Severidad:** 2 — Problema menor.
+**Heurística violada:** Usability: Coincidencia entre el sistema y el mundo real
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, *Publicar Carga*, sección “Carga y vehículo”.
 
-Durante algunas sesiones se observaron etiquetas de navegación y acciones en inglés, como "My Loads", "View Details" y "Publish Load", utilizadas por participantes hispanohablantes.
+**Problema:** la sección pide tipo de vehículo, un campo libre “Tipo de carga”, peso y dimensiones. No existen categorías como carga frágil o alimentos ni un campo para instrucciones de manipulación. La participante de repostería (entrevista 3, aproximadamente 06:30–08:42) explicó que necesita indicar que sus tortas no deben apilarse y deben mantenerse en posición horizontal; con el formulario actual, el transportista puede aceptar la carga sin conocer esas condiciones.
 
-En la tercera entrevista del segmento Shippers, el entrevistador también mostró un cambio del idioma de la interfaz al español durante la demostración.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p06_cargo.png" alt="Campo libre Tipo de carga en el formulario de publicación" width="800">
+  <p>
+    <strong>Recomendación:</strong> reemplazar el campo libre por una lista de categorías (general, frágil, alimentos, refrigerada, peligrosa) con opciones de manipulación (“No apilar”, “Mantener horizontal”) y un campo de instrucciones especiales que se muestre en el detalle del flete.
+  </p>
+</div>
 
-Aunque los participantes lograron comprender los flujos presentados, la presencia de etiquetas en inglés puede representar una barrera para usuarios que no dominan ese idioma, especialmente en procesos que requieren interpretar información operativa.
 
-**Evidencia de validación:**
 
-- Ronald Cortez, aproximadamente **03:49–04:26**: navegación mediante etiquetas como "View Details" y "Publish Load".
-- Víctor Miñope, aproximadamente **04:55–06:18**: navegación mediante "My Loads", "View Details" y "Publish Load".
-- Tercera entrevista Shippers, aproximadamente **14:31–14:44**: cambio del idioma de la interfaz al español.
+---
 
-<!-- Pendiente: captura de la interfaz con las etiquetas mencionadas. -->
+#### PROBLEMA #7: Los datos del formulario se pierden al recargar
 
-**Recomendación:**
+**Severidad:** 3
 
-Verificar la consistencia de las traducciones y ofrecer una experiencia completamente comprensible en español.
+**Heurística violada:** Usability: Prevención de errores
 
-También se recomienda conservar la preferencia de idioma del usuario y utilizar etiquetas claras en las acciones principales.
+**Producto y pantalla:** Web Application, *Publicar Carga*.
 
-**Resultado esperado:**
+**Problema:** en la prueba se completaron las direcciones, el tipo de carga y el peso, y se recargó la página: el formulario volvió a quedar vacío, sin aviso previo ni opción de recuperar lo ingresado. Ocurre lo mismo si el navegador se cierra o la conexión se interrumpe antes de publicar. Ronald Cortez (entrevista 1, 08:08–08:32), Víctor Miñope (entrevista 2, 15:08–15:32) y la participante de repostería (entrevista 3, 18:32–19:02) pidieron conservar la información como borrador, y Carmen Rosa Rojas (entrevista 4) mencionó lo mismo para el uso desde su teléfono.
 
-Favorecer una experiencia más inclusiva para usuarios hispanohablantes y reducir las dificultades derivadas de la interpretación de términos en otro idioma.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p07_combo.png" alt="Formulario completado antes de recargar y vacío después" width="800">
+  <p>
+    <strong>Recomendación:</strong> guardar automáticamente el borrador en el navegador mientras se completa el formulario, ofrecer “Recuperar borrador” al volver y advertir antes de salir de la página con cambios sin publicar.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #8: Falta información para confiar en la otra parte
+
+**Severidad:** 3
+
+**Heurística violada:** Information Architecture: Is it credible?
+
+**Producto y pantalla:** Web Application, detalle de un flete (rol transportista) y detalle de una solicitud (rol empresa).
+
+**Problema:** antes de aceptar, el transportista solo ve el nombre de la empresa, su calificación y el aviso “Los datos de contacto de la empresa se comparten cuando aceptas el viaje”. No ve el RUC, si la empresa fue verificada, la forma o el plazo de pago, la comisión ni los peajes o tiempos de espera. A su vez, la empresa conoce al transportista solo cuando ya fue asignado, y ve su nombre, teléfono y placa, pero no si su licencia y SOAT están validados. Ronald Cortez (entrevista 1, 09:24–09:59) y Víctor Miñope (entrevista 2, 17:01–17:45) pidieron transportistas verificados con historial; Carmen Rosa Rojas (entrevista 4) indicó que necesita comprobar a la empresa y conocer las comisiones y condiciones de pago antes de aceptar.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p08_trust.png" alt="Datos de la empresa visibles para el transportista antes de aceptar" width="800">
+  <p>
+    <strong>Recomendación:</strong> mostrar en el detalle del flete el RUC, una insignia “Empresa verificada”, la forma y el plazo de pago, la comisión y el monto neto que recibirá el transportista. En el detalle de la solicitud, indicar con una insignia que los documentos del transportista asignado están vigentes.
+  </p>
+</div>
+
+
+---
 
 ---
 
