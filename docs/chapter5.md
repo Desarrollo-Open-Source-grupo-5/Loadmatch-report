@@ -1755,6 +1755,174 @@ Los problemas se identificaron a partir de dos fuentes: lo que los participantes
 
 ---
 
+#### PROBLEMA #9: Se pide subir un documento con el botón deshabilitado
+
+**Severidad:** 3
+
+**Heurística violada:** Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores
+
+**Producto y pantalla:** Web Application, *Mis documentos* (rol transportista).
+
+**Problema:** el SOAT del transportista aparece como *Vencido* con la indicación “Qué hacer: sube el documento renovado”, pero el botón “Subir archivo” está deshabilitado y no se explica cuándo estará disponible. El transportista identifica el problema, pero no puede resolverlo, y la propia pantalla indica que esos documentos son necesarios para aceptar viajes.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p09_upload.png" alt="Documento vencido con botón Subir archivo deshabilitado" width="800">
+  <p>
+    <strong>Recomendación:</strong> habilitar la carga del archivo o, mientras no esté disponible, reemplazar el botón por un mensaje con el canal para enviar el documento renovado.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #10: La aplicación no conserva el idioma español
+
+**Severidad:** 2
+
+**Heurística violada:** Inclusive Design: Considera la situación
+
+**Producto y pantalla:** Web Application (todas las pantallas) y Landing Page.
+
+**Problema:** la Web Application usa el inglés como idioma inicial, sin considerar el idioma del navegador ni el elegido en la Landing Page, y al recargar cualquier pantalla vuelve al inglés aunque el usuario haya seleccionado “ES”. La Landing Page también se abre en inglés. Ronald Cortez (entrevista 1, 03:49–04:26) y Víctor Miñope (entrevista 2, 04:55–06:18) navegaron con etiquetas como “My Loads”, “View Details” y “Publish Load”; en la entrevista 3 (14:31–14:44) el entrevistador tuvo que cambiar el idioma, y Carmen Rosa Rojas (entrevista 4) pidió controles en español.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p10_english.png" alt="Dashboard en inglés después de recargar la página" width="800">
+  <p>
+    <strong>Recomendación:</strong> usar el español como idioma inicial (o el del navegador), guardar la elección del usuario en el navegador y enviar el idioma de la Landing Page en el enlace hacia la Web Application.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #11: Datos del catálogo en inglés dentro de la interfaz en español
+
+**Severidad:** 2
+
+**Heurística violada:** Usability: Consistencia y estándares
+
+**Producto y pantalla:** Web Application, formulario de publicación, detalle de flete, seguimiento y *Buscar fletes*.
+
+**Problema:** con la interfaz en español, los tipos de vehículo se muestran como “Van”, “Light truck”, “Medium truck”, “Trailer” y “Refrigerated van”, y los tipos de carga de los datos de muestra como “Pharmaceutical supplies” o “Beverages”. La opción del menú “Dashboard” tampoco se traduce. El usuario encuentra dos idiomas en una misma frase, por ejemplo “Medium truck · ABC-123 · carga útil de 18,000 kg”.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p11b_options.png" alt="Tipos de vehículo en inglés en el formulario en español" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p11_es_data.png" alt="Tipo de carga y de vehículo en inglés en el detalle del flete" width="800">
+  <p>
+    <strong>Recomendación:</strong> traducir los tipos de vehículo mediante su código en los archivos de idioma, como ya se hace con los estados, y usar los nombres comerciales locales (“Furgoneta”, “Camión ligero”, “Camión mediano”).
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #12: El seguimiento no muestra dónde está la carga
+
+**Severidad:** 2
+
+**Heurística violada:** Usability: Visibilidad del estado del sistema
+
+**Producto y pantalla:** Web Application, seguimiento de carga (rol empresa).
+
+**Problema:** el seguimiento presenta la ruta como texto y una línea de tiempo con los estados del viaje y su hora. No muestra un mapa, la ubicación de la unidad ni una hora estimada de llegada, y las direcciones de origen y destino se ingresan como texto sin poder verificarlas en un mapa. Ronald Cortez (entrevista 1, 10:55–11:13) propuso un mapa interactivo de la ruta y Víctor Miñope (entrevista 2, 18:52–19:14) pidió conocer la ubicación y el tiempo estimado de llegada.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p12_tracking.png" alt="Seguimiento limitado a la línea de tiempo de estados" width="800">
+  <p>
+    <strong>Recomendación:</strong> agregar un mapa con el origen, el destino y la última ubicación reportada, mostrar la hora estimada de llegada y permitir confirmar en el mapa las direcciones del formulario (integración con Mapbox prevista en el Capítulo IV).
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #13: No hay ayuda ni un canal de soporte
+
+**Severidad:** 2
+
+**Heurística violada:** Usability: Ayuda y documentación
+
+**Producto y pantalla:** Web Application (barra superior y menú lateral) y Landing Page (sección de contacto y pie de página).
+
+**Problema:** el menú de la Web Application solo contiene *Dashboard*, *Mis Cargas* y *Publicar Carga* (o *Buscar Fletes*, *Mis Viajes*, *Historial* y *Documentos* para el transportista). No hay una guía inicial, una sección de ayuda ni un medio para contactar a soporte durante una operación. En la Landing Page, el formulario de contacto indica que es de demostración y que los mensajes no se almacenan, y el pie de página aclara que los datos de contacto son ilustrativos. Ronald Cortez (entrevista 1) propuso un recorrido de primeros pasos (03:21–03:49) y no encontró un apartado de ayuda (11:23–11:36); Carmen Rosa Rojas (entrevista 4) consideró indispensable un canal de soporte ante incumplimientos.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p13_nohelp.png" alt="Barra y menú de la Web Application sin opción de ayuda" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p13_footer.png" alt="Datos de contacto declarados como ilustrativos" width="800">
+  <p>
+    <strong>Recomendación:</strong> agregar una opción “Ayuda” en la barra superior con preguntas frecuentes y un contacto real (correo o WhatsApp), y una guía opcional de tres pasos la primera vez que el usuario inicia sesión.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #14: Íconos sin texto en la barra móvil
+
+**Severidad:** 2
+
+**Heurística violada:** Usability: Reconocer antes que recordar
+
+**Producto y pantalla:** Web Application, barra superior en pantallas angostas (prueba a 390 px de ancho).
+
+**Problema:** en el teléfono, la barra superior muestra seguidos los íconos de “Cambiar perfil”, “Cerrar sesión” y “Acerca de”, sin texto. Su nombre solo aparece en un tooltip que en pantallas táctiles requiere mantener presionado el ícono, por lo que es fácil cerrar la sesión por error. Carmen Rosa Rojas (entrevista 4) utiliza principalmente su teléfono y pidió una aplicación sencilla.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p14_mobile.png" alt="Íconos sin texto en la barra superior móvil" width="390">
+  <p>
+    <strong>Recomendación:</strong> mover “Cambiar perfil”, “Cerrar sesión” y “Acerca de” al menú lateral con su texto, y dejar en la barra solo el logo, las notificaciones y el idioma.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #15: La Landing Page promete funciones que la aplicación no ofrece
+
+**Severidad:** 2
+
+**Heurística violada:** Information Architecture: Is it credible?
+
+**Producto y pantalla:** Landing Page, secciones “Cómo funciona” y “Sabes quién transporta tu mercadería”.
+
+**Problema:** la Landing Page indica que la empresa puede comparar transportistas compatibles y su documentación, ver la foto del conductor, revisar su historial de servicios e incidencias, leer reseñas verificadas y seguir el envío en tiempo real. En la Web Application la empresa no elige al transportista (es este quien acepta la carga), no hay fotos ni mapa, y solo se muestra una calificación promedio. También anuncia cobertura en Lima Metropolitana, mientras los datos de muestra incluyen rutas como Lima → Chiclayo o Callao → Arequipa, y las capacidades de vehículos (por ejemplo, “Camión mediano: hasta 5 toneladas”) no coinciden con las de la aplicación (hasta 18,000 kg). Un usuario que compara ambas puede desconfiar del producto.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p15_how.png" alt="Paso Compara transportistas en Cómo funciona" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p15_trust.png" alt="Promesas de confianza en la Landing Page" width="800">
+  <p>
+    <strong>Recomendación:</strong> ajustar los textos a lo que la aplicación ofrece hoy (por ejemplo, “Transportistas con documentos validados aceptan tu carga”), marcar como “Próximamente” las funciones planificadas y unificar la zona de cobertura y las capacidades de vehículos con el catálogo de la aplicación.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #16: Los videos de la Landing Page siguen como “próximamente”
+
+**Severidad:** 1
+
+**Heurística violada:** Information Architecture: Is it usable?
+
+**Producto y pantalla:** Landing Page, sección “Conoce LoadMatch”.
+
+**Problema:** la sección muestra dos tarjetas con el texto “Video disponible próximamente”, aunque los videos About-the-Product y About-the-Team ya fueron publicados (sección 5.4 y video About-the-Team del informe). Además, el enlace “Sobre CargoLink Labs” del pie de página regresa al inicio de la página.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p16_videos.png" alt="Tarjetas de video con texto Video disponible próximamente" width="800">
+  <p>
+    <strong>Recomendación:</strong> insertar los videos publicados y enlazar “Sobre CargoLink Labs” a una sección del equipo.
+  </p>
+</div>
+
+**Aspectos valorados positivamente.** Los participantes del segmento Shippers consideraron la interfaz ordenada, minimalista y sin elementos distractores, identificaron con facilidad las opciones del menú y valoraron la adaptación a pantallas móviles. Ronald Cortez y Víctor Miñope completaron la publicación de una carga y la encontraron en *Mis Cargas*; Víctor comprendió los estados de las operaciones y la confirmación mostrada tras publicar. En la inspección también se observó que el formulario resume los campos pendientes al intentar publicar, valida que el peso no supere la capacidad del vehículo y que la fecha de recojo no esté en el pasado, y que la edición se bloquea con una explicación cuando la carga ya fue aceptada. Ronald calificó su disposición a usar LoadMatch con 5 de 5 y Víctor con 4 de 5.
+
+Las recomendaciones de severidad 4 (problemas 1 y 2) deben resolverse antes del siguiente release, porque impiden registrarse y aceptar un flete. Las de severidad 3 (problemas 3 a 9) se priorizarán en el Sprint 4 junto con la integración de pagos y calificaciones, que resuelve también el cierre del servicio descrito en el problema 3.
+
+
 ---
 
 #### Resultados generales de la evaluación
