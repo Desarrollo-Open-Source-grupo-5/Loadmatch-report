@@ -1284,6 +1284,15 @@ El Sprint 4, «Release», reúne el trabajo necesario para que una empresa contr
 | Velocidad prevista (capacidad) | Jira conserva el alcance y el progreso. El formulario del curso pide también la capacidad que el equipo acordó antes de empezar. |
 | Suma de Story Points | **43 puntos** en 14 historias. Las 10 tareas técnicas independientes carecen de puntos de historia y sus estimaciones se expresan en horas. |
 
+| Reunión | Fecha | Hora de realización | Duración | Evidencia |
+| --- | --- | --- | --- | --- |
+| Sprint Planning 4 | Jue 26/11 | 01:29 a. m. (apertura en Jira) | 45 min | Sprint abierto en Jira a la 01:29 |
+| Sincronización de mitad de sprint | Vie 27/11 | 8:00 p. m. a 8:30 p. m. | 30 min | PR de pago fusionado a las 22:35 |
+| Revisión técnica de integración | Sáb 28/11 | 10:30 a. m. a 11:00 a. m. | 30 min | PR #37 fusionado a las 11:51, commits de pruebas a las 11:07 |
+| Corte interno | Sáb 28/11 | 12:00 p. m. | 15 min | Último commit de T68 a las 12:01 |
+| Sprint Review 4 | Dom 29/11 | 4:30 p. m. a 5:15 p. m. | 45 min | PR #38 del informe a las 15:31 |
+| Retrospectiva | Dom 29/11 | 5:15 p. m. a 5:30 p. m. | 15 min | Cubierta en parte por el video About-the-Team |
+
 El registro del sprint, las asignaciones y los estados se pueden contrastar en el tablero del equipo. <https://upc-team-m57tll9j.atlassian.net/jira/software/projects/US/boards/2>
 
 #### 5.2.4.2. Aspect Leaders and Collaborators
