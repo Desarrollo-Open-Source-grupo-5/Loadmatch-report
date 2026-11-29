@@ -1507,321 +1507,529 @@ La participante mostró interés en utilizar LoadMatch, aunque consideró necesa
 
 ### 5.3.3. Evaluaciones según heurísticas
 
-Con el propósito de analizar la experiencia de usuario de LoadMatch, el equipo Cargo Link Labs realizó una evaluación de los principales hallazgos obtenidos durante las entrevistas de validación. Esta evaluación tomó como referencia los principios de **Usability, Information Architecture e Inclusive Design**, de acuerdo con el formato establecido en el Anexo D del enunciado del Trabajo Final.
+La evaluación se realizó el 28 de noviembre de 2026 sobre la Landing Page (rama `main` del repositorio `Loadmatch-landing-page`, publicada en GitHub Pages) y la Frontend Web Application (rama `main` del repositorio `Loadmatch-frontend-application`, commit `7ead7d8`), siguiendo el formato del Anexo D del enunciado. La versión publicada en Vercel todavía corresponde al Sprint 2 (selección de perfiles de demostración sin inicio de sesión); por ello, la Web Application se recorrió a partir del código de `main`, ejecutado con los datos de muestra del repositorio, y los problemas 2, 5 y 10 se comprobaron también en la versión publicada.
 
-Se analizaron las observaciones de los participantes de los segmentos **Shippers** y **Carriers**, prestando especial atención a la claridad de los formularios, la organización de la información, la visibilidad de los estados de las operaciones, la confianza y las condiciones de uso de la plataforma.
+Los problemas se identificaron a partir de dos fuentes: lo que los participantes manifestaron durante las entrevistas de validación registradas en la sección 5.3.2 y la inspección del equipo al recorrer las mismas tareas de los flujos definidos en la sección 5.3.1. Cada problema indica el producto y la pantalla donde ocurre, lo que observa el usuario y, cuando corresponde, la entrevista que lo respalda. Las capturas se tomaron con la interfaz en español; el recuadro rojo señala el elemento observado.
 
-Los problemas identificados fueron clasificados según su impacto potencial sobre la experiencia de usuario. Las severidades representan una valoración preliminar del equipo basada en los testimonios y deben contrastarse con la revisión de la interfaz.
+| Campo | Detalle |
+| :--- | :--- |
+| **CARRERA** | Ingeniería de Software |
+| **CURSO** | Desarrollo de Aplicaciones Open Source (1ASI0729) |
+| **SECCIÓN** | 7729 |
+| **PROFESOR** | Mori Paiva, Hugo Allan |
+| **AUDITOR** | CargoLink Labs |
+| **CLIENTE(S)** | Ronald Cortez, Víctor Miñope, participante del negocio de repostería (Jeanette, por confirmar) y Carmen Rosa Rojas |
+| **SITE O APP A EVALUAR** | LoadMatch: Landing Page ([GitHub Pages](https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/)) y Frontend Web Application ([loadmatch-frontend-application.vercel.app](https://loadmatch-frontend-application.vercel.app/)) |
 
-#### Datos generales de la evaluación
+<p align="center">
+  <em>Tabla: Datos generales de la evaluación</em>
+</p>
 
-| Campo                   | Descripción                                                                              |
-| ----------------------- | ---------------------------------------------------------------------------------------- |
-| Producto evaluado       | LoadMatch                                                                                |
-| Startup                 | Cargo Link Labs                                                                          |
-| Curso                   | Desarrollo de Aplicaciones Open Source                                                   |
-| Periodo académico       | 2026-2                                                                                   |
-| Equipo evaluador        | Cargo Link Labs                                                                          |
-| Segmentos evaluados     | Shippers y Carriers                                                                      |
-| Técnica empleada        | Análisis heurístico de los hallazgos de entrevistas de validación                        |
-| Participantes           | Ronald Cortez, Víctor Miñope, participante del negocio de repostería y Carmen Rosa Rojas |
-| Cantidad de entrevistas | 4                                                                                        |
+**Tareas a evaluar.** El alcance de esta evaluación incluye la revisión de las siguientes tareas:
 
-#### Tareas y escenarios considerados
+1. Comprender la propuesta de valor de LoadMatch en la Landing Page según el segmento (empresas o transportistas).
+2. Encontrar desde la Landing Page el acceso a la Web Application y crear una cuenta o iniciar sesión.
+3. Como empresa, iniciar sesión, revisar el dashboard y cambiar el idioma.
+4. Como empresa, publicar una solicitud de carga y consultarla en *Mis Cargas* y en su detalle.
+5. Como empresa, revisar el seguimiento de una carga y confirmar su recepción.
+6. Como transportista, buscar fletes disponibles, aplicar filtros, revisar el detalle de un flete y aceptarlo.
+7. Como transportista, consultar sus viajes y el estado de validación de sus documentos.
+8. Usar la Web Application desde una pantalla móvil.
 
-La evaluación tomó como referencia los siguientes escenarios de interacción con LoadMatch.
+**Tareas no incluidas.** No están incluidas en esta versión de la evaluación las siguientes tareas, porque aún no forman parte del producto o dependen de integraciones no disponibles:
 
-| N.º | Tarea o escenario                                               | Segmento | Aspecto evaluado                                   |
-| --- | --------------------------------------------------------------- | -------- | -------------------------------------------------- |
-| 1   | Iniciar sesión y explorar el dashboard                          | Shippers | Comprensión y navegación                           |
-| 2   | Consultar el historial y los detalles de las cargas             | Shippers | Arquitectura de información                        |
-| 3   | Completar y publicar una solicitud de transporte                | Shippers | Usabilidad de formularios                          |
-| 4   | Revisar la confirmación y el estado de una solicitud            | Shippers | Visibilidad del estado del sistema                 |
-| 5   | Consultar información del transportista y seguimiento del envío | Shippers | Información para tomar decisiones                  |
-| 6   | Utilizar la plataforma desde una pantalla móvil                 | Shippers | Diseño adaptable y accesibilidad                   |
-| 7   | Consultar oportunidades de carga y condiciones de contratación  | Carriers | Claridad de la información y facilidad de búsqueda |
+1. Recuperación de contraseña (US30).
+2. Pago real del servicio mediante PayPal o tarjeta.
+3. Validación automática de documentos con el MTC.
+4. Registro de incidencias y notificaciones, que solo operan con viajes creados en los Web Services.
+5. Gestión de vehículos del transportista desde la Web Application.
 
-Las primeras seis tareas fueron abordadas en las entrevistas del segmento Shippers mediante interacción directa o demostraciones guiadas. El último escenario fue considerado a partir de las necesidades descritas por Carmen Rosa Rojas, sin asumir que completó todas las tareas de forma autónoma.
+**Escala de severidad.** Los problemas se puntúan con la siguiente escala:
 
-#### Escala de severidad
+| Nivel | Descripción |
+| :---: | :--- |
+| 1 | Problema superficial: puede ser fácilmente superado por el usuario u ocurre con muy poca frecuencia. No necesita ser arreglado a no ser que exista disponibilidad de tiempo. |
+| 2 | Problema menor: puede ocurrir con mayor frecuencia o es un poco más difícil de superar para el usuario. Se le debe asignar una prioridad baja de cara al siguiente release. |
+| 3 | Problema mayor: ocurre frecuentemente o los usuarios no son capaces de resolverlo. Es importante corregirlo y se le debe asignar una prioridad alta. |
+| 4 | Problema muy grave: impide al usuario continuar con el uso de la herramienta. Es imperativo corregirlo antes del lanzamiento. |
 
-Para clasificar los problemas se utilizó la escala de severidad de cuatro niveles indicada en el Anexo D.
+<p align="center">
+  <em>Tabla: Escala de severidad</em>
+</p>
 
-| Severidad | Nivel                | Descripción                                                                                      |
-| --------- | -------------------- | ------------------------------------------------------------------------------------------------ |
-| 1         | Problema superficial | Inconveniente de bajo impacto que puede ser superado fácilmente.                                 |
-| 2         | Problema menor       | Dificultad que afecta parcialmente la experiencia y cuya corrección no resulta urgente.          |
-| 3         | Problema mayor       | Dificultad importante que puede comprometer tareas relevantes o generar confusión significativa. |
-| 4         | Problema muy grave   | Inconveniente crítico que impide continuar con una tarea esencial.                               |
 
-#### Tabla resumen de problemas identificados
+**Tabla resumen.** Cada fila describe qué observa el usuario y en qué pantalla.
 
-| N.º | Problema identificado                                                                         | Principio evaluado                                                          | Severidad |
-| --- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
-| 1   | Clasificación insuficiente para comunicar las condiciones de transporte de mercancía delicada | Usability — Correspondencia entre el sistema y el mundo real                | 3         |
-| 2   | Información de seguimiento insuficiente para visualizar el recorrido de una carga             | Information Architecture — Visibilidad y claridad de la información         | 2         |
-| 3   | Ausencia de orientación inicial y acceso poco evidente a canales de ayuda                     | Usability — Ayuda y documentación                                           | 2         |
-| 4   | Falta de mecanismos evidentes para conservar formularios ante interrupciones de conexión      | Usability — Prevención de errores y recuperación                            | 3         |
-| 5   | Necesidad de ampliar la información de verificación y confianza entre Shippers y Carriers     | Information Architecture — Información relevante para la toma de decisiones | 3         |
-| 6   | Presencia de etiquetas en inglés durante flujos utilizados por usuarios hispanohablantes      | Inclusive Design — Claridad y comprensión del lenguaje                      | 2         |
+| # | Producto | Problema | Sev. | Heurística o principio violado |
+| :---: | :--- | :--- | :---: | :--- |
+| 1 | Landing Page y Web App | No existe un camino visible para crear una cuenta: los botones de la Landing Page llevan a la pantalla de perfiles de demostración y la pantalla de inicio de sesión no enlaza con el registro de empresa ni de transportista. | 4 | Information Architecture: Is it findable? |
+| 2 | Web App | En el detalle de un flete, el botón “Aceptar viaje · S/ 1,500.00” aparece deshabilitado y no explica por qué; el transportista no puede tomar ninguna carga. | 4 | Information Architecture: Is it usable? |
+| 3 | Web App | En el seguimiento de una carga entregada, el mensaje pide “Confirma la recepción para cerrar el servicio”, pero el botón “Confirmar recepción” está deshabilitado; las pantallas de pago y calificación no tienen acceso desde la interfaz. | 3 | Usability: Visibilidad del estado del sistema |
+| 4 | Web App | Los mensajes de error se dirigen al equipo de desarrollo (“Verifica que la API simulada esté en ejecución (npm run api)”) y, en *Mis Cargas*, el error aparece junto al mensaje “Aún no has publicado solicitudes de carga”. | 3 | Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores |
+| 5 | Web App | La pantalla de inicio muestra empresas y transportistas de demostración con su RUC y permite que un usuario que ya inició sesión entre como otra empresa; “Cambiar perfil” lleva a la pantalla de inicio de sesión sin cerrar la sesión. | 3 | Information Architecture: Is it credible? |
+| 6 | Web App | El formulario de publicación solo tiene un campo libre “Tipo de carga”; no permite indicar carga frágil o alimentos ni instrucciones de manipulación. | 3 | Usability: Coincidencia entre el sistema y el mundo real |
+| 7 | Web App | Si la página se recarga o se pierde la conexión, el formulario de publicación se vacía; no se guarda un borrador. | 3 | Usability: Prevención de errores |
+| 8 | Web App | El transportista solo ve el nombre y la calificación de la empresa antes de aceptar; no ve su RUC, si está verificada ni las condiciones de pago. La empresa tampoco ve si los documentos del transportista asignado están validados. | 3 | Information Architecture: Is it credible? |
+| 9 | Web App | En *Mis documentos*, la indicación “Qué hacer: sube el documento renovado” aparece junto a un botón “Subir archivo” deshabilitado. | 3 | Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores |
+| 10 | Web App y Landing Page | La Web Application siempre se abre en inglés y vuelve al inglés al recargar la página, aunque el usuario haya elegido español; la Landing Page también se abre en inglés. | 2 | Inclusive Design: Considera la situación |
+| 11 | Web App | Con la interfaz en español, los tipos de vehículo y de carga se muestran en inglés (“Van”, “Light truck”, “Medium truck”, “Pharmaceutical supplies”). | 2 | Usability: Consistencia y estándares |
+| 12 | Web App | El seguimiento muestra solo una línea de tiempo de estados; no hay mapa, ubicación de la unidad ni hora estimada de llegada. | 2 | Usability: Visibilidad del estado del sistema |
+| 13 | Web App y Landing Page | La Web Application no ofrece ayuda, guía inicial ni canal de soporte; en la Landing Page el formulario de contacto es de demostración y los datos de contacto se declaran ilustrativos. | 2 | Usability: Ayuda y documentación |
+| 14 | Web App | En pantallas móviles, “Cambiar perfil”, “Cerrar sesión” y “Acerca de” se muestran como íconos contiguos sin texto. | 2 | Usability: Reconocer antes que recordar |
+| 15 | Landing Page | La página promete funciones que la Web Application no ofrece: comparar transportistas, trazabilidad en tiempo real, foto del conductor, historial de incidencias y reseñas verificadas. | 2 | Information Architecture: Is it credible? |
+| 16 | Landing Page | La sección “Conoce LoadMatch” muestra “Video disponible próximamente” en lugar de los videos About-the-Product y About-the-Team. | 1 | Information Architecture: Is it usable? |
 
-Las severidades se asignaron considerando la importancia de cada problema para los procesos logísticos. No se identificó evidencia suficiente para clasificar alguno de los hallazgos como problema crítico de nivel 4.
+<p align="center">
+  <em>Tabla: Resumen de problemas identificados en la evaluación heurística</em>
+</p>
 
----
 
-#### Problema N.º 1: Clasificación insuficiente para mercancía delicada
-
-**Principio evaluado:** Usability — Correspondencia entre el sistema y el mundo real.
-
-**Severidad:** 3 — Problema mayor.
-
-**Descripción del problema:**
-
-Durante la tercera entrevista del segmento Shippers, la participante dedicada a la repostería explicó que necesita transportar tortas y productos que requieren condiciones especiales de manipulación.
-
-Al revisar el formulario de publicación de cargas, manifestó que las categorías generales no expresaban adecuadamente las particularidades de su mercancía. Por ejemplo, necesitaba indicar que determinados productos son frágiles, no deben apilarse y deben mantenerse en posición horizontal durante el transporte.
-
-Esta limitación podría generar que un transportista acepte una solicitud sin conocer todas las condiciones necesarias para preservar la mercancía.
-
-**Evidencia de validación:**
-
-En la grabación de la tercera entrevista, aproximadamente entre los minutos **06:30 y 08:42**, la participante propone incluir categorías como carga frágil y alimentos delicados, junto con instrucciones específicas de manipulación.
-
-**Recomendación:**
-
-Ampliar las opciones del formulario de publicación de cargas para incorporar categorías específicas, como "Carga frágil" y "Alimentos". Asimismo, incluir un campo de instrucciones especiales que permita comunicar las restricciones de manipulación y transporte.
-
-**Resultado esperado:**
-
-Reducir la ambigüedad en las solicitudes y permitir que los transportistas evalúen si cuentan con las condiciones necesarias para trasladar la mercancía de forma adecuada.
+**Descripción de problemas.**
 
 ---
 
-#### Problema N.º 2: Información limitada sobre el recorrido de las cargas
+#### PROBLEMA #1: No existe un camino visible para crear una cuenta
 
-**Principio evaluado:** Information Architecture — Visibilidad y claridad de la información.
+**Severidad:** 4
 
-**Severidad:** 2 — Problema menor.
+**Heurística violada:** Information Architecture: Is it findable?
 
-**Descripción del problema:**
+**Producto y pantalla:** Landing Page (encabezado, sección principal y cierre) y Web Application (pantalla de inicio de sesión).
 
-Los participantes Ronald Cortez y Víctor Miñope valoraron positivamente los estados y detalles de las operaciones presentados por LoadMatch. Sin embargo, ambos expresaron interés en conocer con mayor precisión el recorrido de sus mercancías.
+**Problema:** los ocho botones de acción de la Landing Page (“Iniciar sesión”, “Necesito transportar carga” y “Soy transportista”) llevan a `/home`, que es la selección de perfiles de demostración. En la Web Application, la pantalla de inicio de sesión solo muestra el correo, la contraseña y el botón “Iniciar sesión”. Las vistas de registro de empresa y de transportista existen (`/register/shipper` y `/register/carrier`), pero ninguna pantalla enlaza con ellas, por lo que una empresa o un transportista que llega desde la Landing Page no puede crear su cuenta. En las entrevistas, los participantes usaron cuentas preparadas por el equipo, por lo que no llegaron a enfrentar este paso.
 
-Ronald destacó que sería útil visualizar una ruta interactiva, mientras que Víctor manifestó que conocer la ubicación y el tiempo estimado de llegada le proporcionaría mayor tranquilidad durante el traslado.
 
-Aunque la plataforma ofrece información sobre los estados de los envíos, la incorporación de una representación geográfica permitiría complementar la información disponible.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p03_landing.png" alt="Botones de acción de la Landing Page señalados" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p03_signin.png" alt="Pantalla de inicio de sesión sin enlace de registro" width="800">
+  <p>
+    <strong>Recomendación:</strong> dirigir “Iniciar sesión” a <code>/sign-in</code>, “Necesito transportar carga” a <code>/register/shipper</code> y “Soy transportista” a <code>/register/carrier</code>, y agregar en la pantalla de inicio de sesión los enlaces “Registrar mi empresa” y “Registrarme como transportista”.
+  </p>
+</div>
 
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **10:55–11:13**: recomienda representar la ruta mediante un mapa interactivo.
-- Víctor Miñope, aproximadamente **18:52–19:14**: solicita información sobre la ubicación de la carga y su tiempo estimado de llegada.
-
-**Recomendación:**
-
-Evaluar la incorporación de un mapa interactivo que permita representar el recorrido de las cargas y, cuando los datos estén disponibles, mostrar su ubicación y tiempo estimado de llegada.
-
-**Resultado esperado:**
-
-Mejorar la comprensión del progreso de las operaciones y facilitar que los Shippers consulten la información de sus envíos desde una única interfaz.
 
 ---
 
-#### Problema N.º 3: Orientación inicial y canales de ayuda poco evidentes
+#### PROBLEMA #2: El transportista no puede aceptar un flete
 
-**Principio evaluado:** Usability — Ayuda y documentación.
+**Severidad:** 4
 
-**Severidad:** 2 — Problema menor.
+**Heurística violada:** Information Architecture: Is it usable?
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, detalle de un flete disponible (rol transportista).
 
-Durante la primera entrevista, Ronald Cortez consideró que la interfaz de LoadMatch era intuitiva y que las principales opciones resultaban fáciles de identificar. No obstante, recomendó incorporar un recorrido introductorio que explique las funciones disponibles.
+**Problema:** el detalle del flete presenta el botón principal “Aceptar viaje · S/ 1,500.00”, pero está deshabilitado y no hay ningún texto que explique el motivo ni qué debe hacer el transportista. Aceptar una carga es la tarea central del segmento Carriers (flujo 5 de la sección 5.3.1); Carmen Rosa Rojas (entrevista 4) indicó que esperaría recibir una confirmación clara al aceptar un servicio. En la versión publicada en Vercel, el detalle del flete ni siquiera muestra el botón.
 
-También mencionó que no identificó un apartado de contacto o soporte mediante el cual pudiera solicitar asistencia ante dificultades durante una operación.
-
-Estas observaciones muestran una oportunidad para mejorar el acompañamiento de nuevos usuarios y hacer más accesibles los canales de atención.
-
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **03:21–03:49**: propone un recorrido de primeros pasos con ventanas informativas.
-- Ronald Cortez, aproximadamente **11:23–11:36**: indica que no encontró una sección de contacto o ayuda al cliente.
-
-**Recomendación:**
-
-Implementar una guía introductoria opcional para los usuarios nuevos, que explique las funciones principales del dashboard, la publicación de cargas y la consulta de operaciones.
-
-Además, incorporar un acceso visible a soporte o ayuda, con información sobre los canales de comunicación disponibles.
-
-**Resultado esperado:**
-
-Facilitar la adaptación de nuevos usuarios y reducir las dificultades para encontrar asistencia cuando se presente una consulta o un inconveniente.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p01_accept.png" alt="Botón Aceptar viaje deshabilitado" width="800">
+  <p>
+    <strong>Recomendación:</strong> habilitar la aceptación conectando el botón con el endpoint <code>POST /api/v1/trips</code> y, cuando el transportista no pueda aceptar (por ejemplo, por un documento vencido o un vehículo incompatible), mostrar el motivo junto al botón.
+  </p>
+</div>
 
 ---
 
-#### Problema N.º 4: Recuperación de datos ante interrupciones de conexión
+#### PROBLEMA #3: La empresa no puede cerrar el servicio
 
-**Principio evaluado:** Usability — Prevención de errores y recuperación.
+**Severidad:** 3
 
-**Severidad:** 3 — Problema mayor.
+**Heurística violada:** Usability: Visibilidad del estado del sistema
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, seguimiento de una carga entregada (rol empresa).
 
-Durante las entrevistas del segmento Shippers, los participantes manifestaron su preocupación por la posibilidad de perder la información ingresada en el formulario de publicación de cargas si se interrumpe la conexión a internet.
+**Problema:** cuando el transportista reporta la entrega, el seguimiento muestra “El transportista reportó la entrega. Confirma la recepción para cerrar el servicio”, pero el botón “Confirmar recepción” está deshabilitado. La carga queda en estado *Entregado* y el paso *Completado* permanece pendiente. Las pantallas de pago (`/shipper/payments/:tripId`) y de calificación existen, pero ningún enlace lleva a ellas; además, el pago pide escribir a mano el monto y un “Token de orden de pago”, un dato que el usuario no conoce.
 
-Ronald y Víctor señalaron que esperan recuperar los datos cuando vuelva la conexión. La participante dedicada a la repostería también consideró importante conservar los formularios y mostrar mensajes comprensibles ante errores de comunicación.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p02_confirm.png" alt="Mensaje de entrega con botón Confirmar recepción deshabilitado" width="800">
+  <p>
+    <strong>Recomendación:</strong> habilitar la confirmación con el endpoint <code>POST /api/v1/trips/{tripId}/delivery-confirmation</code> y, tras confirmar, llevar al pago con el monto precargado y luego a la calificación del transportista. El token de PayPal debe obtenerse del flujo de la pasarela, no pedirse al usuario.
+  </p>
+</div>
 
-La falta de mecanismos de recuperación, en caso de confirmarse mediante pruebas técnicas, podría obligar a los usuarios a repetir el ingreso de información y generar frustración durante el registro de solicitudes.
-
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **08:08–08:32**: recomienda conservar la información como borrador.
-- Víctor Miñope, aproximadamente **15:08–15:32**: espera recuperar los datos ingresados tras una interrupción.
-- Tercera entrevista Shippers, aproximadamente **18:32–19:02**: propone guardar borradores automáticamente.
-
-**Recomendación:**
-
-Implementar un mecanismo de guardado temporal o recuperación de borradores durante el registro de solicitudes.
-
-Cuando ocurra una interrupción, mostrar un mensaje claro sobre el estado de la conexión y ofrecer la posibilidad de reintentar la operación sin perder la información disponible.
-
-**Resultado esperado:**
-
-Disminuir la pérdida de datos, evitar tareas repetitivas y mejorar la continuidad de las operaciones ante problemas de conectividad.
-
-**Nota de validación:** las entrevistas muestran una necesidad de recuperación de datos; no documentan una prueba técnica en la que se haya comprobado que LoadMatch pierde información.
 
 ---
 
-#### Problema N.º 5: Información de verificación y confianza entre usuarios
+#### PROBLEMA #4: Los mensajes de error no están escritos para el usuario
 
-**Principio evaluado:** Information Architecture — Información relevante para la toma de decisiones.
+**Severidad:** 3
 
-**Severidad:** 3 — Problema mayor.
+**Heurística violada:** Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, inicio de sesión y *Mis Cargas*.
 
-Los participantes de ambos segmentos consideraron que la confianza es un factor determinante para contratar servicios de transporte mediante una plataforma digital.
+**Problema:** cuando los servicios no responden (por ejemplo, mientras el plan gratuito de Render reactiva la API), el inicio de sesión muestra “La plataforma LoadMatch no está disponible. Verifica que el backend esté en ejecución e inténtalo de nuevo” y las listas muestran “Verifica que la API simulada esté en ejecución (npm run api)”. Son instrucciones para el equipo de desarrollo, no para una empresa o un transportista. En *Mis Cargas*, además, el error aparece junto a “0 solicitudes” y al mensaje “Aún no has publicado solicitudes de carga”, por lo que el usuario puede creer que perdió sus publicaciones. Víctor Miñope (entrevista 2) y la participante de repostería (entrevista 3) pidieron mensajes de error comprensibles.
 
-Ronald Cortez señaló que sería importante disponer de indicadores que permitan reconocer a transportistas verificados y consultar sus calificaciones. Víctor Miñope mostró interés en acceder al historial y los antecedentes de los conductores.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p05_list_error.png" alt="Mis Cargas con mensaje técnico y estado vacío a la vez" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p05_signin_error.png" alt="Mensaje técnico al iniciar sesión" width="800">
+  <p>
+    <strong>Recomendación:</strong> reemplazar los textos por mensajes en lenguaje sencillo, por ejemplo “No pudimos conectarnos con LoadMatch. Tus datos están guardados; vuelve a intentarlo en unos segundos”, ofrecer un botón “Reintentar” y ocultar el estado vacío y los contadores en cero mientras exista un error de carga.
+  </p>
+</div>
 
-Por su parte, Carmen Rosa Rojas explicó que necesita comprobar que las empresas contratantes son confiables, conocer las condiciones de pago y disponer de mecanismos de atención ante posibles incumplimientos.
-
-Estas observaciones indican que la información de reputación y verificación debe ser clara, accesible y suficiente para respaldar la toma de decisiones.
-
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **09:24–09:59**: solicita indicadores de verificación y calificación de transportistas.
-- Víctor Miñope, aproximadamente **17:01–17:45**: recomienda ampliar la información disponible en los perfiles de conductores.
-- Carmen Rosa Rojas: destaca la verificación de empresas, la transparencia de las condiciones comerciales y el soporte ante conflictos.
-
-**Recomendación:**
-
-Fortalecer la presentación de la información de verificación de los usuarios, distinguiendo claramente los datos comprobados de los proporcionados por cada participante.
-
-Facilitar el acceso al historial de servicios, calificaciones y condiciones comerciales relevantes. Asimismo, presentar de forma comprensible las políticas de privacidad y los canales de soporte disponibles.
-
-**Resultado esperado:**
-
-Incrementar la transparencia de las operaciones y ayudar a Shippers y Carriers a evaluar mejor las condiciones y riesgos antes de concretar un servicio.
 
 ---
 
-#### Problema N.º 6: Consistencia del idioma en la interfaz
+#### PROBLEMA #5: La pantalla de perfiles de demostración permite entrar como otra empresa
 
-**Principio evaluado:** Inclusive Design — Claridad y comprensión del lenguaje.
+**Severidad:** 3
 
-**Severidad:** 2 — Problema menor.
+**Heurística violada:** Information Architecture: Is it credible?
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, pantalla de inicio (`/home`) y botón “Cambiar perfil”.
 
-Durante algunas sesiones se observaron etiquetas de navegación y acciones en inglés, como "My Loads", "View Details" y "Publish Load", utilizadas por participantes hispanohablantes.
+**Problema:** la pantalla de inicio, heredada del Sprint 2, sigue disponible y lista cuatro empresas con su RUC y tres transportistas. En la prueba, con la sesión iniciada como *Distribuidora Andina S.A.C.*, bastó con pulsar *Ferretería Industrial Sur E.I.R.L.* para ver su dashboard y sus cargas. Además, “Cambiar perfil” lleva a la pantalla de inicio de sesión sin cerrar la sesión. Para usuarios que, como Carmen Rosa Rojas (entrevista 4) y la participante de repostería (entrevista 3), condicionan su confianza a la protección de sus datos comerciales, ver datos de otras empresas resta credibilidad a la plataforma.
 
-En la tercera entrevista del segmento Shippers, el entrevistador también mostró un cambio del idioma de la interfaz al español durante la demostración.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p04_home.png" alt="Pantalla de inicio con empresas de demostración y su RUC" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p04_impersonate.png" alt="Dashboard de otra empresa abierto desde la pantalla de inicio" width="800">
+  <p>
+    <strong>Recomendación:</strong> retirar la selección de perfiles de la versión publicada, redirigir <code>/home</code> al dashboard del rol de la sesión y validar que el perfil activo pertenezca al usuario autenticado. Quitar “Cambiar perfil” mientras cada cuenta tenga un único perfil.
+  </p>
+</div>
 
-Aunque los participantes lograron comprender los flujos presentados, la presencia de etiquetas en inglés puede representar una barrera para usuarios que no dominan ese idioma, especialmente en procesos que requieren interpretar información operativa.
-
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **03:49–04:26**: navegación mediante etiquetas como "View Details" y "Publish Load".
-- Víctor Miñope, aproximadamente **04:55–06:18**: navegación mediante "My Loads", "View Details" y "Publish Load".
-- Tercera entrevista Shippers, aproximadamente **14:31–14:44**: cambio del idioma de la interfaz al español.
-
-<!-- Pendiente: captura de la interfaz con las etiquetas mencionadas. -->
-
-**Recomendación:**
-
-Verificar la consistencia de las traducciones y ofrecer una experiencia completamente comprensible en español.
-
-También se recomienda conservar la preferencia de idioma del usuario y utilizar etiquetas claras en las acciones principales.
-
-**Resultado esperado:**
-
-Favorecer una experiencia más inclusiva para usuarios hispanohablantes y reducir las dificultades derivadas de la interpretación de términos en otro idioma.
 
 ---
 
-#### Resultados generales de la evaluación
+#### PROBLEMA #6: El formulario no permite describir mercancía delicada
 
-La evaluación de los hallazgos permitió identificar seis oportunidades de mejora relacionadas con la experiencia de usuario de LoadMatch.
+**Severidad:** 3
 
-De acuerdo con las severidades propuestas, tres hallazgos corresponden a problemas mayores y tres a problemas menores.
+**Heurística violada:** Usability: Coincidencia entre el sistema y el mundo real
 
-| Severidad       | Cantidad de hallazgos |
-| --------------- | --------------------: |
-| 1 — Superficial |                     0 |
-| 2 — Menor       |                     3 |
-| 3 — Mayor       |                     3 |
-| 4 — Muy grave   |                     0 |
-| **Total**       |                 **6** |
+**Producto y pantalla:** Web Application, *Publicar Carga*, sección “Carga y vehículo”.
 
-Las oportunidades de mayor prioridad están relacionadas con la comunicación de condiciones especiales de transporte, la recuperación de información ante interrupciones y la transparencia de los datos necesarios para contratar servicios de carga.
+**Problema:** la sección pide tipo de vehículo, un campo libre “Tipo de carga”, peso y dimensiones. No existen categorías como carga frágil o alimentos ni un campo para instrucciones de manipulación. La participante de repostería (entrevista 3, aproximadamente 06:30–08:42) explicó que necesita indicar que sus tortas no deben apilarse y deben mantenerse en posición horizontal; con el formulario actual, el transportista puede aceptar la carga sin conocer esas condiciones.
 
-Asimismo, se identificaron oportunidades de mejora en la visualización del seguimiento, la orientación inicial y la consistencia del idioma de la interfaz.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p06_cargo.png" alt="Campo libre Tipo de carga en el formulario de publicación" width="800">
+  <p>
+    <strong>Recomendación:</strong> reemplazar el campo libre por una lista de categorías (general, frágil, alimentos, refrigerada, peligrosa) con opciones de manipulación (“No apilar”, “Mantener horizontal”) y un campo de instrucciones especiales que se muestre en el detalle del flete.
+  </p>
+</div>
 
-#### Conclusiones y recomendaciones
 
-Las entrevistas de validación muestran que LoadMatch cuenta con elementos valorados positivamente por los participantes, como la organización de la interfaz, la facilidad para localizar las principales funcionalidades, el proceso de publicación de cargas y la adaptación a pantallas móviles.
 
-Ronald Cortez y Víctor Miñope pudieron completar las actividades de publicación de cargas durante sus respectivas sesiones y expresaron una disposición favorable hacia el uso de la plataforma.
+---
 
-Sin embargo, también se identificaron necesidades que deben considerarse durante futuras iteraciones del producto:
+#### PROBLEMA #7: Los datos del formulario se pierden al recargar
 
-1. Mejorar la descripción de mercancías y condiciones especiales de transporte.
-2. Fortalecer la información de seguimiento disponible para los Shippers.
-3. Facilitar el acceso a orientación y canales de soporte.
-4. Evaluar mecanismos de recuperación de datos ante problemas de conectividad.
-5. Ampliar la información de verificación y confianza entre usuarios.
-6. Mantener una experiencia consistente y accesible en español.
+**Severidad:** 3
 
-En conjunto, estos resultados proporcionan información útil para la planificación de mejoras del producto. Los hallazgos deberán complementarse con capturas de pantalla de las interfaces evaluadas y pruebas específicas cuando corresponda, especialmente en aquellos casos en que los participantes expresaron necesidades sin comprobar directamente un fallo funcional.
+**Heurística violada:** Usability: Prevención de errores
+
+**Producto y pantalla:** Web Application, *Publicar Carga*.
+
+**Problema:** en la prueba se completaron las direcciones, el tipo de carga y el peso, y se recargó la página: el formulario volvió a quedar vacío, sin aviso previo ni opción de recuperar lo ingresado. Ocurre lo mismo si el navegador se cierra o la conexión se interrumpe antes de publicar. Ronald Cortez (entrevista 1, 08:08–08:32), Víctor Miñope (entrevista 2, 15:08–15:32) y la participante de repostería (entrevista 3, 18:32–19:02) pidieron conservar la información como borrador, y Carmen Rosa Rojas (entrevista 4) mencionó lo mismo para el uso desde su teléfono.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p07_combo.png" alt="Formulario completado antes de recargar y vacío después" width="800">
+  <p>
+    <strong>Recomendación:</strong> guardar automáticamente el borrador en el navegador mientras se completa el formulario, ofrecer “Recuperar borrador” al volver y advertir antes de salir de la página con cambios sin publicar.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #8: Falta información para confiar en la otra parte
+
+**Severidad:** 3
+
+**Heurística violada:** Information Architecture: Is it credible?
+
+**Producto y pantalla:** Web Application, detalle de un flete (rol transportista) y detalle de una solicitud (rol empresa).
+
+**Problema:** antes de aceptar, el transportista solo ve el nombre de la empresa, su calificación y el aviso “Los datos de contacto de la empresa se comparten cuando aceptas el viaje”. No ve el RUC, si la empresa fue verificada, la forma o el plazo de pago, la comisión ni los peajes o tiempos de espera. A su vez, la empresa conoce al transportista solo cuando ya fue asignado, y ve su nombre, teléfono y placa, pero no si su licencia y SOAT están validados. Ronald Cortez (entrevista 1, 09:24–09:59) y Víctor Miñope (entrevista 2, 17:01–17:45) pidieron transportistas verificados con historial; Carmen Rosa Rojas (entrevista 4) indicó que necesita comprobar a la empresa y conocer las comisiones y condiciones de pago antes de aceptar.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p08_trust.png" alt="Datos de la empresa visibles para el transportista antes de aceptar" width="800">
+  <p>
+    <strong>Recomendación:</strong> mostrar en el detalle del flete el RUC, una insignia “Empresa verificada”, la forma y el plazo de pago, la comisión y el monto neto que recibirá el transportista. En el detalle de la solicitud, indicar con una insignia que los documentos del transportista asignado están vigentes.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #9: Se pide subir un documento con el botón deshabilitado
+
+**Severidad:** 3
+
+**Heurística violada:** Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores
+
+**Producto y pantalla:** Web Application, *Mis documentos* (rol transportista).
+
+**Problema:** el SOAT del transportista aparece como *Vencido* con la indicación “Qué hacer: sube el documento renovado”, pero el botón “Subir archivo” está deshabilitado y no se explica cuándo estará disponible. El transportista identifica el problema, pero no puede resolverlo, y la propia pantalla indica que esos documentos son necesarios para aceptar viajes.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p09_upload.png" alt="Documento vencido con botón Subir archivo deshabilitado" width="800">
+  <p>
+    <strong>Recomendación:</strong> habilitar la carga del archivo o, mientras no esté disponible, reemplazar el botón por un mensaje con el canal para enviar el documento renovado.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #10: La aplicación no conserva el idioma español
+
+**Severidad:** 2
+
+**Heurística violada:** Inclusive Design: Considera la situación
+
+**Producto y pantalla:** Web Application (todas las pantallas) y Landing Page.
+
+**Problema:** la Web Application usa el inglés como idioma inicial, sin considerar el idioma del navegador ni el elegido en la Landing Page, y al recargar cualquier pantalla vuelve al inglés aunque el usuario haya seleccionado “ES”. La Landing Page también se abre en inglés. Ronald Cortez (entrevista 1, 03:49–04:26) y Víctor Miñope (entrevista 2, 04:55–06:18) navegaron con etiquetas como “My Loads”, “View Details” y “Publish Load”; en la entrevista 3 (14:31–14:44) el entrevistador tuvo que cambiar el idioma, y Carmen Rosa Rojas (entrevista 4) pidió controles en español.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p10_english.png" alt="Dashboard en inglés después de recargar la página" width="800">
+  <p>
+    <strong>Recomendación:</strong> usar el español como idioma inicial (o el del navegador), guardar la elección del usuario en el navegador y enviar el idioma de la Landing Page en el enlace hacia la Web Application.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #11: Datos del catálogo en inglés dentro de la interfaz en español
+
+**Severidad:** 2
+
+**Heurística violada:** Usability: Consistencia y estándares
+
+**Producto y pantalla:** Web Application, formulario de publicación, detalle de flete, seguimiento y *Buscar fletes*.
+
+**Problema:** con la interfaz en español, los tipos de vehículo se muestran como “Van”, “Light truck”, “Medium truck”, “Trailer” y “Refrigerated van”, y los tipos de carga de los datos de muestra como “Pharmaceutical supplies” o “Beverages”. La opción del menú “Dashboard” tampoco se traduce. El usuario encuentra dos idiomas en una misma frase, por ejemplo “Medium truck · ABC-123 · carga útil de 18,000 kg”.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p11b_options.png" alt="Tipos de vehículo en inglés en el formulario en español" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p11_es_data.png" alt="Tipo de carga y de vehículo en inglés en el detalle del flete" width="800">
+  <p>
+    <strong>Recomendación:</strong> traducir los tipos de vehículo mediante su código en los archivos de idioma, como ya se hace con los estados, y usar los nombres comerciales locales (“Furgoneta”, “Camión ligero”, “Camión mediano”).
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #12: El seguimiento no muestra dónde está la carga
+
+**Severidad:** 2
+
+**Heurística violada:** Usability: Visibilidad del estado del sistema
+
+**Producto y pantalla:** Web Application, seguimiento de carga (rol empresa).
+
+**Problema:** el seguimiento presenta la ruta como texto y una línea de tiempo con los estados del viaje y su hora. No muestra un mapa, la ubicación de la unidad ni una hora estimada de llegada, y las direcciones de origen y destino se ingresan como texto sin poder verificarlas en un mapa. Ronald Cortez (entrevista 1, 10:55–11:13) propuso un mapa interactivo de la ruta y Víctor Miñope (entrevista 2, 18:52–19:14) pidió conocer la ubicación y el tiempo estimado de llegada.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p12_tracking.png" alt="Seguimiento limitado a la línea de tiempo de estados" width="800">
+  <p>
+    <strong>Recomendación:</strong> agregar un mapa con el origen, el destino y la última ubicación reportada, mostrar la hora estimada de llegada y permitir confirmar en el mapa las direcciones del formulario (integración con Mapbox prevista en el Capítulo IV).
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #13: No hay ayuda ni un canal de soporte
+
+**Severidad:** 2
+
+**Heurística violada:** Usability: Ayuda y documentación
+
+**Producto y pantalla:** Web Application (barra superior y menú lateral) y Landing Page (sección de contacto y pie de página).
+
+**Problema:** el menú de la Web Application solo contiene *Dashboard*, *Mis Cargas* y *Publicar Carga* (o *Buscar Fletes*, *Mis Viajes*, *Historial* y *Documentos* para el transportista). No hay una guía inicial, una sección de ayuda ni un medio para contactar a soporte durante una operación. En la Landing Page, el formulario de contacto indica que es de demostración y que los mensajes no se almacenan, y el pie de página aclara que los datos de contacto son ilustrativos. Ronald Cortez (entrevista 1) propuso un recorrido de primeros pasos (03:21–03:49) y no encontró un apartado de ayuda (11:23–11:36); Carmen Rosa Rojas (entrevista 4) consideró indispensable un canal de soporte ante incumplimientos.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p13_nohelp.png" alt="Barra y menú de la Web Application sin opción de ayuda" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p13_footer.png" alt="Datos de contacto declarados como ilustrativos" width="800">
+  <p>
+    <strong>Recomendación:</strong> agregar una opción “Ayuda” en la barra superior con preguntas frecuentes y un contacto real (correo o WhatsApp), y una guía opcional de tres pasos la primera vez que el usuario inicia sesión.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #14: Íconos sin texto en la barra móvil
+
+**Severidad:** 2
+
+**Heurística violada:** Usability: Reconocer antes que recordar
+
+**Producto y pantalla:** Web Application, barra superior en pantallas angostas (prueba a 390 px de ancho).
+
+**Problema:** en el teléfono, la barra superior muestra seguidos los íconos de “Cambiar perfil”, “Cerrar sesión” y “Acerca de”, sin texto. Su nombre solo aparece en un tooltip que en pantallas táctiles requiere mantener presionado el ícono, por lo que es fácil cerrar la sesión por error. Carmen Rosa Rojas (entrevista 4) utiliza principalmente su teléfono y pidió una aplicación sencilla.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p14_mobile.png" alt="Íconos sin texto en la barra superior móvil" width="390">
+  <p>
+    <strong>Recomendación:</strong> mover “Cambiar perfil”, “Cerrar sesión” y “Acerca de” al menú lateral con su texto, y dejar en la barra solo el logo, las notificaciones y el idioma.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #15: La Landing Page promete funciones que la aplicación no ofrece
+
+**Severidad:** 2
+
+**Heurística violada:** Information Architecture: Is it credible?
+
+**Producto y pantalla:** Landing Page, secciones “Cómo funciona” y “Sabes quién transporta tu mercadería”.
+
+**Problema:** la Landing Page indica que la empresa puede comparar transportistas compatibles y su documentación, ver la foto del conductor, revisar su historial de servicios e incidencias, leer reseñas verificadas y seguir el envío en tiempo real. En la Web Application la empresa no elige al transportista (es este quien acepta la carga), no hay fotos ni mapa, y solo se muestra una calificación promedio. También anuncia cobertura en Lima Metropolitana, mientras los datos de muestra incluyen rutas como Lima → Chiclayo o Callao → Arequipa, y las capacidades de vehículos (por ejemplo, “Camión mediano: hasta 5 toneladas”) no coinciden con las de la aplicación (hasta 18,000 kg). Un usuario que compara ambas puede desconfiar del producto.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p15_how.png" alt="Paso Compara transportistas en Cómo funciona" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p15_trust.png" alt="Promesas de confianza en la Landing Page" width="800">
+  <p>
+    <strong>Recomendación:</strong> ajustar los textos a lo que la aplicación ofrece hoy (por ejemplo, “Transportistas con documentos validados aceptan tu carga”), marcar como “Próximamente” las funciones planificadas y unificar la zona de cobertura y las capacidades de vehículos con el catálogo de la aplicación.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #16: Los videos de la Landing Page siguen como “próximamente”
+
+**Severidad:** 1
+
+**Heurística violada:** Information Architecture: Is it usable?
+
+**Producto y pantalla:** Landing Page, sección “Conoce LoadMatch”.
+
+**Problema:** la sección muestra dos tarjetas con el texto “Video disponible próximamente”, aunque los videos About-the-Product y About-the-Team ya fueron publicados (sección 5.4 y video About-the-Team del informe). Además, el enlace “Sobre CargoLink Labs” del pie de página regresa al inicio de la página.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p16_videos.png" alt="Tarjetas de video con texto Video disponible próximamente" width="800">
+  <p>
+    <strong>Recomendación:</strong> insertar los videos publicados y enlazar “Sobre CargoLink Labs” a una sección del equipo.
+  </p>
+</div>
+
+**Aspectos valorados positivamente.** Los participantes del segmento Shippers consideraron la interfaz ordenada, minimalista y sin elementos distractores, identificaron con facilidad las opciones del menú y valoraron la adaptación a pantallas móviles. Ronald Cortez y Víctor Miñope completaron la publicación de una carga y la encontraron en *Mis Cargas*; Víctor comprendió los estados de las operaciones y la confirmación mostrada tras publicar. En la inspección también se observó que el formulario resume los campos pendientes al intentar publicar, valida que el peso no supere la capacidad del vehículo y que la fecha de recojo no esté en el pasado, y que la edición se bloquea con una explicación cuando la carga ya fue aceptada. Ronald calificó su disposición a usar LoadMatch con 5 de 5 y Víctor con 4 de 5.
+
+Las recomendaciones de severidad 4 (problemas 1 y 2) deben resolverse antes del siguiente release, porque impiden registrarse y aceptar un flete. Las de severidad 3 (problemas 3 a 9) se priorizarán en el Sprint 4 junto con la integración de pagos y calificaciones, que resuelve también el cierre del servicio descrito en el problema 3.
+
+
+---
+
+**Resultados generales de la evaluación**
+
+La evaluación heurística de la Landing Page y de la Frontend Web Application identificó dieciséis problemas de usabilidad, arquitectura de información y diseño inclusivo en LoadMatch. Seis provienen de necesidades expresadas en las entrevistas de validación; los diez restantes se detectaron al recorrer las mismas tareas sobre la rama `main` de los repositorios.
+
+De acuerdo con la escala de severidad, dos hallazgos corresponden a problemas muy graves, siete a problemas mayores, seis a problemas menores y uno a un problema superficial.
+
+<div align="center">
+
+| Severidad | Cantidad de hallazgos |
+| :--- | :---: |
+| 1 — Superficial | 1 |
+| 2 — Menor | 6 |
+| 3 — Mayor | 7 |
+| 4 — Muy grave | 2 |
+| **Total** | **16** |
+
+</div>
+
+<p align="center">
+  <em>Tabla: Cantidad de hallazgos por severidad</em>
+</p>
+
+Por producto, trece hallazgos afectan a la Web Application y cinco a la Landing Page; los problemas 1, 10 y 13 se presentan en ambos productos.
+
+<div align="center">
+
+| Heurística o principio | Hallazgos |
+| :--- | :---: |
+| Usability (Nielsen) | 10 |
+| Information Architecture | 5 |
+| Inclusive Design | 1 |
+
+</div>
+
+<p align="center">
+  <em>Tabla: Cantidad de hallazgos por tipo de heurística</em>
+</p>
+
+Los hallazgos de mayor prioridad impiden completar el ciclo principal del servicio: un nuevo usuario no encuentra cómo crear su cuenta, el transportista no puede aceptar un flete y la empresa no puede confirmar la recepción para pasar al pago y a la calificación. En el mismo nivel de prioridad se encuentran los mensajes de error redactados para el equipo de desarrollo, la pantalla de perfiles de demostración que permite entrar como otra empresa, la falta de opciones para describir mercancía delicada, la pérdida de datos al recargar el formulario, la escasa información de verificación entre empresas y transportistas y el botón deshabilitado para subir documentos renovados.
+
+Asimismo, se identificaron oportunidades de mejora en la consistencia del idioma español, la visualización del seguimiento en un mapa, el acceso a ayuda y soporte, la claridad de la barra superior en pantallas móviles y la coherencia entre lo que promete la Landing Page y lo que ofrece la aplicación.
+
+**Conclusiones y recomendaciones**
+
+Las entrevistas de validación y la inspección muestran que LoadMatch cuenta con elementos valorados positivamente: una interfaz ordenada y minimalista, menús fáciles de identificar, un formulario de publicación que resume los campos pendientes y valida el peso y la fecha de recojo, estados de carga comprensibles y una adaptación correcta a pantallas móviles. Ronald Cortez y Víctor Miñope completaron la publicación de una carga y expresaron una disposición favorable hacia el uso de la plataforma, con calificaciones de 5 y 4 sobre 5, respectivamente.
+
+Sin embargo, el producto aún no permite completar de principio a fin el servicio que promete. Se recomienda atender las mejoras en el siguiente orden:
+
+1. Habilitar el registro desde la Landing Page y la pantalla de inicio de sesión (problema 1).
+2. Habilitar la aceptación de fletes y la confirmación de recepción, y enlazar el pago y la calificación (problemas 2 y 3).
+3. Retirar la selección de perfiles de demostración y validar que el perfil activo pertenezca al usuario autenticado (problema 5).
+4. Reescribir los mensajes de error en lenguaje sencillo y ofrecer la opción de reintentar (problema 4).
+5. Incorporar categorías de carga, instrucciones de manipulación y guardado automático de borradores (problemas 6 y 7).
+6. Ampliar la información de verificación, pago y comisión entre empresas y transportistas, y habilitar la carga de documentos (problemas 8 y 9).
+7. Mantener la interfaz y los datos en español de forma consistente (problemas 10 y 11).
+8. Agregar el mapa de seguimiento, la ayuda y un canal de soporte real, y ajustar la barra móvil y los textos de la Landing Page (problemas 12 a 16).
+
+Además, la versión publicada en Vercel todavía corresponde al Sprint 2, por lo que debe desplegarse nuevamente la rama `main` antes de las próximas sesiones de validación. Una vez corregidos los problemas de severidad 4 y 3, se recomienda repetir las tareas de la sección 5.3.1 con los mismos segmentos, para comprobar con usuarios reales que el ciclo de publicación, aceptación, entrega, pago y calificación se completa sin bloqueos.
+
+
+
+---
 
 ## 5.4. Video About-the-Product
 
-Como parte de las actividades de presentación y difusión del producto, el equipo **Cargo Link Labs** elaboró el video _About-the-Product_ de **LoadMatch**, con el objetivo de presentar la propuesta de valor, las funcionalidades principales y los beneficios de la plataforma para sus segmentos objetivo.
+Como parte de la presentación y difusión del producto, el equipo de **CargoLink Labs** elaboró el video *About-the-Product* de **LoadMatch**. El video presenta la propuesta de valor, las funcionalidades principales y los beneficios de la plataforma para sus dos segmentos objetivo:
 
-LoadMatch es una solución digital que conecta a los **Shippers**, personas y empresas que necesitan transportar mercancías, con los **Carriers**, transportistas que buscan oportunidades para ofrecer sus servicios de transporte de carga.
+- **Shippers:** personas y empresas que necesitan transportar mercancías y buscan un transportista confiable sin contar con flota propia.
+- **Carriers:** transportistas independientes y pequeñas flotas que buscan cargas compatibles con su unidad para reducir los viajes en vacío.
 
-El video promocional presenta la solución y sus principales funcionalidades mediante un recorrido por la aplicación web, incluyendo la publicación de solicitudes de carga, la consulta de operaciones y la gestión del transporte.
+El video combina la explicación del problema que resuelve LoadMatch con un recorrido por la aplicación web, en el que se muestran la publicación de solicitudes de carga, la consulta de operaciones y el seguimiento del transporte.
 
-### Video About-the-Product de LoadMatch
+<div align="center">
 
-| Campo            | Información                                                                                                                                                                                                                                                                                                                               |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Título           | LoadMatch — About the Product                                                                                                                                                                                                                                                                                                             |
-| Startup          | Cargo Link Labs                                                                                                                                                                                                                                                                                                                           |
-| Producto         | LoadMatch                                                                                                                                                                                                                                                                                                                                 |
-| Duración         | 3 minutos y 8 segundos                                                                                                                                                                                                                                                                                                                    |
-| Publicación      | YouTube y Microsoft Stream                                                                                                                                                                                                                                                                                                                |
-| YouTube          | [Ver video](https://youtu.be/SqLulXvf-64)                                                                                                                                                                                                                                                                                                 |
-| Microsoft Stream | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQAbXg4pk9VMR7BhMRjlDivvAX8lw_XnXH-JxP_goUCjSF0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=EvrPE2) |
+| Campo | Información |
+| :--- | :--- |
+| **Título** | LoadMatch — About the Product |
+| **Startup** | CargoLink Labs |
+| **Producto** | LoadMatch |
+| **Duración** | 3 min 8 s |
+| **Plataformas de publicación** | YouTube y Microsoft Stream |
+| **Enlace en YouTube** | [Ver video en YouTube](https://youtu.be/SqLulXvf-64) |
+| **Enlace en Microsoft Stream** | [Ver video en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQAbXg4pk9VMR7BhMRjlDivvAX8lw_XnXH-JxP_goUCjSF0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=EvrPE2) |
 
-**Evidencia audiovisual:**
+</div>
 
-[![LoadMatch — About the Product](https://img.youtube.com/vi/SqLulXvf-64/hqdefault.jpg)](https://youtu.be/SqLulXvf-64)
+<p align="center">
+  <em>Tabla: Ficha técnica del video About-the-Product</em>
+</p>
 
-**Descripción del contenido:**
+<div align="center">
+  <a href="https://youtu.be/SqLulXvf-64">
+    <img src="https://img.youtube.com/vi/SqLulXvf-64/hqdefault.jpg" alt="Miniatura del video LoadMatch — About the Product" width="560">
+  </a>
+  <p><em>Figura: Video About-the-Product de LoadMatch (clic en la imagen para reproducirlo en YouTube)</em></p>
+</div>
 
-El material audiovisual presenta la propuesta de valor de LoadMatch, una plataforma diseñada para facilitar la conexión entre quienes necesitan transportar mercancías y quienes ofrecen servicios de transporte.
+### Descripción del contenido
 
-A través de la demostración de las interfaces, se expone cómo los usuarios pueden acceder a las funcionalidades principales de la aplicación, registrar solicitudes de transporte, consultar cargas y visualizar información relacionada con el estado de las operaciones.
+**Problema y propuesta de valor.** El video parte de la dificultad que enfrentan las empresas y los emprendedores para encontrar transporte de carga confiable y de la capacidad ociosa de los transportistas que viajan sin carga. A partir de ello, presenta a LoadMatch como una plataforma que reúne en un solo lugar la oferta y la demanda de transporte.
 
-El video busca transmitir los beneficios de centralizar estos procesos en una única plataforma digital, facilitando la comunicación, la organización y la gestión de servicios logísticos.
+**Recorrido por la aplicación.** Mediante la demostración de las interfaces, se muestra cómo los usuarios acceden a las funcionalidades principales: registrar solicitudes de transporte, consultar sus cargas por estado y revisar la información de cada operación.
+
+**Beneficios.** El video destaca las ventajas de centralizar estos procesos en una única plataforma digital: menos tiempo para conseguir un transportista, información ordenada de cada servicio y una comunicación más clara entre empresas y transportistas.
+
+### Relación con el desarrollo del producto
+
+El video complementa la Landing Page (sección 5.2) y las entrevistas de validación (sección 5.3), porque permite a un visitante comprender en pocos minutos qué ofrece LoadMatch antes de crear una cuenta. Una vez publicado, el video debe insertarse en la sección "Conoce LoadMatch" de la Landing Page, en lugar del aviso "Video disponible próximamente" señalado en el problema 16 de la evaluación heurística.
