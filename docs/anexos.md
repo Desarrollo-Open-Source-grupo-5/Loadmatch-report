@@ -216,7 +216,7 @@ Las grabaciones de CargoLink Labs se consultan en Microsoft Stream. La duración
 <tr>
 <td>TB2 · Exposición final de CargoLink Labs</td>
 <td>Por confirmar</td>
-<td>Enlace pendiente</td>
+<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQBwAJhO-RiuTbh8oZR-hv5PAdgxtm8o1vORKnSm-KZFchg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=nHsTNT">https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQBwAJhO-RiuTbh8oZR-hv5PAdgxtm8o1vORKnSm-KZFchg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=nHsTNT</a></td>
 </tr>
 </tbody>
 </table>
