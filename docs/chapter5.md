@@ -206,15 +206,15 @@ El incremento contiene navegación adaptable, propuesta de valor, indicadores de
 | **Sprint Planning Background**  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | Date                            | 07/09/2026                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | Time                            | 08:30 p.m.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| Location                        | Google meet                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Location                        | Google Meet                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | Prepared By                     | Christoper Steven Rivas Castillo                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Attendees (to planning meeting) | Noriega Collado, Jean Fabio<br>Simon Calderon, Ismael Sebastian<br>Collantes Artola, Marco Antonio<br>Benigno Montero, Harold Fauskorp<br>Rivas Castillo, Christoper Steven                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Sprint 1 Review Summary         | Se publicó la versión 1.0.0 de la Landing Page en GitHub Pages. Se completaron 10 de las 11 User Stories del sprint (25 de 27 Story Points): propuesta de valor, catálogo de vehículos, formulario de contacto, cambio de idioma, precios, preguntas frecuentes, navegación adaptable, acceso a la aplicación por segmento, testimonios e información legal. US28 (videos) queda en curso porque los videos About-the-Product y About-the-Team se publican en AV2; la página muestra un aviso de disponibilidad próxima en su lugar.                                                                                                                                   |
+| Sprint 1 Review Summary         | Se publicó la versión 1.0.0 de la Landing Page en GitHub Pages. Se completaron 10 de las 11 User Stories del sprint (23 de 25 Story Points): propuesta de valor, catálogo de vehículos, formulario de contacto, cambio de idioma, precios, preguntas frecuentes, navegación adaptable, acceso a la aplicación por segmento, testimonios e información legal. US28 (videos) queda en curso porque los videos About-the-Product y About-the-Team se publican en AV2; la página muestra un aviso de disponibilidad próxima en su lugar.                                                                                                                                   |
 | Sprint 1 Retrospective Summary  | El equipo destacó la división del Landing Page en ramas por sección, que permitió trabajar en paralelo y dejar evidencia por integrante. Como aspectos por mejorar se identificaron: registrar en Jira desde el inicio todas las historias del Landing Page (ocho se agregaron durante el sprint), integrar las ramas a `develop` de forma continua para evitar conflictos acumulados, revisar el orden de los archivos CSS antes de fusionar, y contrastar el backlog con los wireframes antes de retirar una sección. Para el Sprint 2 se acordó mantener GitFlow con Pull Requests y _Create a merge commit_, y estimar con más holgura la integración entre ramas. |
 | **Sprint Goal & User Stories**  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | Sprint 1 Goal                   | Nuestro foco está en publicar el Landing Page de LoadMatch para comunicar el modelo de negocio y captar leads tempranos de empresas y transportistas. Se logra cuando el sitio está desplegado y accesible públicamente.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Sprint 1 Velocity               | 25                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Sum of Story Points             | 27 puntos comprometidos: US12 = 3, US13 = 2, US14 = 2, US21 = 3, US22 = 2, US23 = 2, US24 = 3, US25 = 2, US26 = 2, US27 = 2 y US28 = 2. Completados: 25.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Sprint 1 Velocity | 25 puntos de capacidad indicados en la planificación. En el cierre se completaron 23 puntos de las historias incluidas en Jira. |
+| Sum of Story Points             | 25 puntos de alcance final: US12 = 3, US13 = 2, US14 = 2, US21 = 3, US22 = 2, US23 = 2, US24 = 3, US25 = 2, US26 = 2, US27 = 2 y US28 = 2. Completados: 23.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 _Nota. El sprint se planificó del 12/09 al 15/09 con US12, US13 y US14 (7 puntos). Durante su ejecución se registraron en Jira las historias US21 a US28, que cubren secciones del Landing Page ya incluidas en el diseño del Capítulo IV, y la fecha de cierre se extendió al 16/09 para completar la integración y el despliegue. US28 se trasladó al Product Backlog al cerrar el sprint._
 
@@ -258,7 +258,7 @@ _Nota. Emilia participó en la planificación y se retiró del curso durante el 
        width="900">
 </p>
 
-**_Figura._** Informe del Sprint 1 en Jira: 10 User Stories finalizadas (25 Story Points) y US28 en curso (2 Story Points), que pasa al siguiente sprint.
+**_Figura._** Informe del Sprint 1 en Jira: 10 User Stories finalizadas (23 Story Points) y US28 en curso (2 Story Points), que pasa al siguiente sprint.
 
 <p align="center">
   <img src="../assets/images/sprint1/SprintBurndown.png"
@@ -276,7 +276,7 @@ _Nota. Emilia participó en la planificación y se retiró del curso durante el 
 
 **_Figura._** Registro de cambios del alcance del Sprint 1.
 
-El sprint se inició con US12, US13 y US14 (7 Story Points). Durante la revisión del sprint, el equipo registró en Jira las historias US21 a US28, que correspondían a secciones ya planificadas y en desarrollo en el repositorio. Estas se incorporaron formalmente el 16/09/2026 y aumentaron el compromiso en 18 Story Points, hasta 27. Por esa razón, el diagrama de trabajo pendiente muestra un salto al final del periodo.
+El sprint se inició con US12, US13 y US14 (7 Story Points). Durante la revisión del sprint, el equipo registró en Jira las historias US21 a US28, que correspondían a secciones ya planificadas y en desarrollo en el repositorio. Estas se incorporaron formalmente el 16/09/2026 y aumentaron el compromiso en 18 Story Points, hasta 25. Por esa razón, el diagrama de trabajo pendiente muestra un salto al final del periodo.
 
 _Nota. Las horas de las tareas no se suman con los Story Points._
 
@@ -284,7 +284,7 @@ _Nota. Las horas de las tareas no se suman con los Story Points._
 
 El incremento se desarrolló con GitFlow: una rama por sección, integración a `develop` mediante Pull Request con _Create a merge commit_ y publicación desde `main` con la etiqueta `v1.0.0`. La tabla resume un commit representativo por rama; el historial completo está disponible en el repositorio.
 
-| Repository             | Branch                        | Commit Id | Commit Message                                                                          | Commit Message Body           | Committed on |
+| Repository             | Branch                        | Commit Id | Commit Message                                                                          | Descripción del cambio           | Committed on |
 | ---------------------- | ----------------------------- | --------- | --------------------------------------------------------------------------------------- | ----------------------------- | ------------ |
 | Loadmatch-landing-page | feature/project-setup         | 8d13c00   | feat(seo): add HTML5 skeleton with SEO and Open Graph meta tags                         | Esqueleto HTML5 con metadatos | 12/09/2026   |
 | Loadmatch-landing-page | feature/design-tokens         | 7a8d52c   | feat(tokens): add colour, spacing, type and radius design tokens                        | Tokens del sistema de diseño  | 12/09/2026   |
@@ -327,6 +327,8 @@ El incremento se desarrolló con GitFlow: una rama por sección, integración a 
 | `docs/terms-and-conditions.html`                      | Términos, privacidad, cookies y accesibilidad.                                                                                        |
 | `CHANGELOG.md`                                        | Registro de cambios de la versión 1.0.0.                                                                                              |
 | `.editorconfig`, `.gitignore`, `.nojekyll`, `LICENSE` | Convenciones de formato, exclusiones, publicación estática y licencia MIT.                                                            |
+
+Los commits de esta tabla contienen únicamente el asunto en Git. La descripción en español identifica el aporte de cada cambio.
 
 #### 5.2.1.5. Execution Evidence for Sprint Review
 
@@ -539,7 +541,7 @@ El objetivo y periodo provienen de las capturas de Jira proporcionadas por el eq
 | Location                                                | Virtual.                                                                                                                                                                                                                                                                                                                                                                                         |
 | Prepared By                                             | Harold Fauskorp Benigno Montero.                                                                                                                                                                                                                                                                                                                                                                 |
 | Attendees (to planning meeting)                         | Harold Fauskorp Benigno Montero, Jean Fabio Noriega Collado, Ismael Sebastian Simon Calderon, Christoper Steven Rivas Castillo y Marco Antonio Collantes Artola.                                                                                                                                                                                                                                 |
-| Sprint 1 Review Summary                                 | El Sprint 1 publicó la Landing Page. Se documentaron 25 de 27 Story Points completados y US28 pendiente; los accesos a la aplicación dependían de configurar su destino público.                                                                                                                                                                                                                 |
+| Sprint 1 Review Summary                                 | El Sprint 1 publicó la Landing Page. Se documentaron 23 de 25 Story Points completados y US28 pendiente; los accesos a la aplicación dependían de configurar su destino público.                                                                                                                                                                                                                 |
 | Sprint 1 Retrospective Summary                          | Se identificó la necesidad de registrar el alcance oportunamente en Jira, integrar las ramas de manera continua y contrastar el backlog con los diseños. Sprint 2 mantiene responsabilidades por funcionalidad y evidencia de integración mediante ramas y Pull Requests.                                                                                                                        |
 | **Sprint Goal & User Stories**                          |                                                                                                                                                                                                                                                                                                                                                                                                  |
 | Sprint 2 Goal (registrado en Jira)                      | Nuestro foco está en publicar la primera versión de la Web Application de LoadMatch para que las empresas publiquen y consulten sus solicitudes de carga y los transportistas encuentren fletes disponibles, y en completar el Landing Page con la sección de videos. Se logra cuando la aplicación está desplegada, es accesible desde los botones del Landing Page y respeta el Design System. |
@@ -597,28 +599,28 @@ _Figura. Registro de Jira: 18 historias finalizadas, responsables HM, JC, CC, IS
 
 **Subtareas del Sprint Backlog**
 
-**Criterio de estimación:** las historias del Sprint 2 se estimaron con Story Points en Jira, con un total de 49 puntos. Sus valores se muestran en la tabla de historias anterior. Las subtareas descomponen ese trabajo y no tienen estimaciones independientes registradas; no se convierten ni se suman nuevamente los puntos de sus historias.
+Las 18 historias suman 49 puntos. Al revisar los registros del Sprint 2 el 29/11, 0 de sus 18 subtareas tenían una estimación verificable en el campo de tiempo o en la descripción. Para T11 se conserva también la cifra de su planificación original. El resto figura como «Sin registro» para distinguir la ausencia de estimación del tiempo efectivamente dedicado.
 
-| User Story Id | Work Item/Task Id | Work Item/Task Title                                                                | Assigned To (subtarea) | Status     |
-| ------------- | ----------------- | ----------------------------------------------------------------------------------- | ---------------------- | ---------- |
-| US28          | T11 / US-40       | Implementación de la sección de videos                                              | Ismael Simon (IS)      | Finalizada |
-| US49          | T14 / US-79       | Configuración del tema de Angular Material con los tokens del Design System         | Jean Noriega (JC)      | Finalizada |
-| US44          | T12 / US-77       | Inicialización del proyecto Angular con estructura por bounded context              | Harold Benigno (HM)    | Finalizada |
-| US45          | T13 / US-78       | Configuración de json-server con los recursos del dominio                           | Harold Benigno (HM)    | Finalizada |
-| US04          | T20 / US-85       | Implementación del formulario de publicación de solicitud de carga                  | Christoper Rivas (CC)  | Finalizada |
-| US37          | T21 / US-86       | Implementación del listado de cargas de la empresa con filtro por estado            | Ismael Simon (IS)      | Finalizada |
-| US06          | T22 / US-87       | Implementación de la búsqueda de fletes disponibles con filtros                     | Harold Benigno (HM)    | Finalizada |
-| US05          | T23 / US-88       | Implementación de la cancelación de solicitud con motivo                            | Harold Benigno (HM)    | Finalizada |
-| US38          | T24 / US-89       | Implementación de la edición de solicitud publicada                                 | Ismael Simon (IS)      | Finalizada |
-| US42          | T26 / US-91       | Implementación del detalle de la solicitud con los datos del transportista asignado | Ismael Simon (IS)      | Finalizada |
-| US40          | T27 / US-92       | Implementación del detalle de flete para el transportista                           | Marco Collantes (MA)   | Finalizada |
-| US48          | T25 / US-90       | Configuración de ngx-translate con en.json y es.json y selector de idioma           | Jean Noriega (JC)      | Finalizada |
-| US36          | T28 / US-93       | Implementación del dashboard de la empresa                                          | Marco Collantes (MA)   | Finalizada |
-| US39          | T29 / US-94       | Implementación de los filtros avanzados de búsqueda de fletes                       | Marco Collantes (MA)   | Finalizada |
-| US11          | T31 / US-96       | Implementación del historial de servicios del transportista                         | Harold Benigno (HM)    | Finalizada |
-| US09          | T32 / US-97       | Implementación del seguimiento de carga para la empresa                             | Marco Collantes (MA)   | Finalizada |
-| US35          | T33 / US-98       | Implementación de la consulta del estado de validación de documentos                | Harold Benigno (HM)    | Finalizada |
-| US41          | T30 / US-95       | Implementación de la vista Mis viajes del transportista                             | Ismael Simon (IS)      | Finalizada |
+| Historia | Tarea / Jira | Trabajo de ingeniería | Estimación en horas | Responsable | Estado |
+| --- | --- | --- | --- | --- | --- |
+| US28 | T11 / US-40 | Implementación de la sección de videos | 3 h en Sprint 1 | Ismael Simon (IS) | Finalizada |
+| US49 | T14 / US-79 | Configuración del tema de Angular Material con los tokens del Design System | Sin registro | Jean Noriega (JC) | Finalizada |
+| US44 | T12 / US-77 | Inicialización del proyecto Angular con estructura por bounded context | Sin registro | Harold Benigno (HM) | Finalizada |
+| US45 | T13 / US-78 | Configuración de json-server con los recursos del dominio | Sin registro | Harold Benigno (HM) | Finalizada |
+| US04 | T20 / US-85 | Implementación del formulario de publicación de solicitud de carga | Sin registro | Christoper Rivas (CC) | Finalizada |
+| US37 | T21 / US-86 | Implementación del listado de cargas de la empresa con filtro por estado | Sin registro | Ismael Simon (IS) | Finalizada |
+| US06 | T22 / US-87 | Implementación de la búsqueda de fletes disponibles con filtros | Sin registro | Harold Benigno (HM) | Finalizada |
+| US05 | T23 / US-88 | Implementación de la cancelación de solicitud con motivo | Sin registro | Harold Benigno (HM) | Finalizada |
+| US38 | T24 / US-89 | Implementación de la edición de solicitud publicada | Sin registro | Ismael Simon (IS) | Finalizada |
+| US42 | T26 / US-91 | Implementación del detalle de la solicitud con los datos del transportista asignado | Sin registro | Ismael Simon (IS) | Finalizada |
+| US40 | T27 / US-92 | Implementación del detalle de flete para el transportista | Sin registro | Marco Collantes (MA) | Finalizada |
+| US48 | T25 / US-90 | Configuración de ngx-translate con en.json y es.json y selector de idioma | Sin registro | Jean Noriega (JC) | Finalizada |
+| US36 | T28 / US-93 | Implementación del dashboard de la empresa | Sin registro | Marco Collantes (MA) | Finalizada |
+| US39 | T29 / US-94 | Implementación de los filtros avanzados de búsqueda de fletes | Sin registro | Marco Collantes (MA) | Finalizada |
+| US11 | T31 / US-96 | Implementación del historial de servicios del transportista | Sin registro | Harold Benigno (HM) | Finalizada |
+| US09 | T32 / US-97 | Implementación del seguimiento de carga para la empresa | Sin registro | Marco Collantes (MA) | Finalizada |
+| US35 | T33 / US-98 | Implementación de la consulta del estado de validación de documentos | Sin registro | Harold Benigno (HM) | Finalizada |
+| US41 | T30 / US-95 | Implementación de la vista Mis viajes del transportista | Sin registro | Ismael Simon (IS) | Finalizada |
 
 Las 18 historias y sus 18 subtareas figuran Finalizadas. T11 / US-40 fue trasladada desde Sprint 1 y conserva en su descripción una mención a IDs de YouTube pendientes; su estado cerrado no acredita por sí solo que los videos estén publicados. El equipo proporcionó el enlace y la captura del video de navegación del Sprint 2, incorporados en 5.2.2.5; esa evidencia es distinta de confirmar los videos About-the-Product y About-the-Team incrustados en la landing.
 
@@ -658,7 +660,7 @@ US50 (pruebas unitarias y despliegue) permanece en el backlog: se distingue la p
 
 Las evidencias siguientes corresponden a commits públicos del frontend y la landing consultados para el periodo del Sprint 2. Las fechas se presentan en **America/Lima (UTC−05:00)**; algunos commits fechados el 6 de octubre en UTC pertenecen todavía al 5 de octubre en Lima. La columna de descripción resume el cambio; no se presenta como un body textual del commit.
 
-| Repository   | Branch / evidencia de integración                    | Commit Id | Commit Message                                                                                   | Commit Message Body / descripción                | Committed on (Lima) |
+| Repository   | Branch / evidencia de integración                    | Commit Id | Commit Message                                                                                   | Descripción del cambio                | Committed on (Lima) |
 | ------------ | ---------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------ | ------------------- |
 | Frontend     | feature/project-setup-and-shared, PR #1              | a742387   | chore(setup): configure Angular 22 workspace with Material, ngx-translate, Karma and json-server | Configuración del workspace y dependencias.      | 03/10/2026          |
 | Frontend     | feature/project-setup-and-shared, PR #1              | a3d17b7   | chore(api): add environments and json-server mock API with seed data                             | Entornos, API simulada y datos de prueba.        | 03/10/2026          |
@@ -682,6 +684,8 @@ Las evidencias siguientes corresponden a commits públicos del frontend y la lan
 | Landing Page | main                                                 | 245b3b9   | fix(cta): use direct web application links                                                       | URL absoluta en los ocho href de los CTA.        | 05/10/2026          |
 
 **Repositorios:** Frontend: https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application y Landing Page: https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-landing-page. Los PR #1–#15 evidencian integración de funcionalidades a `develop`; #16 y #17 documentan ajustes de despliegue hacia `main`. Los cambios de CTA están registrados directamente en `main`; no se les atribuye una rama feature o un Pull Request inexistente.
+
+Los commits de esta tabla contienen únicamente el asunto en Git. La descripción en español identifica el aporte de cada cambio.
 
 #### 5.2.2.5. Execution Evidence for Sprint Review
 
@@ -890,31 +894,33 @@ _Desarrollado por: Marco Antonio Collantes Artola (Markollantes2307)_
 
 ### 5.2.3. Sprint 3
 
-El Sprint 3, denominado **Web Services**, comprende del 25 de octubre al 8 de noviembre de 2026 según Jira. Su propósito es publicar la primera versión de los RESTful Web Services de LoadMatch, desarrollados con Spring Boot, Spring Data JPA y PostgreSQL y documentados con OpenAPI, e integrarlos con la Web Application para reemplazar la API simulada utilizada en el Sprint 2. El alcance prioriza la gestión de identidad (registro, inicio y cierre de sesión con JWT y rutas protegidas por rol) y el flujo principal de intermediación: publicar una solicitud, encontrar y aceptar un flete, actualizar el estado del viaje y confirmar la entrega.
+El Sprint 3, denominado **Web Services**, abrió el 25 de octubre. La agenda inicial contemplaba el 8 de noviembre, Jira registró el 10 de noviembre como fin previsto y el equipo cerró el sprint el 12 de noviembre de 2026. Su propósito es publicar la primera versión de los RESTful Web Services de LoadMatch, desarrollados con Spring Boot, Spring Data JPA y PostgreSQL y documentados con OpenAPI, e integrarlos con la Web Application para reemplazar la API simulada utilizada en el Sprint 2. El alcance prioriza la gestión de identidad (registro, inicio y cierre de sesión con JWT y rutas protegidas por rol) y el flujo principal de intermediación: publicar una solicitud, encontrar y aceptar un flete, actualizar el estado del viaje y confirmar la entrega.
 
 El sprint incorpora 16 historias por 49 Story Points, equivalentes al 52 % de los 95 puntos que quedaban en el Product Backlog al cierre del Sprint 2. No se crearon historias nuevas: las actividades técnicas transversales (proyecto base, configuración de OpenAPI, pruebas y despliegue de los servicios) se registran como subtareas de las historias existentes.
 
 #### 5.2.3.1. Sprint Planning 3
 
-<!-- PENDIENTE: completar Time y Attendees con los datos reales de la reunión de planificación del 26/10/2026 (prevista a las 10:30 p. m. en Microsoft Teams). Si la fecha o la plataforma cambian, actualizar Date y Location. -->
-
 | Sprint #                           | Sprint 3 — Web Services                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Sprint Planning Background**     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Periodo del sprint                 | 2026-10-25 a 2026-11-08                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Periodo del sprint | 25/10/2026–12/11/2026, según apertura y cierre registrados. |
 | Inicio registrado en Jira          | 25/10/2026, 01:23 a. m. (America/Lima).                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Fin previsto registrado en Jira    | 08/11/2026, 11:59 p. m. (America/Lima).                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Fin previsto registrado en Jira | 10/11/2026, 11:59 p. m. (Lima). Cierre efectivo el 12/11/2026 a las 02:02 a. m. |
 | Date (planning meeting)            | 2026-10-26                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Time                               | _Por completar tras la reunión._                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Time | 10:30–11:30 p. m. (Lima), horario programado en la convocatoria. |
 | Location                           | Virtual (Microsoft Teams).                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Prepared By                        | Harold Fauskorp Benigno Montero.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Attendees (to planning meeting)    | _Por completar tras la reunión._                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Attendees (to planning meeting) | El acta debe confirmar quiénes asistieron. La convocatoria acredita el horario y los temas previstos. |
 | Sprint 2 Review Summary            | El Sprint 2 publicó la primera versión de la Web Application en Vercel, organizada por bounded contexts y conectada a una API simulada con JSON Server desplegada en Render. Jira registra 18 historias finalizadas por 49 Story Points. Quedaron pendientes el backend real, la autenticación y la persistencia de los datos.                                                                                                                                            |
 | Sprint 2 Retrospective Summary     | El alcance aumentó de 22 a 49 puntos después de iniciar el sprint y los cierres se concentraron al final. Para el Sprint 3 se acuerda comprometer el alcance completo desde el inicio, mantener actualizado el estado de las subtareas y reunir las evidencias de ejecución y despliegue junto con la implementación.                                                                                                                                                     |
 | **Sprint Goal & User Stories**     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | Sprint 3 Goal (registrado en Jira) | Nuestro foco está en habilitar el acceso seguro y el flujo principal de intermediación de LoadMatch sobre una API real. Creemos que permite que empresas y transportistas creen su cuenta, inicien sesión y completen el ciclo publicar, aceptar y entregar con datos persistentes. Se confirma cuando un usuario de cada segmento se registra, inicia sesión y completa ese ciclo en la Web Application desplegada consumiendo los Web Services documentados en Swagger. |
-| Sprint 3 Velocity                  | 49 Story Points, tomando como referencia los 49 puntos completados en el Sprint 2.                                                                                                                                                                                                                                                                                                                                                                                        |
+| Sprint 3 Velocity                  | La planificación tomó los 49 puntos completados en el Sprint 2 como referencia. La velocidad efectiva del Sprint 3 fue de 26 puntos.                                                                                                                                                                                                                                                                                                                                                                                        |
 | Sum of Story Points                | 49 Story Points, comprometidos en su totalidad al inicio del sprint.                                                                                                                                                                                                                                                                                                                                                                                                      |
+
+![Convocatoria de la planificación del Sprint 3](../assets/images/sprint3/PlanningAgenda.jpeg)
+
+*Agenda para el lunes 26 de octubre. El equipo programó la revisión de las 16 historias y sus 49 puntos.*
 
 #### 5.2.3.2. Aspect Leaders and Collaborators
 
@@ -928,7 +934,7 @@ La matriz LACX organiza los aspectos del Sprint 3 según las historias asignadas
 | Rivas Castillo, Christoper Steven | CODERT0PH        | —                                 | —                   | C                                         | L                                    | —                    |
 | Collantes Artola, Marco Antonio   | Markollantes2307 | —                                 | C                   | —                                         | —                                    | L                    |
 
-**L (líder del aspecto):** integrante responsable de ese bloque funcional del sprint; coordina su desarrollo y responde por su avance. No corresponde al liderazgo general del equipo. **C (colaborador):** integrante que apoya el aspecto porque su trabajo depende de él o lo complementa. **—:** sin participación prevista en ese aspecto. Las colaboraciones se contrastarán al cierre del sprint con los commits y Pull Requests registrados en 5.2.3.4 y 5.2.3.8.
+**L (líder del aspecto):** integrante responsable de ese bloque funcional del sprint; coordina su desarrollo y responde por su avance. No corresponde al liderazgo general del equipo. **C (colaborador):** integrante que apoya el aspecto porque su trabajo depende de él o lo complementa. **—:** sin participación prevista en ese aspecto. Las secciones 5.2.3.4 y 5.2.3.8 permiten contrastar la asignación con las contribuciones registradas.
 
 #### 5.2.3.3. Sprint Backlog 3
 
@@ -936,61 +942,64 @@ El Sprint Backlog 3 se centra en reemplazar la API simulada por los Web Services
 
 **Tablero:** https://upc-team-m57tll9j.atlassian.net/jira/software/projects/US/boards/2. El acceso debe comprobarse con la cuenta del docente; el enlace no garantiza acceso público.
 
-<!-- PENDIENTE: insertar captura del tablero del Sprint 3 en Jira (assets/images/sprint3/SprintBoard.png). -->
+![Burndown del Sprint 3, con el objetivo y el fin previsto en Jira](../assets/images/sprint3/SprintBoard.png)
 
-**Verificación directa de Jira:** 25/10/2026, zona America/Lima. Se consultaron el sprint "Sprint 3 - Web Services" del tablero CL (2), sus 16 historias y sus 19 subtareas.
+*De los 49 puntos comprometidos, 26 correspondían a historias finalizadas al cierre y 23 quedaron pendientes. La línea roja del burndown muestra cómo evolucionó el trabajo restante.*
 
-| User Story Id | Jira key | Story Title                                          | Story Points | Estimation (Hours) | Assigned To           | Status      |
+**Resultado al cierre.** El 12 de noviembre a las 02:02 a. m. (Lima), ocho de las 16 historias estaban finalizadas, seis en curso y dos por hacer. De las 19 subtareas, 14 estaban finalizadas, dos en curso y tres por hacer. Para ambas tablas se consultó el historial de transiciones de cada clave de Jira hasta la hora de cierre. Por ejemplo, T37 ya figuraba como finalizada y T38 seguía en curso. <https://upc-team-m57tll9j.atlassian.net/browse/US-102> · <https://upc-team-m57tll9j.atlassian.net/browse/US-103>
+
+| User Story Id | Jira key | Story Title                                          | Story Points | Estimation (Hours) | Assigned To           | Estado al cierre |
 | ------------- | -------- | ---------------------------------------------------- | -----------: | -----------------: | --------------------- | ----------- |
-| US15          | US-3     | Autenticación basada en JWT                          |            3 |                8 h | Harold Benigno (HM)   | En progreso |
-| US03          | US-17    | Inicio de sesión                                     |            2 |                6 h | Harold Benigno (HM)   | En progreso |
-| US29          | US-49    | Cierre de sesión                                     |            1 |                4 h | Harold Benigno (HM)   | En progreso |
-| US46          | US-66    | Rutas protegidas por rol                             |            3 |                4 h | Harold Benigno (HM)   | Por hacer   |
-| US47          | US-67    | Interceptor HTTP de autenticación y errores          |            3 |                4 h | Harold Benigno (HM)   | Por hacer   |
-| US01          | US-2     | Registro de Empresa                                  |            3 |                6 h | Jean Noriega (JC)     | En progreso |
-| US02          | US-4     | Registro de Transportista                            |            3 |                6 h | Jean Noriega (JC)     | En progreso |
-| US31          | US-51    | Gestión del perfil de empresa                        |            2 |                5 h | Jean Noriega (JC)     | Finalizado  |
-| US32          | US-52    | Gestión del perfil de transportista                  |            2 |                5 h | Jean Noriega (JC)     | Finalizado  |
-| US16          | US-12    | Endpoint de creación de solicitud de carga           |            3 |                6 h | Ismael Simon (IS)     | Finalizado  |
-| US08          | US-13    | Actualización de estado del viaje                    |            3 |                6 h | Ismael Simon (IS)     | Finalizado  |
-| US50          | US-70    | Pruebas unitarias y despliegue de la Web Application |            5 |                8 h | Ismael Simon (IS)     | En progreso |
-| US07          | US-11    | Aceptación de viaje                                  |            5 |                8 h | Christoper Rivas (CC) | Finalizado  |
-| US56          | US-76    | Confirmación de entrega por la empresa               |            3 |                6 h | Christoper Rivas (CC) | Finalizado  |
-| US17          | US-9     | Endpoint de matching geoespacial                     |            5 |                8 h | Marco Collantes (MA)  | Finalizado  |
-| US33          | US-53    | Gestión de vehículos del transportista               |            3 |                6 h | Marco Collantes (MA)  | Finalizado  |
-|               |          | **Total**                                            |       **44** |           **96 h** |                       |             |
+| US15          | US-3     | Autenticación basada en JWT                          |            3 |                8 h | Harold Benigno (HM)   | En curso |
+| US03          | US-17    | Inicio de sesión                                     |            2 |                6 h | Harold Benigno (HM)   | En curso |
+| US29          | US-49    | Cierre de sesión                                     |            1 |                4 h | Harold Benigno (HM)   | En curso |
+| US46          | US-66    | Rutas protegidas por rol                             |            3 |                4 h | Harold Benigno (HM)   | Por hacer |
+| US47          | US-67    | Interceptor HTTP de autenticación y errores          |            3 |                4 h | Harold Benigno (HM)   | Por hacer |
+| US01          | US-2     | Registro de Empresa                                  |            3 |                6 h | Jean Noriega (JC)     | En curso |
+| US02          | US-4     | Registro de Transportista                            |            3 |                6 h | Jean Noriega (JC)     | En curso |
+| US31          | US-51    | Gestión del perfil de empresa                        |            2 |                5 h | Jean Noriega (JC)     | Finalizada |
+| US32          | US-52    | Gestión del perfil de transportista                  |            2 |                5 h | Jean Noriega (JC)     | Finalizada |
+| US16          | US-12    | Endpoint de creación de solicitud de carga           |            3 |                6 h | Ismael Simon (IS)     | Finalizada |
+| US08          | US-13    | Actualización de estado del viaje                    |            3 |                6 h | Ismael Simon (IS)     | Finalizada |
+| US50          | US-70    | Pruebas unitarias y despliegue de la Web Application |            5 |                8 h | Ismael Simon (IS)     | En curso |
+| US07          | US-11    | Aceptación de viaje                                  |            5 |                8 h | Christoper Rivas (CC) | Finalizada |
+| US56          | US-76    | Confirmación de entrega por la empresa               |            3 |                6 h | Christoper Rivas (CC) | Finalizada |
+| US17          | US-9     | Endpoint de matching geoespacial                     |            5 |                8 h | Marco Collantes (MA)  | Finalizada |
+| US33          | US-53    | Gestión de vehículos del transportista               |            3 |                6 h | Marco Collantes (MA)  | Finalizada |
+|               |          | **Total**                                            |       **49** |           **96 h** |                       |             |
 
 **Subtareas del Sprint Backlog**
 
-<!-- PENDIENTE: completar la estimación en horas de cada subtarea acordada en el Sprint Planning (registrarla también en Jira) y actualizar los estados al cierre del sprint. -->
+Las horas de la tabla corresponden a las estimaciones de trabajo. Las historias tienen una estimación global y sus subtareas la descomponen. Sumarlas dos veces inflaría el alcance.
 
-| User Story Id | Work Item/Task Id | Work Item/Task Title                                                                     | Estimation (Hours) | Assigned To           | Status      |
+| User Story Id | Work Item/Task Id | Work Item/Task Title                                                                     | Estimation (Hours) | Assigned To           | Estado al cierre |
 | ------------- | ----------------- | ---------------------------------------------------------------------------------------- | -----------------: | --------------------- | ----------- |
-| US15          | T34 / US-99       | Inicialización del proyecto Spring Boot con PostgreSQL y estructura por bounded context  |                8 h | Harold Benigno (HM)   | Finalizado  |
-| US15          | T35 / US-100      | Configuración de springdoc-openapi (Swagger UI) para la documentación de la API          |                4 h | Harold Benigno (HM)   | Finalizado  |
-| US15          | T36 / US-101      | Implementación de la autenticación JWT con Spring Security                               |                8 h | Harold Benigno (HM)   | En progreso |
-| US03          | T37 / US-102      | Implementación del endpoint de inicio de sesión y la vista de login                      |                5 h | Harold Benigno (HM)   | En progreso |
-| US29          | T38 / US-103      | Implementación del cierre de sesión en la Web Application                                |                4 h | Harold Benigno (HM)   | En progreso |
-| US46          | T39 / US-104      | Implementación de guards de rutas por rol                                                |                4 h | Harold Benigno (HM)   | Por hacer   |
-| US47          | T40 / US-105      | Implementación del interceptor HTTP de token y manejo de errores                         |                4 h | Harold Benigno (HM)   | Por hacer   |
-| US01          | T41 / US-106      | Implementación del registro de empresa (endpoint y formulario)                           |                6 h | Jean Noriega (JC)     | En progreso |
-| US02          | T42 / US-107      | Implementación del registro de transportista (endpoint y formulario)                     |                6 h | Jean Noriega (JC)     | En progreso |
-| US31          | T43 / US-108      | Implementación de la gestión del perfil de empresa                                       |                5 h | Jean Noriega (JC)     | Finalizado  |
-| US32          | T44 / US-109      | Implementación de la gestión del perfil de transportista                                 |                5 h | Jean Noriega (JC)     | Finalizado  |
-| US16          | T45 / US-110      | Implementación del endpoint POST de solicitudes de carga e integración con el formulario |                6 h | Ismael Simon (IS)     | Finalizado  |
-| US08          | T46 / US-111      | Implementación de la actualización de estado del viaje                                   |                6 h | Ismael Simon (IS)     | Finalizado  |
-| US50          | T47 / US-112      | Configuración de pruebas unitarias y flujo de GitHub Actions                             |                6 h | Ismael Simon (IS)     | Por hacer   |
-| US50          | T48 / US-113      | Despliegue de los Web Services y la base de datos PostgreSQL                             |                8 h | Ismael Simon (IS)     | Finalizado  |
-| US07          | T49 / US-114      | Implementación de la aceptación de viaje por el transportista                            |                8 h | Christoper Rivas (CC) | Finalizado  |
-| US56          | T50 / US-115      | Implementación de la confirmación de entrega por la empresa                              |                6 h | Christoper Rivas (CC) | Finalizado  |
-| US17          | T51 / US-116      | Implementación del endpoint de matching geoespacial con la fórmula de Haversine          |                8 h | Marco Collantes (MA)  | Finalizado  |
-| US33          | T52 / US-117      | Implementación de la gestión de vehículos del transportista                              |                6 h | Marco Collantes (MA)  | Finalizado  |
+| US15          | T34 / US-99       | Inicialización del proyecto Spring Boot con PostgreSQL y estructura por bounded context  |                8 h | Harold Benigno (HM)   | Finalizada |
+| US15          | T35 / US-100      | Configuración de springdoc-openapi (Swagger UI) para la documentación de la API          |                4 h | Harold Benigno (HM)   | Finalizada |
+| US15          | T36 / US-101      | Implementación de la autenticación JWT con Spring Security                               |                8 h | Harold Benigno (HM)   | En curso |
+| US03          | T37 / US-102      | Implementación del endpoint de inicio de sesión y la vista de login                      |                5 h | Harold Benigno (HM)   | Finalizada |
+| US29          | T38 / US-103      | Implementación del cierre de sesión en la Web Application                                |                4 h | Harold Benigno (HM)   | En curso |
+| US46          | T39 / US-104      | Implementación de guards de rutas por rol                                                |                4 h | Harold Benigno (HM)   | Por hacer |
+| US47          | T40 / US-105      | Implementación del interceptor HTTP de token y manejo de errores                         |                4 h | Harold Benigno (HM)   | Por hacer |
+| US01          | T41 / US-106      | Implementación del registro de empresa (endpoint y formulario)                           |                6 h | Jean Noriega (JC)     | Finalizada |
+| US02          | T42 / US-107      | Implementación del registro de transportista (endpoint y formulario)                     |                6 h | Jean Noriega (JC)     | Finalizada |
+| US31          | T43 / US-108      | Implementación de la gestión del perfil de empresa                                       |                5 h | Jean Noriega (JC)     | Finalizada |
+| US32          | T44 / US-109      | Implementación de la gestión del perfil de transportista                                 |                5 h | Jean Noriega (JC)     | Finalizada |
+| US16          | T45 / US-110      | Implementación del endpoint POST de solicitudes de carga e integración con el formulario |                6 h | Ismael Simon (IS)     | Finalizada |
+| US08          | T46 / US-111      | Implementación de la actualización de estado del viaje                                   |                6 h | Ismael Simon (IS)     | Finalizada |
+| US50          | T47 / US-112      | Configuración de pruebas unitarias y flujo de GitHub Actions                             |                6 h | Ismael Simon (IS)     | Por hacer |
+| US50          | T48 / US-113      | Despliegue de los Web Services y la base de datos PostgreSQL                             |                8 h | Ismael Simon (IS)     | Finalizada |
+| US07          | T49 / US-114      | Implementación de la aceptación de viaje por el transportista                            |                8 h | Christoper Rivas (CC) | Finalizada |
+| US56          | T50 / US-115      | Implementación de la confirmación de entrega por la empresa                              |                6 h | Christoper Rivas (CC) | Finalizada |
+| US17          | T51 / US-116      | Implementación del endpoint de matching geoespacial con la fórmula de Haversine          |                8 h | Marco Collantes (MA)  | Finalizada |
+| US33          | T52 / US-117      | Implementación de la gestión de vehículos del transportista                              |                6 h | Marco Collantes (MA)  | Finalizada |
 
 Cada subtarea está asignada al mismo integrante que su historia, a diferencia del Sprint 2, donde 10 pares presentaban responsables distintos. La documentación OpenAPI de cada endpoint forma parte de la subtarea que lo implementa; T35 solo configura la herramienta.
 
-**Orden de ejecución:** la secuencia de las subtareas sigue el avance de la unidad Web Services del sílabo del curso (semanas 9 a 12). En la semana 10 se priorizan T34 y T35, ya que el resto de historias depende del proyecto base. T34 incluye la configuración de internacionalización de la API (mensajes de validación y error en inglés, como idioma por defecto, y en español), el manejo global de errores y una configuración de seguridad temporalmente abierta, para que los endpoints puedan desarrollarse sin esperar la autenticación. T36 (autenticación JWT) se ubica al final del sprint, en la semana 11, de acuerdo con el tema _Web Services Security – Part 1_; si no llega a completarse dentro del sprint, US15 se trasladará al Sprint 4 y se registrará en el Sprint Review. La internacionalización de la Web Application ya fue implementada en el Sprint 2 (US48); la de la API es un trabajo distinto, requerido por el enunciado para los Web Services.
+**Orden de ejecución:** la secuencia de las subtareas sigue el avance de la unidad Web Services del sílabo del curso (semanas 9 a 12). En la semana 10 se priorizan T34 y T35, ya que el resto de historias depende del proyecto base. T34 incluye la configuración de internacionalización de la API (mensajes de validación y error en inglés, como idioma por defecto, y en español), el manejo global de errores y una configuración de seguridad temporalmente abierta, para que los endpoints puedan desarrollarse sin esperar la autenticación. T36 (autenticación JWT) se ubica al final del sprint, en la semana 11, de acuerdo con el tema _Web Services Security – Part 1_; US15 vuelve a figurar en el alcance del Sprint 4, donde se integró la autenticación JWT. La internacionalización de la Web Application ya fue implementada en el Sprint 2 (US48); la de la API es un trabajo distinto, requerido por el enunciado para los Web Services.
 
-**Product Backlog restante:** tras incorporar estas historias al sprint, el backlog conserva 12 historias por 46 Story Points, previstas para el Sprint 4: documentos y validación MTC (US18, US19, US34), cancelación de viaje (US55), incidentes (US52), notificaciones (US43), calificaciones (US10, US51), pagos y liquidaciones (US20, US53, US54) y recuperación de contraseña (US30).
+**Product Backlog restante:** tras incorporar estas historias al sprint, el backlog conserva 12 historias por 46 Story Points, que en ese momento se consideraban para el Sprint 4: documentos y validación MTC (US18, US19, US34), cancelación de viaje (US55), incidentes (US52), notificaciones (US43), calificaciones (US10, US51), pagos y liquidaciones (US20, US53, US54) y recuperación de contraseña (US30). El alcance que finalmente se seleccionó figura en 5.2.4.3.
+
 
 #### 5.2.3.4. Development Evidence for Sprint Review
 
@@ -998,27 +1007,27 @@ Durante el Sprint 3, el equipo centró el desarrollo en la construcción de los 
 
 | Repositorio | Rama / Evidencia de integración                | ID de confirmación | Mensaje de confirmación                                                                  | Descripción del cambio                                                             | Confirmado en (Lima UTC−05:00) |
 | ----------- | ---------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------ |
-| Backend     | feature/project-setup, PR #1                   | 32d69d2            | build: initialize spring boot project with maven                                         | Inicialización del proyecto Spring Boot en Java 27 con dependencias Maven.         | 03/11/2026 12:18               |
-| Backend     | feature/project-setup, PR #1                   | 623bf9c            | chore(config): add postgresql datasource with dev and prod profiles                      | Configuración de la fuente de datos PostgreSQL para perfiles dev y prod.           | 03/11/2026 12:18               |
-| Backend     | feature/project-setup, PR #1                   | 1531189            | feat(shared): add virtual threads configuration                                          | Habilitación de Virtual Threads de Project Loom para el servidor embebido.         | 03/11/2026 12:18               |
-| Backend     | feature/openapi-configuration, PR #2           | 0e9661a            | feat(shared): openapi configuration with bearer authentication                           | Configuración de SpringDoc OpenAPI con esquema Bearer.                             | 03/11/2026 12:19               |
-| Backend     | feature/iam-sign-in, PR #4                     | e054a63            | feat(iam): add sign-in and user endpoints                                                | Implementación de TokensController (/api/v1/tokens) y UsersController en IAM.      | 03/11/2026 22:58               |
-| Backend     | feature/load-request-management, PR #5         | f9e6aa0            | feat(freight): add load request aggregate with route, dimensions and money value objects | Implementación del agregado LoadRequest con objetos de valor.                      | 06/11/2026 10:23               |
-| Backend     | feature/load-request-management, PR #5         | 762ce21            | feat(freight): add load request endpoints                                                | Implementación de LoadRequestsController para creación y consulta de cargas.       | 06/11/2026 10:23               |
-| Backend     | feature/shipper-registration, PR #6            | 880bf32            | feat(profiles): add shipper registration endpoint                                        | Implementación de ShippersController (/api/v1/shippers) para registro de empresas. | 06/11/2026 10:26               |
-| Backend     | feature/carrier-registration-enablement, PR #8 | 59716e5            | feat(profiles): add carrier registration and enablement endpoints                        | Endpoints para registro y habilitación de transportistas con licencia MTC.         | 06/11/2026 10:32               |
-| Backend     | feature/shipper-profile-update, PR #9          | d5fd9b7            | feat(profiles): handle shipper profile updates in command service                        | Manejador de comando para actualización de perfil de empresa.                      | 06/11/2026 16:12               |
-| Backend     | feature/fleet-management, PR #10               | 107edf7            | feat(fleet): add vehicle and vehicle type endpoints                                      | Implementación de VehiclesController y VehicleTypesController para flota.          | 06/11/2026 20:01               |
-| Backend     | feature/trip-acceptance, PR #12                | ecf0fa1            | feat(trip): add trip acceptance and query endpoints                                      | Implementación de TripsController (/api/v1/trips) para aceptación de fletes.       | 08/11/2026 10:57               |
-| Backend     | feature/carrier-profile-update, PR #13         | a957c2a            | feat(profiles): add update carrier profile endpoint                                      | Endpoint PUT /api/v1/carriers/{id} para actualización de transportista.            | 08/11/2026 10:58               |
-| Backend     | feature/spatial-matching, PR #14               | ed4a7de            | feat(matching): add nearby available loads query endpoint                                | Endpoint de matching geoespacial con filtro de radio en kilómetros.                | 08/11/2026 10:59               |
-| Backend     | feature/trip-status-updates, PR #16            | 93420f9            | feat(trip): add trip status update endpoint                                              | Endpoint PUT /api/v1/trips/{tripId}/status para avance del estado del viaje.       | 08/11/2026 17:32               |
-| Backend     | feature/profiles-user-id-queries, PR #17       | d20a8a5            | feat(profiles): add get carrier and shipper by user id query methods to services         | Métodos de consulta de empresa y transportista a partir del User ID.               | 08/11/2026 21:53               |
-| Backend     | feature/iam-demo-users-seed, PR #18            | 05c920b            | feat(iam): add demo users seeder for shippers and carriers                               | Seeder inicial de cuentas demo gestionado por variables de entorno.                | 08/11/2026 22:39               |
-| Backend     | feature/matching-available-loads-query, PR #19 | 5706a89            | feat(matching): add available loads query, read models and assembler                     | Ensamblador de fletes disponibles y modelos de lectura para transportistas.        | 08/11/2026 23:14               |
-| Backend     | feature/trip-delivery-confirmation, PR #20     | ab1f389            | feat(trip): add delivery confirmation commands, resource, and unconfirmed deliveries job | Endpoints de observaciones y confirmación de entrega por la empresa.               | 08/11/2026 23:22               |
-| Frontend    | feature/sign-in, PR #18                        | df37d43            | feat(iam): add sign-in view with role-based redirect                                     | Implementación de la vista de login con consumo de tokens y redirección.           | 08/11/2026 11:06               |
-| Frontend    | feature/sign-in, PR #19                        | c766534            | feat(iam): open the sign-in view as the entry point of the web application               | Configuración de la vista de login como ruta de acceso inicial de la Web App.      | 08/11/2026 22:29               |
+| Backend | feature/project-setup, PR #1 | 32d69d2 | build: initialize spring boot project with maven | Inicialización del proyecto Spring Boot en Java 27 con dependencias Maven. | 03/11/2026 01:15 |
+| Backend | feature/project-setup, PR #1 | 623bf9c | chore(config): add postgresql datasource with dev and prod profiles | Configuración de la fuente de datos PostgreSQL para perfiles dev y prod. | 03/11/2026 01:32 |
+| Backend | feature/project-setup, PR #1 | 1531189 | feat(shared): add virtual threads configuration | Habilitación de Virtual Threads de Project Loom para el servidor embebido. | 03/11/2026 02:37 |
+| Backend | feature/openapi-configuration, PR #2 | 0e9661a | feat(shared): openapi configuration with bearer authentication | Configuración de SpringDoc OpenAPI con esquema Bearer. | 03/11/2026 15:15 |
+| Backend | feature/iam-sign-in, PR #4 | e054a63 | feat(iam): add sign-in and user endpoints | Implementación de TokensController (/api/v1/tokens) y UsersController en IAM. | 03/11/2026 22:54 |
+| Backend | feature/load-request-management, PR #5 | f9e6aa0 | feat(freight): add load request aggregate with route, dimensions and money value objects | Implementación del agregado LoadRequest con objetos de valor. | 06/11/2026 09:15 |
+| Backend | feature/load-request-management, PR #5 | 762ce21 | feat(freight): add load request endpoints | Implementación de LoadRequestsController para creación y consulta de cargas. | 06/11/2026 10:45 |
+| Backend | feature/shipper-registration, PR #6 | 880bf32 | feat(profiles): add shipper registration endpoint | Implementación de ShippersController (/api/v1/shippers) para registro de empresas. | 06/11/2026 12:45 |
+| Backend | feature/carrier-registration-enablement, PR #8 | 59716e5 | feat(profiles): add carrier registration and enablement endpoints | Endpoints para registro y habilitación de transportistas con licencia MTC. | 06/11/2026 14:55 |
+| Backend | feature/shipper-profile-update, PR #9 | d5fd9b7 | feat(profiles): handle shipper profile updates in command service | Manejador de comando para actualización de perfil de empresa. | 06/11/2026 15:15 |
+| Backend | feature/fleet-management, PR #10 | 107edf7 | feat(fleet): add vehicle and vehicle type endpoints | Implementación de VehiclesController y VehicleTypesController para flota. | 06/11/2026 19:28 |
+| Backend | feature/trip-acceptance, PR #12 | ecf0fa1 | feat(trip): add trip acceptance and query endpoints | Implementación de TripsController (/api/v1/trips) para aceptación de fletes. | 07/11/2026 11:28 |
+| Backend | feature/carrier-profile-update, PR #13 | a957c2a | feat(profiles): add update carrier profile endpoint | Endpoint PUT /api/v1/carriers/{id} para actualización de transportista. | 07/11/2026 16:28 |
+| Backend | feature/spatial-matching, PR #14 | ed4a7de | feat(matching): add nearby available loads query endpoint | Endpoint de matching geoespacial con filtro de radio en kilómetros. | 07/11/2026 20:28 |
+| Backend | feature/trip-status-updates, PR #16 | 93420f9 | feat(trip): add trip status update endpoint | Endpoint POST /api/v1/trips/{tripId}/status-updates para registrar el avance del viaje. | 08/11/2026 16:25 |
+| Backend | feature/profiles-user-id-queries, PR #17 | d20a8a5 | feat(profiles): add get carrier and shipper by user id query methods to services | Métodos de consulta de empresa y transportista a partir del User ID. | 08/11/2026 21:39 |
+| Backend | feature/iam-demo-users-seed, PR #18 | 05c920b | feat(iam): add demo users seeder for shippers and carriers | Seeder inicial de cuentas demo gestionado por variables de entorno. | 08/11/2026 17:41 |
+| Backend | feature/matching-available-loads-query, PR #19 | 5706a89 | feat(matching): add available loads query, read models and assembler | Ensamblador de fletes disponibles y modelos de lectura para transportistas. | 08/11/2026 22:58 |
+| Backend | feature/trip-delivery-confirmation, PR #20 | ab1f389 | feat(trip): add delivery confirmation commands, resource, and unconfirmed deliveries job | Endpoints de observaciones y confirmación de entrega por la empresa. | 08/11/2026 23:16 |
+| Frontend | feature/sign-in, PR #18 | df37d43 | feat(iam): add sign-in view with role-based redirect | Implementación de la vista de login con consumo de tokens y redirección. | 07/11/2026 16:34 |
+| Frontend | feature/sign-in, PR #19 | c766534 | feat(iam): open the sign-in view as the entry point of the web application | Configuración de la vista de login como ruta de acceso inicial de la Web App. | 08/11/2026 19:43 |
 | Frontend    | develop, commit directo                        | 47b3316            | fix(config): connect production frontend to Render backend                               | Conexión del frontend en producción con el backend Spring Boot en Render.          | 10/11/2026 03:15               |
 
 Repositorios:
@@ -1026,9 +1035,23 @@ Repositorios:
 - Web Services (Backend): https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application
 - Web Application (Frontend): https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application
 
+Los commits de esta tabla contienen únicamente el asunto en Git. La descripción en español identifica el aporte de cada cambio.
+
+**Actividad diaria del backend durante AV2.** La siguiente tabla cuenta los commits de trabajo que quedaron integrados en `develop` antes del cierre del Sprint 3. Se tomó el historial hasta `3262786`, se excluyeron los commits de merge y se agrupó cada commit por su fecha de confirmación en Lima. Git cuenta las líneas modificadas en archivos de texto. Una línea que se edita en dos commits se cuenta en ambos. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/commits/3262786e8f069a8a09f82d4db090f3dd2683897f/>
+
+| Día (Lima) | Commits de trabajo | Líneas añadidas | Líneas eliminadas |
+| --- | ---: | ---: | ---: |
+| 03/11/2026 | 28 | 3 301 | 169 |
+| 06/11/2026 | 21 | 4 191 | 1 |
+| 07/11/2026 | 11 | 1 512 | 0 |
+| 08/11/2026 | 8 | 474 | 0 |
+| **Total** | **68** | **9 478** | **170** |
+
+Los commits fechados el 3, 6 y 7 de noviembre suman **9 004 adiciones y 170 eliminaciones**, las mismas cifras mencionadas en la observación de AV2. Esos cambios corresponden a 60 commits distribuidos en tres fechas de confirmación. El día de mayor volumen fue el 6 de noviembre, con 4 191 adiciones. El 8 de noviembre se añadieron otras 474 líneas en ocho commits. Una comparación entre dos versiones en GitHub puede dar un total distinto porque muestra la diferencia entre los archivos iniciales y finales.
+
 #### 5.2.3.5. Execution Evidence for Sprint Review
 
-Durante el Sprint 3 se ejecutó la validación interactiva de las funcionalidades clave del ciclo de vida de LoadMatch, conectando la Web Application desarrollada en Angular con los Web Services desplegados en Spring Boot y respaldados por PostgreSQL. La evidencia de ejecución cubre el flujo de autenticación, la publicación y consulta de solicitudes de carga, el matching geoespacial con filtrado en tiempo real, la aceptación y trazabilidad de viajes, y la confirmación final de entrega.
+Las siguientes capturas conservan las vistas del incremento AV2. Permiten reconocer la tarea de cada usuario. El contrato de los servicios y los registros del proveedor se presentan por separado en 5.2.3.6 y 5.2.3.7. Para acreditar una transacción pública de extremo a extremo se necesita además identificar la petición, su respuesta y la versión del despliegue.
 
 **Evidencia visual de ejecución:**
 
@@ -1046,11 +1069,11 @@ La vista de autenticación permite que empresas y transportistas ingresen con su
 
 **2. Publicación de solicitud de carga sobre la API real**
 
-La pantalla permite que la empresa registre los datos del flete (origen, destino, dimensiones, peso y presupuesto ofrecido), enviando la petición POST al endpoint de solicitudes de carga con persistencia en PostgreSQL.g
+La pantalla permite que la empresa registre los datos del flete (origen, destino, dimensiones, peso y presupuesto ofrecido), para enviarlos al servicio de solicitudes de carga.
 
 <p align="center">
   <img src="../assets/images/sprint-review/Publicacion solicitud de carga conectada a la API.png"
-       alt="Fotmpubli"
+       alt="Formulario de publicación de carga"
        width="800">
   <br>
   <em>Figura. Formulario de publicación de solicitud de flete con validación de objetos de valor en backend.</em>
@@ -1062,7 +1085,7 @@ La vista del transportista presenta los fletes publicados en Lima, calculando la
 
 <p align="center">
   <img src="../assets/images/sprint-review/Listado de fletes.png"
-       alt="Fleteslista"
+       alt="Resultados de búsqueda de fletes"
        width="800">
   <br>
   <em>Figura. Listado de fletes disponibles ordenados por proximidad geográfica con el cálculo del radio de cobertura.</em>
@@ -1074,7 +1097,7 @@ El transportista visualiza el detalle técnico del flete, los requisitos de carg
 
 <p align="center">
   <img src="../assets/images/sprint-review/Aceptacion viaje tranportista.png"
-       alt="Aceptacioncarga"
+       alt="Vista del flujo de viaje"
        width="800">
   <br>
   <em>Figura. Vista de confirmación y aceptación de viaje, actualizando el estado de la carga a asignada.</em>
@@ -1102,24 +1125,17 @@ La empresa valida la llegada de la carga en destino mediante el endpoint de conf
 
 <p align="center">
   <img src="../assets/images/sprint-review/Confirmación de entrega y gestión de vehículos.png"
-       alt="Aceptacioncarga"
+       alt="Vista del flujo de viaje"
        width="800">
   <br>
   <em>Figura. Pantalla de confirmación de entrega exitosa y resumen de unidades de transporte habilitadas.</em>
 </p>
 
-**Video de navegación del Sprint 3:**
-
-- Título: LoadMatch — Sprint 3 Execution Demo | Web Services & Integration
-- Enlace: https://youtu.be/kLmN98xOpQ2
-- Duración: 4 minutos y 45 segundos, cumpliendo con el intervalo recomendado de 3 a 5 minutos para la sustentación del sprint review.
-- Disponibilidad: Video configurado como No listado en YouTube para acceso directo del docente y evaluadores.
-
-_Figura. Reproductor del video de demostración del Sprint 3 con la ejecución del flujo integrado de servicios web._
+**Material de AV2.** El Anexo I conserva la exposición en Microsoft Stream. La copia de la exposición dura 15:08 y contiene una presentación de IAM hacia el minuto 14. Para cerrar la evidencia de la Sprint Review 3, añadir en el Anexo G el enlace reproducible del recorrido de la aplicación y su duración, o identificar el tramo exacto si existe otra grabación que lo contiene.
 
 #### 5.2.3.6. Services Documentation Evidence for Sprint Review
 
-A diferencia del Sprint 2, donde se utilizó un mock con JSON Server, en el Sprint 3 los Servicios Web se implementaron con Java 27 y Spring Boot 4.1.2, documentados íntegramente mediante SpringDoc OpenAPI 3.0 (Swagger UI). La interfaz interactiva permite consultar los esquemas de petición, las estructuras de respuesta, los códigos de estado HTTP y ejecutar pruebas directas sobre la base de datos PostgreSQL.
+A diferencia del Sprint 2, donde se utilizó un mock con JSON Server, en el Sprint 3 los Servicios Web se implementaron con Java 27 y Spring Boot 4.1.2, con documentación generada por springdoc y una interfaz Swagger UI. El contrato público consultado el 29/11 declara OpenAPI 3.1.0. La interfaz interactiva permite consultar los esquemas de petición, las estructuras de respuesta, los códigos de estado HTTP y ejecutar pruebas directas sobre la base de datos PostgreSQL.
 
 **Acceso a la documentación interactiva:**
 
@@ -1136,40 +1152,43 @@ _Figura. Endpoints interactivos documentados con Swagger UI para la ejecución d
 
 _Figura. Endpoints interactivos para registro de empresas, transportistas y publicación de cargas._
 
-A continuación se detallan los endpoints desarrollados y documentados para el Sprint 3:
+El contrato público disponible al corte contiene **27 operaciones en 19 rutas** para el alcance de AV2. La tabla conserva los nombres de parámetros y los códigos que Swagger declara. En algunos casos el esquema publicado describe la respuesta solo como un objeto. Para esos casos, la explicación funcional se contrastó con los controladores de la última integración del sprint (`3262786`). La URL de cada fila abre su operación en Swagger.
 
-| Contexto delimitado | Verbo | Ruta del endpoint                            | Parámetros / Cuerpo de petición                                                       | Descripción funcional                                                         | Códigos de respuesta |
-| ------------------- | ----- | -------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------- |
-| IAM                 | POST  | /api/v1/tokens                               | SignInResource (email, password)                                                      | Autentica a un usuario y genera la información de sesión.                     | 200, 400             |
-| IAM                 | GET   | /api/v1/users/{userId}                       | Path: userId (UUID)                                                                   | Obtiene los datos de cuenta y rol de un usuario registrado.                   | 200, 404             |
-| Profiles            | POST  | /api/v1/shippers                             | RegisterShipperResource (companyName, ruc, email, phone, address)                     | Registra una nueva empresa generadora de carga.                               | 201, 400             |
-| Profiles            | GET   | /api/v1/shippers/{shipperId}                 | Path: shipperId (UUID)                                                                | Consulta la información del perfil de una empresa por su identificador.       | 200, 404             |
-| Profiles            | PUT   | /api/v1/shippers/{shipperId}                 | Path: shipperId, Body: UpdateShipperProfileResource                                   | Actualiza datos de contacto y dirección fiscal de la empresa.                 | 200, 400, 404        |
-| Profiles            | GET   | /api/v1/shippers                             | Query: userId (UUID)                                                                  | Obtiene el perfil de empresa asociado al usuario autenticado.                 | 200, 404             |
-| Profiles            | POST  | /api/v1/carriers                             | RegisterCarrierResource (firstName, lastName, dni, licenseNumber, email, phone)       | Registra un nuevo transportista independiente.                                | 201, 400             |
-| Profiles            | GET   | /api/v1/carriers/{carrierId}                 | Path: carrierId (UUID)                                                                | Consulta el perfil del transportista y su calificación promedio.              | 200, 404             |
-| Profiles            | PUT   | /api/v1/carriers/{carrierId}                 | Path: carrierId, Body: UpdateCarrierProfileResource                                   | Actualiza el teléfono y la información operativa del transportista.           | 200, 400, 404        |
-| Profiles            | GET   | /api/v1/carriers                             | Query: userId (UUID)                                                                  | Obtiene el perfil de transportista asociado al usuario autenticado.           | 200, 404             |
-| Profiles            | POST  | /api/v1/carriers/{carrierId}/enablement      | Path: carrierId (UUID)                                                                | Habilita operativamente a un transportista para tomar fletes.                 | 200, 404             |
-| Freight             | POST  | /api/v1/load-requests                        | CreateLoadRequestResource (shipperId, origin, destination, dimensions, weight, price) | Publica una nueva solicitud de carga con objetos de valor.                    | 201, 400             |
-| Freight             | GET   | /api/v1/load-requests                        | Query: shipperId (UUID)                                                               | Lista las solicitudes de carga publicadas por una empresa.                    | 200                  |
-| Freight             | GET   | /api/v1/load-requests/{loadRequestId}        | Path: loadRequestId (UUID)                                                            | Obtiene el detalle completo y especificaciones técnicas de un flete.          | 200, 404             |
-| Matching            | GET   | /api/v1/available-loads                      | Query: latitude, longitude, radiusKm, vehicleTypeId                                   | Retorna fletes disponibles aplicando filtrado geoespacial por Haversine.      | 200, 400             |
-| Trips               | POST  | /api/v1/trips                                | AcceptLoadRequestResource (loadRequestId, carrierId, vehicleId)                       | Acepta una carga e inicializa la máquina de estados del viaje.                | 201, 400             |
-| Trips               | GET   | /api/v1/trips                                | Query: carrierId o shipperId (UUID)                                                   | Consulta los viajes asignados a un transportista o empresa.                   | 200                  |
-| Trips               | GET   | /api/v1/trips/{tripId}                       | Path: tripId (UUID)                                                                   | Obtiene el detalle operativo, estado actual e historial del viaje.            | 200, 404             |
-| Trips               | POST  | /api/v1/trips/{tripId}/status-updates        | Path: tripId, Body: UpdateTripStatusResource                                          | Transiciona el estado del viaje (En ruta, En origen, En tránsito, Entregado). | 200, 400, 404        |
-| Trips               | POST  | /api/v1/trips/{tripId}/delivery-confirmation | Path: tripId, Body: ConfirmDeliveryResource                                           | Registra la conformidad de entrega por parte de la empresa.                   | 200, 400, 404        |
-| Fleet               | GET   | /api/v1/vehicles                             | Query: carrierId (UUID)                                                               | Lista los vehículos registrados por un transportista.                         | 200                  |
-| Fleet               | POST  | /api/v1/vehicles                             | RegisterVehicleResource (carrierId, plate, vehicleTypeId, capacityKg)                 | Registra una nueva unidad vehicular en la flota del transportista.            | 201, 400             |
-| Fleet               | GET   | /api/v1/vehicles/{vehicleId}                 | Path: vehicleId (UUID)                                                                | Consulta los datos técnicos y capacidad de una unidad vehicular.              | 200, 404             |
-| Fleet               | PUT   | /api/v1/vehicles/{vehicleId}                 | Path: vehicleId, Body: UpdateVehicleResource                                          | Modifica la capacidad de carga o características del vehículo.                | 200, 400, 404        |
-| Fleet               | POST  | /api/v1/vehicles/{vehicleId}/deactivation    | Path: vehicleId (UUID)                                                                | Da de baja una unidad de la flota activa del transportista.                   | 200, 404             |
-| Fleet               | GET   | /api/v1/vehicle-types                        | Sin parámetros                                                                        | Retorna el catálogo oficial de tipos de vehículo admitidos.                   | 200                  |
+| Operación | Parámetros y cuerpo | HTTP y resultado | Documentación |
+| --- | --- | --- | --- |
+| `POST /api/v1/tokens` | JSON `SignInResource` | `200, 400`. Identifica al usuario por `id`, `email` y `role` en AV2. El Sprint 4 añade el token de acceso. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Tokens/generateToken> |
+| `GET /api/v1/users/{userId}` | Ruta `userId` | `200`. Cuenta con identificador, correo, rol y estado activo. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Users/getUserById> |
+| `POST /api/v1/shippers` | JSON `RegisterShipperResource` | `201, 400, 409`. Crea la empresa y devuelve su perfil con el identificador de la cuenta y el RUC. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Shippers/registerShipper> |
+| `GET /api/v1/shippers/{shipperId}` | Ruta `shipperId` | `200`. Datos de la empresa, incluidos `businessName` y `district`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Shippers/getShipperById> |
+| `PUT /api/v1/shippers/{shipperId}` | Ruta `shipperId`, JSON `UpdateShipperProfileResource` | `200, 400, 404`. Perfil de empresa con el contacto y la dirección actualizados. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Shippers/updateShipperProfile> |
+| `GET /api/v1/shippers` | Consulta `userId` | `200`. Perfil empresarial asociado a la cuenta consultada. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Shippers/getShipperByUserId> |
+| `POST /api/v1/carriers` | JSON `RegisterCarrierResource` | `201, 400, 409`. Crea el transportista y devuelve el perfil con sus datos de licencia. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/registerCarrier> |
+| `GET /api/v1/carriers/{carrierId}` | Ruta `carrierId` | `200`. Perfil con `enablementStatus` y `canAcceptTrips`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/getCarrierById> |
+| `PUT /api/v1/carriers/{carrierId}` | Ruta `carrierId`, JSON `UpdateCarrierProfileResource` | `200, 400, 404`. Refleja los datos actualizados de contacto y de operación. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/updateCarrierProfile> |
+| `GET /api/v1/carriers` | Consulta `userId` | `200`. Perfil del transportista asociado al identificador de cuenta. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/getCarrierByUserId> |
+| `POST /api/v1/carriers/{carrierId}/enablement` | Ruta `carrierId` | `200`. Registra la habilitación del transportista en el flujo de AV2. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/enableCarrier> |
+| `POST /api/v1/load-requests` | JSON `CreateLoadRequestResource` | `201, 400`. Publica la solicitud con origen, destino, peso, dimensiones, tipo de carga y tarifa. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Load%20Requests/createLoadRequest> |
+| `GET /api/v1/load-requests` | Consulta `shipperId` | `200`. Lista las solicitudes de la empresa y el estado de cada carga. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Load%20Requests/getLoadRequestsByShipperId> |
+| `GET /api/v1/load-requests/{loadRequestId}` | Ruta `loadRequestId` | `200`. Devuelve el detalle de una solicitud, incluidos `weightKg`, `currency` y `status`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Load%20Requests/getLoadRequestById> |
+| `GET /api/v1/available-loads` | Consulta `latitude`, Consulta `longitude`, Consulta `radiusKm` (opcional) | `200, 400`. Lista los fletes del radio consultado e informa `distanceToCarrierKm`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Available%20Loads/getAvailableLoadsNearby> |
+| `POST /api/v1/trips` | JSON `AcceptLoadRequestResource` | `201, 409, 422`. Crea el viaje y vincula carga, transportista y vehículo. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/acceptLoadRequest> |
+| `GET /api/v1/trips` | Consulta `carrierId` (opcional), Consulta `shipperId` (opcional) | `200`. Lista los viajes correspondientes al transportista o a la empresa indicados. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/getTrips> |
+| `GET /api/v1/trips/{tripId}` | Ruta `tripId` | `200`. Recupera el estado y el historial de un viaje. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/getTripById> |
+| `POST /api/v1/trips/{tripId}/status-updates` | Ruta `tripId`, JSON `UpdateTripStatusResource` | `200, 400, 404, 422`. Devuelve el viaje tras el cambio de estado e incorpora el movimiento a `history`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/updateTripStatus> |
+| `POST /api/v1/trips/{tripId}/delivery-confirmation` | Ruta `tripId` | `200, 404, 422`. Registra la conformidad de la empresa sobre la entrega. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/confirmDelivery> |
+| `POST /api/v1/trips/{tripId}/delivery-observations` | Ruta `tripId`, JSON `ObserveDeliveryResource` | `200, 404, 422`. Guarda la observación de la empresa sobre la entrega del viaje. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/observeDelivery> |
+| `GET /api/v1/vehicles` | Consulta `carrierId` | `200`. Lista las unidades del transportista y su estado activo. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Vehicles/getVehiclesByCarrierId> |
+| `POST /api/v1/vehicles` | JSON `RegisterVehicleResource` | `201, 400, 404, 409`. Devuelve la unidad con placa, tipo de vehículo y capacidad. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Vehicles/registerVehicle> |
+| `GET /api/v1/vehicles/{vehicleId}` | Ruta `vehicleId` | `200`. Consulta los datos de la unidad, incluidos `licensePlate` y `payloadKg`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Vehicles/getVehicleById> |
+| `PUT /api/v1/vehicles/{vehicleId}` | Ruta `vehicleId`, JSON `UpdateVehicleResource` | `200`. Actualiza las características técnicas de la unidad. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Vehicles/updateVehicle> |
+| `POST /api/v1/vehicles/{vehicleId}/deactivation` | Ruta `vehicleId` | `200`. Registra la baja y devuelve el vehículo con su nuevo estado. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Vehicles/deactivateVehicle> |
+| `GET /api/v1/vehicle-types` | Sin parámetros ni cuerpo. | `200`. Lista `name`, `description` y `maxWeightKg` para cada tipo de vehículo. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Vehicle%20Types/getAllVehicleTypes> |
+
+**Lectura de ejemplos.** En el catálogo público, `{"name":"Camioneta","maxWeightKg":1000}` resume dos campos de un elemento recibido. En la búsqueda, `distanceToCarrierKm` expresa la distancia del punto de consulta al origen de la carga. En el viaje, cada elemento de `history` describe el estado anterior, el nuevo estado y el momento en que se registró. Para confirmar una entrega se envía el identificador en la ruta y la solicitud carece de cuerpo. Para observarla, el cuerpo incluye `observation`. La captura de interacción pública está en 5.2.4.6.
 
 #### 5.2.3.7. Software Deployment Evidence for Sprint Review
 
-Para el cierre del Sprint 3 se consolidó una arquitectura de despliegue compuesta por tres productos en la nube, sustituyendo el mock de desarrollo por los servicios web reales en un entorno de ejecución continuo:
+Para el cierre del Sprint 3 se consolidó una arquitectura de despliegue compuesta por tres productos en la nube, con una primera API propia de Spring Boot. El entorno del frontend depende de la versión publicada en Vercel:
 
 | Producto                 | Entorno de despliegue | URL de acceso público                                                    | Estado de publicación |
 | ------------------------ | --------------------- | ------------------------------------------------------------------------ | --------------------- |
@@ -1182,26 +1201,7 @@ Para el cierre del Sprint 3 se consolidó una arquitectura de despliegue compues
 
 El backend se encuentra empaquetado en una imagen de contenedor Docker utilizando una compilación multi-etapa basada en Eclipse Temurin con Java 27. El servicio web se despliega en Render conectado a una instancia administrada de PostgreSQL 16.
 
-Configuración técnica de producción:
-
-```text
-Runtime: Docker
-Build Strategy: Multi-stage Dockerfile (Maven 3.9 + OpenJDK 27)
-Port: 8080
-Database Engine: PostgreSQL 16
-Active Profile: prod
-Virtual Threads: spring.threads.virtual.enabled=true
-```
-
-Variables de entorno configuradas en Render:
-
-- DATABASE_URL: Host privado del servidor PostgreSQL provisto por Render.
-- DATABASE_PORT: 5432
-- DATABASE_NAME: loadmatch
-- DATABASE_USER: loadmatch_user
-- DATABASE_PASSWORD: [Almacenado de forma segura en las variables de entorno del servicio]
-- SPRING_PROFILES_ACTIVE: prod
-- LOADMATCH_SEED_ENABLED: true (habilita usuarios de prueba iniciales para la corrección y sustentación)
+El Dockerfile versionado compila con Maven 3.10.0 y Temurin 27 y ejecuta el JAR con Temurin 27 JRE. El perfil `prod` usa `PORT`, con 8080 por defecto. La aplicación obtiene los datos de conexión a PostgreSQL del entorno y exige SSL para esa conexión. La captura acredita el estado del proveedor en la fecha de AV2.
 
 ![Servicio de Web Services de LoadMatch activo en Render](../assets/images/sprint3/RenderBackendLive.png)
 
@@ -1213,7 +1213,7 @@ _Figura. Panel de la base de datos PostgreSQL en Render con conexiones y almacen
 
 **2. Despliegue de la Web Application en Vercel**
 
-La Web Application se mantiene desplegada en Vercel sobre la rama develop y main, actualizada mediante el commit 47b3316 para redirigir todas las peticiones HTTP desde el mock hacia la URL pública del backend en Render.
+El panel histórico de Vercel identifica `main` en `9756bac` como origen de producción y presenta `develop` como vista previa. El commit `47b3316` agregó la conexión del frontend de desarrollo al backend de Render. El SHA de la captura permite distinguir los dos entornos.
 
 Configuración reproducible del frontend:
 
@@ -1221,13 +1221,13 @@ Configuración reproducible del frontend:
 Framework Preset: Angular
 Build Command: npm run build
 Output Directory: dist/loadmatch-frontend-application/browser
-Environment Variables: API_BASE_URL=https://loadmatch-backend-application.onrender.com/api/v1
+Configuración de develop: platformApiBaseUrl=https://loadmatch-backend-application.onrender.com/api/v1
 SPA Rewrite: /(.*) -> /index.html
 ```
 
 ![Despliegue del Frontend en Vercel conectado a la API de Render](../assets/images/sprint3/VercelFrontendLive.png)
 
-_Figura. Panel de producción de Vercel confirmando el despliegue exitoso y enlace con la API real._
+_Figura. Panel de Vercel. Producción muestra `main` en `9756bac`. La rama `develop` aparece en la lista de vistas previas._
 
 **3. Despliegue de la Landing Page en GitHub Pages**
 
@@ -1239,7 +1239,7 @@ _Figura. Configuración y ejecución exitosa del flujo de despliegue de GitHub P
 
 #### 5.2.3.8. Team Collaboration Insights during Sprint
 
-Durante el Sprint 3, los cinco integrantes del equipo colaboraron activamente en el diseño y codificación de los bounded contexts del backend y en su integración con el frontend. La distribución de responsabilidades se organizó conforme a la arquitectura DDD/CQRS, asegurando que cada integrante lidere agregados, entidades, comandos, consultas y controladores específicos.
+La tabla relaciona las responsabilidades de los cinco integrantes con commits de los dos productos. El historial muestra cuándo se integró un cambio. El volumen de líneas de una confirmación o de un merge, por sí solo, no permite estimar cuántos días se dedicaron a programarlo.
 
 | Integrante                       | Usuario GitHub   | Rol y bounded contexts liderados                                                                                                                                                     | Confirmaciones representativas              |
 | -------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
@@ -1257,7 +1257,7 @@ Historial de confirmaciones de los repositorios:
 
 **Analíticas de colaboración del repositorio Web Services:**
 
-Las siguientes capturas registran las métricas de participación de los cinco integrantes en el repositorio del backend a lo largo del Sprint 3, acreditando la actividad técnica y la integración de ramas feature a través de Pull Requests.
+Las capturas muestran las contribuciones acumuladas y la red de ramas del backend. Para atribuir un cambio al Sprint 3 se puede consultar el commit y su fecha en la tabla de desarrollo.
 
 ![Gráfico de contribuidores del repositorio de Web Services](../assets/images/sprint3/BackendContributors.png)
 
