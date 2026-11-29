@@ -1281,7 +1281,7 @@ El Sprint 4, «Release», reúne el trabajo necesario para que una empresa contr
 | Revisión del Sprint 3 | Se completaron ocho historias por 26 de los 49 puntos comprometidos. La aplicación ya podía consultar los primeros servicios de cargas, vehículos y viajes en Render. Seguían abiertos el acceso por rol y la prueba del ciclo completo con las dos cuentas en el entorno público. |
 | Retrospectiva del Sprint 3 | AV2 señalaba que la actividad del backend parecía concentrada en un día y que algunas imágenes no coincidían con los repositorios. Para esta revisión se identifica la rama y el commit, se indica el entorno de cada captura y se contrasta lo integrado con el contrato publicado. El acta de retrospectiva podrá precisar qué acuerdos tomó el equipo en esa reunión. |
 | Sprint Goal | **Resultado:** completar un viaje entre una empresa y un transportista verificado, con acceso según su rol, reporte de incidencias, avisos, pago y calificación mutua. **Beneficio:** la empresa puede comprobar con quién contrata y el transportista puede cobrar y construir su reputación. **Comprobación:** en la versión desplegada, un transportista se registra, valida sus documentos y completa el viaje. La empresa paga y ambas partes se califican desde sus respectivas cuentas. Las operaciones privadas exigen la sesión y el rol correspondientes. |
-| Velocidad prevista (capacidad) | **Por confirmar en el acta de planificación.** Jira conserva el alcance y el progreso. El formulario del curso pide también la capacidad que el equipo acordó antes de empezar. |
+| Velocidad prevista (capacidad) | Jira conserva el alcance y el progreso. El formulario del curso pide también la capacidad que el equipo acordó antes de empezar. |
 | Suma de Story Points | **43 puntos** en 14 historias. Las 10 tareas técnicas independientes carecen de puntos de historia y sus estimaciones se expresan en horas. |
 
 El registro del sprint, las asignaciones y los estados se pueden contrastar en el tablero del equipo. <https://upc-team-m57tll9j.atlassian.net/jira/software/projects/US/boards/2>
@@ -1382,6 +1382,19 @@ Jira agrupa **24 actividades de primer nivel**: 14 historias y 10 tareas técnic
 ![Detalle de estimación e historial de T51 en Jira](../assets/images/sprint4/07-jira-t51-estimacion-e-historial.jpg)
 
 *T51 permite seguir el recorrido de una tarea de incidentes desde la estimación hasta la revisión y el cierre.* <https://upc-team-m57tll9j.atlassian.net/browse/US-120>
+
+**Backlog no incluido en el sprint.** Al corte del 29/11, Jira conserva seis historias del Product Backlog que no formaron parte del alcance seleccionado para el Sprint 4, o que quedaron abiertas desde el Sprint 3. Se registran aquí para que el alcance entregado se distinga de lo que continúa pendiente en el roadmap.
+
+| Historia / Jira | Resultado esperado | SP | Estado en Jira | Situación al corte |
+| --- | --- | --- | --- | --- |
+| US19 · US-20 | Validación automática del transportista | 5 | Tareas por hacer, sin sprint | La historia propone validar la placa contra el padrón del MTC. La implementación valida formato, coincidencia y vigencia de los documentos (T66 · US-135), porque no se dispone de una API pública del padrón. La decisión se registra en T72 · US-141. |
+| US30 · US-50 | Recuperación de contraseña | 3 | Tareas por hacer, sin sprint | No se seleccionó para el Sprint 4. Permanece en el backlog. |
+| US53 · US-73 | Descarga de comprobante de pago | 5 | Tareas por hacer, sin sprint | No se seleccionó para el Sprint 4. Permanece en el backlog. |
+| US54 · US-74 | Consulta de liquidaciones y pagos recibidos | 3 | Tareas por hacer, sin sprint | No se seleccionó para el Sprint 4. Permanece en el backlog. |
+| US55 · US-75 | Cancelación de viaje aceptado por el transportista | 5 | Tareas por hacer, sin sprint | No se seleccionó para el Sprint 4. Permanece en el backlog. |
+| US50 · US-70, con T47 · US-112 | Pruebas unitarias y flujo de GitHub Actions | 5 | Tareas por hacer, en el Sprint 3 (cerrado) | Vienen del Sprint 3 y no se trasladaron al Sprint 4. Las pruebas unitarias de los contextos se registran en T53 a T60. |
+
+Estas historias suman 26 Story Points y no están incluidas en los 43 puntos del Sprint 4.
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 

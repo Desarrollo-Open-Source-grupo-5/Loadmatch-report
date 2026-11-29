@@ -263,6 +263,8 @@ El 6 de octubre de 2026 se consultó el tablero CL de Jira (ID 2). El Sprint 2 (
 
 Consulta del Sprint 2 en Jira · <https://upc-team-m57tll9j.atlassian.net/issues/?jql=project%20%3D%20US%20AND%20sprint%20%3D%2067>. La ficha de T32 ilustra el nivel de subtarea de ese sprint. <https://upc-team-m57tll9j.atlassian.net/browse/US-97>
 
+**Backlog después del Sprint 4.** Al corte del 29/11/2026, seis historias del Product Backlog permanecen fuera del alcance entregado: US19, US30, US53, US54, US55 y US50, con 26 Story Points. Su estado en Jira y la situación de cada una se detallan en la sección [5.2.4.3. Sprint Backlog 4](chapter5.md#5243-sprint-backlog-4).
+
 ### J.5. Trazabilidad de incidentes y notificaciones en el Sprint 4
 
 Cada historia tiene una subtarea para el servicio web y otra para la interfaz. Los PR muestran el alcance del cambio y las pruebas descritas por su autor.
