@@ -1778,12 +1778,16 @@ El catálogo `vehicle_types` define las capacidades máximas admitidas y se carg
 
 #### Bounded Context: Document Validation
 
-La tabla `documents` incorpora un **índice único parcial** que permite un solo documento aprobado por tipo y transportista, pero deja abierta la posibilidad de volver a presentarlo tras un rechazo o un vencimiento. Una restricción `CHECK` exige que todo documento rechazado registre su motivo, dando soporte al evento de notificación identificado en el Event Storming. El estado de validación admite los cinco valores de US35: pendiente, en revisión, aprobado, rechazado y vencido.
+En el diseño previsto, la tabla `documents` incorpora un **índice único parcial** que permite un solo documento aprobado por tipo y transportista, pero deja abierta la posibilidad de volver a presentarlo tras un rechazo o un vencimiento. Una restricción `CHECK` exige que todo documento rechazado registre su motivo, dando soporte al evento de notificación identificado en el Event Storming. El estado de validación admite los cinco valores de US35: pendiente, en revisión, aprobado, rechazado y vencido.
 
 <div align="center">
   <img src="../assets/images/database/db-04-document-validation.png" alt="Diagrama Entidad-Relación del bounded context Document Validation" width="800"><br>
   <i>Nota. Diagrama Entidad-Relación del bounded context Document Validation, elaborado en PlantUML.</i>
 </div>
+
+**Implementación de TB2.** El servicio de documentos separa los metadatos de la evidencia binaria. Recibe PDF, JPEG o PNG en Base64, valida el archivo y guarda los bytes en la columna PostgreSQL `bytea` de `documents.document_files`. De este modo se puede consultar el estado de un documento sin descargar el archivo. La descarga se realiza mediante su identificador y con la sesión del transportista. El servicio valida el vencimiento cuando el tipo lo exige y comprueba la placa activa del titular contra Fleet cuando corresponde. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/pull/37>
+
+**Habilitación del transportista.** El cambio T68 propone que Profiles consuma `DocumentValidatedEvent` y habilite al transportista cuando estén aprobados todos los documentos obligatorios. La misma rama retira la operación manual de habilitación y controla la aceptación del viaje. El 29/11 el PR 39 seguía abierto. La tabla de Jira de 5.2.4.3 conserva por separado el estado de T72, que también pide formalizar la decisión en un ADR. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/pull/39>
 
 #### Bounded Context: Freight Publishing
 

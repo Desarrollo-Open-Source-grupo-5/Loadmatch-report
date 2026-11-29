@@ -156,7 +156,11 @@ El video muestra la navegación de la aplicación web al cierre del Sprint 2 y d
 
 ### Sprint 3 · AV2
 
-La sección 5.2.3.5 reúne la evidencia de ejecución de los servicios y de la aplicación. [Evidencias de ejecución del Sprint 3](chapter5.md#5235-execution-evidence-for-sprint-review)
+La sección 5.2.3.5 reúne las capturas de ejecución. El Anexo I incluye la exposición AV2 (15:08). **Pendiente:** video de navegación específico de la Sprint Review 3 o tramo identificable de una grabación del recorrido. [Evidencias de ejecución del Sprint 3](chapter5.md#5235-execution-evidence-for-sprint-review)
+
+### Sprint 4 · TB2
+
+La sección 5.2.4.5 contiene el recorrido de la revisión y la captura local de la campana. **Pendiente de incorporar:** URL del video de la Sprint Review 4, duración y minutos en que se ven el registro, los documentos, los incidentes, los avisos y el pago con calificación. [Recorrido del Sprint 4](chapter5.md#5245-execution-evidence-for-sprint-review)
 
 ## Anexo H. Productos desplegados y configuración
 
@@ -270,6 +274,8 @@ Cada historia tiene una subtarea para el servicio web y otra para la interfaz. L
 | Recibir notificaciones de los viajes · API | T70 · <https://upc-team-m57tll9j.atlassian.net/browse/US-139> | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/pull/27> |
 | Consultar y marcar notificaciones desde la campana · Web | T71 · <https://upc-team-m57tll9j.atlassian.net/browse/US-140> | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/26> |
 
+El tablero, el progreso de las historias y la estimación de T51 se reproducen en [Sprint Backlog 4](chapter5.md#5243-sprint-backlog-4). Allí se pueden contrastar las 14 historias, sus 28 subtareas y las 10 tareas técnicas con las capturas del 29/11.
+
 ## Anexo K. Capturas de ejecución y respuesta de API
 
 Las dos primeras capturas corresponden a la demostración de la sección 5.2.2.5. Muestran la landing page en ejecución local y la página de inicio de la aplicación en Vercel. La tercera recoge la respuesta de la dirección raíz de la API en Render, documentada en la sección 5.2.2.6.
@@ -347,6 +353,8 @@ Las dos primeras capturas corresponden a la demostración de la sección 5.2.2.5
 ![Interfaz Swagger pública de LoadMatch con el nombre y la versión del contrato](../assets/images/sprint-review/OpenApiPublicTb2.png)
 
 *Figura. El 29/11/2026 Swagger mostró el contrato de LoadMatch Platform publicado en Render. El Anexo H registra la comprobación del documento OpenAPI y su alcance.* <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html>
+
+La [evidencia de despliegue del Sprint 4](chapter5.md#5247-software-deployment-evidence-for-sprint-review) identifica las ramas consultadas y el registro del proveedor que debe incorporarse cuando se publique la release final.
 
 ## Anexo L. GitHub Contributors de los productos y del informe
 

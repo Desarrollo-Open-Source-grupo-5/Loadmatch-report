@@ -181,11 +181,11 @@ Cada versión se integra primero en `develop`, pasa por una rama `release/x.y.z`
 
 La primera versión de la Web Application se publica en Vercel: https://loadmatch-frontend-application.vercel.app/home. La configuración versionada en `vercel.json` identifica Angular como framework, ejecuta `npm run build` y publica `dist/loadmatch-frontend-application/browser`. Una regla de reescritura de `/(.*)` hacia `/index.html` permite abrir y recargar directamente las rutas del cliente.
 
-La versión remota de `src/environments/environment.ts` configura `https://loadmatch-api.onrender.com/api/v1` como URL base de producción. El servicio de Render es JSON Server con datos de muestra; no constituye el backend definitivo de Spring Boot ni una persistencia productiva. La configuración de Java 17 y PostgreSQL/PostGIS corresponde a una etapa posterior.
+En el Sprint 2, Angular consumía el servicio de datos de demostración `platformProviderApiBaseUrl`, desplegado en Render con JSON Server. Desde el Sprint 3, la rama `develop` del frontend configura también `platformApiBaseUrl` para los Web Services de Spring Boot en Render. En una comprobación del flujo conviene identificar cuál de las dos URL recibió la solicitud. <https://loadmatch-api.onrender.com/api/v1> · <https://loadmatch-backend-application.onrender.com/api/v1>
 
-Para reproducir la publicación del frontend: importar su repositorio en Vercel, utilizar la rama de producción aprobada por el equipo, instalar las dependencias del proyecto, ejecutar el build y publicar el directorio indicado. Después se verifican `/home`, las rutas por perfil, la carga de traducciones y las peticiones HTTPS al mock. Los comandos y directorio de salida proceden del archivo de configuración remoto; las capturas de configuración y despliegue de Vercel y Render se incorporan en 5.2.2.7 y el Anexo K.
+El backend se construye con Maven y Java 27 en dos etapas. El contenedor activa el perfil `prod` y recibe la configuración de PostgreSQL desde el entorno de Render. Vercel genera el frontend con `npm run build` y publica `dist/loadmatch-frontend-application/browser`. El Anexo H reúne las URL operativas y la sección 5.2.4.7 contrasta la versión pública con el código integrado.
 
-Mapbox, PayPal, almacenamiento de archivos y correo son integraciones previstas en el Capítulo IV. Sus credenciales, entornos y disponibilidad deben verificarse antes de documentar una integración operativa. La consulta automática al MTC también permanece condicionada al acceso real a una fuente adecuada, conforme a las restricciones del Capítulo I.
+El flujo de carga documental registra el archivo y su resultado de validación en PostgreSQL. El código de pagos integra la pasarela de prueba de PayPal. La demostración del ciclo completo de pago y calificación en la release final se identifica en la sección 5.2.4.5.
 
 ---
 
@@ -1267,9 +1267,248 @@ _Figura. Registro de contribuidores de GitHub en el repositorio Loadmatch-backen
 
 _Figura. Gráfico de red de Git en GitHub mostrando el flujo de trabajo GitFlow con las ramas feature integradas en develop._
 
+### 5.2.4. Sprint 4
+
+El Sprint 4, «Release», reúne el trabajo necesario para que una empresa contrate a un transportista, compruebe los incidentes de su viaje, pague el servicio entregado y valore a su contraparte. El corte del 29 de noviembre de 2026 distingue tres momentos que producen evidencia distinta: el cierre de una tarea en Jira, su integración en `develop` y la publicación de esa versión para los usuarios.
+
+#### 5.2.4.1. Sprint Planning 4
+
+| Campo | Registro |
+| --- | --- |
+| Sprint | 4 · Release. Proyecto US, tablero 2 de Jira. |
+| Inicio y fin previsto | 26/11/2026, 01:29 a. m. a 29/11/2026, 07:00 p. m., hora de Lima. El sprint seguía activo al consultar Jira. |
+| Reunión de planificación | El acta debe confirmar fecha, hora, plataforma, organizador y asistentes efectivos. La hora de inicio de la fila anterior corresponde a la apertura del sprint en Jira. |
+| Revisión del Sprint 3 | Se completaron ocho historias por 26 de los 49 puntos comprometidos. La aplicación ya podía consultar los primeros servicios de cargas, vehículos y viajes en Render. Seguían abiertos el acceso por rol y la prueba del ciclo completo con las dos cuentas en el entorno público. |
+| Retrospectiva del Sprint 3 | AV2 señalaba que la actividad del backend parecía concentrada en un día y que algunas imágenes no coincidían con los repositorios. Para esta revisión se identifica la rama y el commit, se indica el entorno de cada captura y se contrasta lo integrado con el contrato publicado. El acta de retrospectiva podrá precisar qué acuerdos tomó el equipo en esa reunión. |
+| Sprint Goal | **Resultado:** completar un viaje entre una empresa y un transportista verificado, con acceso según su rol, reporte de incidencias, avisos, pago y calificación mutua. **Beneficio:** la empresa puede comprobar con quién contrata y el transportista puede cobrar y construir su reputación. **Comprobación:** en la versión desplegada, un transportista se registra, valida sus documentos y completa el viaje. La empresa paga y ambas partes se califican desde sus respectivas cuentas. Las operaciones privadas exigen la sesión y el rol correspondientes. |
+| Velocidad prevista (capacidad) | **Por confirmar en el acta de planificación.** Jira conserva el alcance y el progreso. El formulario del curso pide también la capacidad que el equipo acordó antes de empezar. |
+| Suma de Story Points | **43 puntos** en 14 historias. Las 10 tareas técnicas independientes carecen de puntos de historia y sus estimaciones se expresan en horas. |
+
+El registro del sprint, las asignaciones y los estados se pueden contrastar en el tablero del equipo. <https://upc-team-m57tll9j.atlassian.net/jira/software/projects/US/boards/2>
+
+#### 5.2.4.2. Aspect Leaders and Collaborators
+
+La matriz refleja las responsabilidades asignadas para la entrega. **L** identifica a quien coordina el aspecto y **C** a quien aporta una parte de la integración. Por ejemplo, las calificaciones usan el estado del viaje y del pago, y la campana recibe eventos del viaje. La autoría efectiva de cada cambio se consulta en el historial de la sección 5.2.4.4.
+
+| Integrante y GitHub | Identidad y roles | Perfiles y reputación | Documentos y habilitación | Viaje y pago | Incidentes, avisos y release |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| Harold Benigno · Harold-11 | L | C | C | — | — |
+| Jean Noriega · dumbaskidd | C | L | C | C | — |
+| Marco Collantes · Markollantes2307 | — | C | L | C | — |
+| Christoper Rivas · CODERT0PH | C | C | — | L | C |
+| Ismael Simon · Mayel-dev | C | — | C | C | L |
+
+#### 5.2.4.3. Sprint Backlog 4
+
+Jira agrupa **24 actividades de primer nivel**: 14 historias y 10 tareas técnicas. Las historias tienen **28 subtareas**. En las tablas, el número corto identifica el ítem funcional del curso y la clave `US-…` identifica el registro concreto de Jira. Esto permite distinguir, por ejemplo, la tarea T51 del Sprint 4 del ítem con el mismo número corto en el Sprint 3.
+
+![Tablero del Sprint 4 con sus estados de trabajo](../assets/images/sprint4/01-jira-tablero-29nov.jpg)
+
+*Tablero del 29/11. La distribución corresponde a ese momento del sprint.* <https://upc-team-m57tll9j.atlassian.net/jira/software/projects/US/boards/2>
+
+| Historia / Jira | Resultado esperado | SP | Responsable | Estado |
+| --- | --- | --- | --- | --- |
+| US01 · US-2 | Registro de Empresa | 3 | Jean | Finalizada |
+| US02 · US-4 | Registro de Transportista | 3 | Jean | Finalizada |
+| US03 · US-17 | Inicio de sesión | 2 | Harold | Finalizada |
+| US10 · US-15 | Calificación del transportista | 2 | Jean | Finalizada |
+| US15 · US-3 | Autenticación basada en JWT | 3 | Harold | Finalizada |
+| US18 · US-6 | Regla de validación de documentos | 5 | Marco | Finalizada |
+| US20 · US-21 | Pago al transportista por servicio completado | 5 | Christoper | Finalizada |
+| US29 · US-49 | Cierre de sesión | 1 | Christoper | Finalizada |
+| US34 · US-54 | Carga de documentos del transportista | 3 | Marco | Finalizada |
+| US43 · US-63 | Notificaciones dentro de la aplicación | 5 | Ismael | Finalizada |
+| US46 · US-66 | Rutas protegidas por rol | 3 | Harold | Finalizada |
+| US47 · US-67 | Interceptor HTTP de autenticación y errores | 3 | Harold | Finalizada |
+| US51 · US-71 | Calificación de la empresa por el transportista | 2 | Jean | Finalizada |
+| US52 · US-72 | Reporte de incidentes durante el viaje | 3 | Ismael | Finalizada |
+
+**Descomposición de las historias.** Las 28 subtareas siguientes están asociadas a sus respectivas historias. Algunas se arrastraron de sprints anteriores. Se conservan las claves originales.
+
+| Historia | Tarea / Jira | Trabajo de ingeniería | Estimación | Responsable | Estado |
+| --- | --- | --- | --- | --- | --- |
+| US01 | T15 · US-80 | **Implementación del formulario de registro de empresa.** Recoger datos de la empresa y enviarlos al registro. | 4 h | Jean | Finalizada |
+| US01 | T41 · US-106 | **Implementación del endpoint de registro de empresa.** Persistir los datos de alta de la empresa. | 6 h | Jean | Finalizada |
+| US02 | T16 · US-81 | **Implementación del formulario de registro de transportista y su vehículo.** Registrar los datos del conductor y su unidad. | 4 h | Jean | Finalizada |
+| US02 | T42 · US-107 | **Implementación del endpoint de registro de transportista.** Registrar al transportista y vincular su vehículo. | 6 h | Jean | Finalizada |
+| US03 | T17 · US-82 | **Implementación del inicio de sesión y redirección por rol.** Redirigir a la vista del rol autenticado. | 4 h | Harold | Finalizada |
+| US03 | T37 · US-102 | **Implementación del endpoint de inicio de sesión.** Validar las credenciales y devolver el token. | 5 h | Harold | Finalizada |
+| US10 | T62 · US-131 | **Implementación de la calificación del transportista y su reputación.** Registrar la valoración y actualizar la reputación del transportista. | 4 h | Jean | Finalizada |
+| US10 | T63 · US-132 | **Implementación de la pantalla de calificación del transportista.** Recoger puntuación y comentario de la empresa. | 3 h | Jean | Finalizada |
+| US15 | T34 · US-99 | **Inicialización del proyecto Spring Boot con PostgreSQL y estructura por bounded context.** Crear el proyecto Spring Boot con PostgreSQL y organizar los contextos. | 8 h | Harold | Finalizada |
+| US15 | T35 · US-100 | **Configuración de springdoc-openapi (Swagger UI) para la documentación de la API.** Habilitar el contrato OpenAPI y su consulta en Swagger. | 4 h | Harold | Finalizada |
+| US15 | T36 · US-101 | **Implementación de la autenticación JWT con Spring Security.** Emitir y validar el JWT para las operaciones privadas. | 8 h | Harold | Finalizada |
+| US18 | T68 · US-137 | **Implementación de la habilitación automática del transportista y el bloqueo 403.** Habilitar al transportista tras la aprobación documental y controlar la aceptación del viaje. | 4 h | Marco | Finalizada |
+| US18 | T69 · US-138 | **Implementación del aviso al transportista no validado.** Explicar el 403 y dirigir al usuario a sus documentos. | 1 h | Marco | Finalizada |
+| US20 | T49 · US-118 | **Implementación del pago con pasarela en modo de prueba.** Registrar el pago de un viaje terminado con la pasarela de prueba. | 8 h | Christoper | Finalizada |
+| US20 | T50 · US-119 | **Implementación de la pantalla de pago en la Web Application.** Permitir a la empresa pagar y consultar el resultado. | 4 h | Christoper | Finalizada |
+| US29 | T19 · US-84 | **Implementación del cierre de sesión.** Cerrar la sesión del usuario. | 4 h | Christoper | Finalizada |
+| US29 | T38 · US-103 | **Implementación del cierre de sesión en la Web Application.** Limpiar la sesión de la Web Application y salir de la vista privada. | 4 h | Sin asignar | Finalizada |
+| US34 | T66 · US-135 | **Implementación de la carga y validación automática de documentos.** Validar tipo de archivo, vencimiento y placa cuando corresponda. | 5 h | Marco | Finalizada |
+| US34 | T67 · US-136 | **Implementación del formulario de carga de documentos.** Cargar y descargar archivos y mostrar el resultado. | 3 h | Marco | Finalizada |
+| US43 | T70 · US-139 | **Implementación de las notificaciones dentro de la aplicación.** Crear y consultar notificaciones por eventos del viaje. | 4 h | Ismael | Finalizada |
+| US43 | T71 · US-140 | **Implementación de la campana de notificaciones en la Web Application.** Mostrar las no leídas y permitir marcarlas como leídas. | 3 h | Ismael | Finalizada |
+| US46 | T18 · US-83 | **Implementación de guards de rutas por rol.** Restringir la navegación al rol de la sesión. | 4 h | Sin asignar | Finalizada |
+| US46 | T39 · US-104 | **Implementación de guards de rutas por rol.** Comprobar el rol antes de abrir las rutas privadas. | 4 h | Harold | Finalizada |
+| US47 | T40 · US-105 | **Implementación del interceptor HTTP de token y manejo de errores.** Adjuntar el token y gestionar los errores de autenticación. | 4 h | Harold | Finalizada |
+| US51 | T64 · US-133 | **Implementación de la calificación de la empresa por el transportista.** Comprobar el pago antes de admitir la calificación de la empresa. | 2 h | Jean | Finalizada |
+| US51 | T65 · US-134 | **Implementación de la calificación de la empresa en la Web Application.** Permitir al transportista calificar a la empresa. | 2 h | Jean | Finalizada |
+| US52 | T51 · US-120 | **Implementación del registro y consulta de incidentes del viaje.** Registrar el incidente y su evidencia con el viaje. | 5 h | Ismael | Finalizada |
+| US52 | T52 · US-121 | **Implementación del reporte y la vista de incidentes en la Web Application.** Permitir el reporte y la consulta desde la aplicación. | 4 h | Ismael | Finalizada |
+
+**Tareas técnicas independientes.** Jira las vincula con la épica técnica del proyecto. Figuran una sola vez en el cómputo de actividades.
+
+| Tarea / Jira | Trabajo de ingeniería | Estimación | Responsable | Estado |
+| --- | --- | --- | --- | --- |
+| T53 · US-122 | **Pruebas unitarias del bounded context iam.** Comprobar objetos y reglas del contexto IAM. | 2 h | Harold | Finalizada |
+| T54 · US-123 | **Soporte de idiomas en_US y es_419 en los Web Services.** Servir mensajes en inglés y español latinoamericano. | 2 h | Harold | Finalizada |
+| T55 · US-124 | **Corrección del README y del ADR-006 de los Web Services.** Actualizar las instrucciones de despliegue y la decisión de seguridad JWT. | 1 h | Harold | Finalizada |
+| T56 · US-125 | **Pruebas unitarias del bounded context trip.** Probar la creación del viaje y los cambios de estado. | 2 h | Christoper | Finalizada |
+| T57 · US-126 | **Pruebas unitarias del bounded context profiles.** Probar reglas y objetos del contexto Profiles. | 2 h | Jean | Finalizada |
+| T58 · US-127 | **Pruebas unitarias de los bounded contexts fleet y matching.** Probar placa vehicular y criterios de búsqueda. | 3 h | Marco | Finalizada |
+| T59 · US-128 | **Pruebas unitarias del bounded context freight.** Comprobar las reglas de dimensiones de carga. | 2 h | Ismael | Finalizada |
+| T60 · US-129 | **Prueba de integración de los Web Services con MockMvc.** Probar la respuesta del endpoint de tokens ante un correo desconocido. | 2 h | Ismael | Finalizada |
+| T61 · US-130 | **Release 1.4.0 a main y despliegue final de los Web Services.** Publicar v1.4.0 en main y vincular el commit con Render. | 3 h | Ismael | Por hacer |
+| T72 · US-141 | **Ajuste del capítulo 4 y ADR de la validación de documentos.** Actualizar el diseño del capítulo IV y registrar la decisión de validación documental. | 2 h | Marco | Por hacer |
+
+**Lectura de las estimaciones.** Las 38 tareas de ingeniería suman 142 horas estimadas. 22 caen dentro del intervalo de 4 a 8 horas indicado en la rúbrica y 16 duran de 1 a 3 horas. Las cifras proceden del campo de estimación original o, cuando estaba vacío, de la descripción de la tarea. En el tablero figuraban 22 de 24 actividades y 28 de 28 subtareas finalizadas. Quedaban la publicación de la release (T61) y la documentación de la decisión técnica (T72).
+
+![Progreso en puntos del Sprint 4](../assets/images/sprint4/02-jira-progreso-puntos-29nov.jpg)
+
+*Las historias suman 43 puntos. T61 y T72 seguían por hacer y carecían de puntos asignados.*
+
+![Alcance del Sprint 4 en el backlog de Jira](../assets/images/sprint4/03-jira-backlog-29nov.jpg)
+
+![Detalle de estimación e historial de T51 en Jira](../assets/images/sprint4/07-jira-t51-estimacion-e-historial.jpg)
+
+*T51 permite seguir el recorrido de una tarea de incidentes desde la estimación hasta la revisión y el cierre.* <https://upc-team-m57tll9j.atlassian.net/browse/US-120>
+
+#### 5.2.4.4. Development Evidence for Sprint Review
+
+En el backend se integraron el JWT, incidentes, avisos, pagos, calificaciones y carga documental. En la Web se integraron los recorridos de registro, incidentes, avisos, pago y calificación. El último commit en `main` de la landing seguía siendo `245b3b9`, del 5 de octubre. El historial del repositorio no registra commits entre el inicio del Sprint 4 y el corte del informe. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-landing-page/commits/main/>
+
+La siguiente selección relaciona trabajo funcional, pruebas y documentación con el historial del repositorio correspondiente. La fecha y la hora son las del commit en Lima. La columna «Cuerpo» reproduce la descripción registrada cuando existe. Los asuntos se conservan en su idioma original. **API** identifica `Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application` y **Web** identifica `Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application`. Para consultar el historial de la rama se incluyen las dos direcciones al final de la sección 5.2.4.8.
+
+| Repo | Rama de origen | Commit | Asunto | Cuerpo | Fecha (2026) |
+| --- | --- | --- | --- | --- | --- |
+| API | feature/iam-jwt-authentication | `d748a9d` | feat(iam): return jwt token on sign in | — | 26/11 10:54 |
+| API | feature/freight-unit-tests | `2226311` | test(freight): add unit tests for load dimensions | — | 26/11 12:27 |
+| API | feature/token-endpoint-integration-test | `e5da168` | test(iam): verify sign-in rejects invalid credentials | — | 26/11 12:33 |
+| API | feature/trip-incident-reporting | `1098433` | feat(trip): add incident reporting and evidence downloads | — | 26/11 12:45 |
+| API | feature/in-app-notifications | `dd127ec` | feat(notification): create in-app notifications from trip events | — | 26/11 15:05 |
+| API | docs/readme-adr-update | `eeff3a9` | docs: align adr-006 with jwt implementation | — | 26/11 15:43 |
+| Web | feature/trip-incident-reporting | `a6ccd07` | feat(trip): add incident reporting and history | — | 26/11 16:20 |
+| Web | feature/role-guards | `c28816c` | feat(iam): protect shipper and carrier routes by role | — | 26/11 18:13 |
+| Web | feature/notification-bell | `cdb96b3` | test(notification): cover polling and read state | — | 26/11 23:47 |
+| Web | feature/sign-out | `59a825c` | feat(iam): add sign out button in toolbar | — | 27/11 14:23 |
+| API | feature/paypal-payments | `acdba5f` | feat(payment): expose payments endpoints | — | 27/11 16:53 |
+| Web | feature/payment-screen | `c24a35e` | feat(payment): handle payment submission and rating redirect | — | 27/11 21:16 |
+| Web | feature/carrier-ratings | `f5661e2` | feat(rating): register carrier rating routes | — | 27/11 23:49 |
+| API | feature/company-rating | `4867a98` | feat(rating): require paid trip for carrier company ratings | — | 28/11 01:21 |
+| API | feature/document-validation | `0e779d3` | feat(documents): implement carrier document validation | Complete T66 (US-135) from the starter files provided by Marco. Add document catalog, upload and download endpoints, PostgreSQL persistence, and automatic validation.  Verify the authenticated flow and the document validation event with mvnw test (37 tests passed). | 28/11 10:55 |
+| API | feature/fleet-matching-unit-tests | `f0d18e4` | test(matching): add search criteria unit tests | Add coverage for T58 (US-127) using the test cases provided by Marco. | 28/11 11:07 |
+| Web | feature/document-upload | `fe4fa7e` | feat(documents): add carrier document upload | Complete T67 (US-136) with an authenticated document upload and download flow, file and metadata validation, and checklist refresh after upload.  Verify with the Angular document tests and the browser flow against the local Spring Boot backend. | 28/11 11:36 |
+| Web | feature/document-upload | `2ee7e6d` | feat(matching): prompt carriers to validate documents | Complete T69 (US-138). Connect load acceptance to the platform and link carriers to My Documents when the backend returns HTTP 403.  Verify with three Angular tests and browser coverage of the 403 and 201 flows against the local backend. | 28/11 11:47 |
+| API | feature/automatic-carrier-enablement | `b77043c` | feat(profiles): enable carriers after document validation | Complete T68 (US-137) by enabling carriers when all mandatory documents are approved. Remove manual enablement and return HTTP 403 for ineligible trip acceptance requests.  Verify enablement and trip authorization with mvnw test (37 tests passed). | 28/11 12:01 |
+
+El PR 37 del backend incorporó la carga de documentos y el PR 38 las pruebas de flota y búsqueda. En la consulta del 29/11, el backend aún tenía abierto el PR 39 (habilitación tras validar documentos) y el frontend el PR 34 (formulario de carga y aviso de habilitación). Las tareas T67, T68 y T69 figuraban finalizadas en Jira. Para comprobar su integración hay que seguir los PR hasta su fusión y después contrastar el despliegue. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/pull/39> · <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/34>
+
+#### 5.2.4.5. Execution Evidence for Sprint Review
+
+El recorrido del Sprint Review comienza con dos cuentas de prueba, una de empresa y otra de transportista. El mismo viaje permite observar qué información puede consultar cada participante y qué cambia después de una acción.
+
+| Paso | Qué se debe observar | Evidencia disponible al 29/11 |
+| --- | --- | --- |
+| 1. Registrar e iniciar sesión | La empresa y el transportista llegan a su propia vista. Al salir, una ruta privada vuelve a exigir sesión. | Registro, guardas y cierre integrados en la Web. El Anexo K.8 muestra el punto de entrada público. |
+| 2. Cargar documentos | El transportista sube licencia, SOAT y tarjeta de propiedad. Una carga válida devuelve su estado. Un documento vencido o una placa incompatible impiden completar la validación. | Backend de documentos integrado en PR 37. El frontend PR 34 y la habilitación automática del backend PR 39 estaban en revisión. |
+| 3. Reportar un incidente y consultarlo | El transportista presenta el incidente de un viaje con evidencia. La empresa consulta el historial del mismo viaje desde su propia sesión. | Backend PR 26 y frontend PR 23. El Anexo J.5 identifica ambas tareas. |
+| 4. Consultar la campana | El receptor ve el contador de no leídas, abre la campana y puede marcar los avisos como leídos. | Captura de ejecución local abajo. El PR 26 del frontend incluye pruebas del contador y de la lectura. |
+| 5. Pagar y calificar | Con el viaje entregado, la empresa consulta el resultado del pago de prueba. Cada participante registra su calificación y puede consultar la reputación de su contraparte. | Backend PR 33, 35 y 36. Frontend PR 31 a 33. Falta registrar el recorrido entre las dos cuentas en la versión publicada. |
+
+![Ejecución local de la campana de notificaciones de LoadMatch](../assets/images/sprint4/08-ejecucion-local-campana-T71.png)
+
+*Vista móvil de la campana de T71 en la aplicación local. El panel muestra los avisos disponibles para esa cuenta.*
+
+**Prueba con ambos roles.** El PR 27 del frontend registra ocho pruebas de perfiles e incidentes y una comprobación local de extremo a extremo. El transportista inició sesión, adjuntó un PNG y vio el viaje con estado `Delayed`. La empresa abrió el seguimiento y descargó el archivo original. En esa prueba la pantalla «Mis cargas» todavía consultaba JSON Server, por lo que se accedió al seguimiento mediante su URL directa. El PR 34 registra, por separado, carga local de PDF y PNG, descarga de PDF y rechazo de formatos o tamaños inválidos. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/27> · <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/34>
+
+**Figuras por incorporar después del despliegue.** Registrar el mismo viaje con dos cuentas de prueba. Cada pie de figura debe indicar el rol, la operación y el entorno que se ve.
+
+- **Transportista, documentos.** Estado antes de subir el archivo y resultado de validación después de la carga.
+- **Empresa, incidente y aviso.** Detalle del viaje tras el reporte y campana de la cuenta destinataria. Incluir la vista móvil para documentar cómo se consulta el aviso.
+- **Empresa y transportista, pago y calificación.** Resultado del pago de prueba y valoración asociada al mismo viaje.
+
+**Video pendiente de la Sprint Review 4.** En el Anexo G se reserva el lugar para el enlace, la duración y los minutos de los cinco pasos. El video de la exposición TB2 se registra por separado en el Anexo I.
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+La base de rutas del servicio es `/api/v1`. La siguiente selección corresponde a los controladores del backend en `develop`. Las rutas privadas usan la sesión de la aplicación. El documento OpenAPI disponible en Render al corte describe una versión anterior del servicio.
+
+| Operación | Datos de entrada | Resultado documentado en el código |
+| --- | --- | --- |
+| `POST /tokens` | Correo y contraseña de la cuenta de prueba. | `200` con el token de sesión. Un intento con credenciales inválidas devuelve `400` según el contrato del controlador. |
+| `POST /shippers` y `POST /carriers` | Datos del registro de empresa o del transportista. | `201` al registrar. El controlador devuelve `409` ante un identificador o correo ya registrado. |
+| `GET /document-types` y `GET /documents?carrierId={id}` | Sesión del transportista y, para los documentos, su identificador. | Catálogo de tipos y lista con estado de validación, fecha y motivo de rechazo cuando corresponde. |
+| `POST /documents` y `GET /documents/{documentId}/file` | `carrierId`, `documentTypeId`, `documentNumber`, nombre, tipo y contenido del archivo en Base64, placa o vencimiento según el tipo. | `201` devuelve el documento y su estado. La descarga recupera su archivo. |
+| `POST /trips/{tripId}/incidents` | Tipo, descripción y archivo de evidencia (nombre, tipo de contenido y Base64). | `201` registra el incidente y marca el retraso. `422` si el viaje no admite esa transición. |
+| `GET /trips/{tripId}/incidents` y `GET /trips/{tripId}/incidents/{incidentId}/evidence` | Identificadores del viaje y, para la descarga, del incidente. | `200` devuelve el historial o los bytes de la evidencia para el participante autorizado. |
+| `GET /notifications` y `GET /notifications/unread-count` | Ambas reciben `userId` como parámetro de consulta. | `200` con el listado o el contador. Una consulta a notificaciones ajenas tiene respuesta `403`. |
+| `POST /notifications/read?userId={id}` | Identificador del destinatario en su sesión. | `204` al marcar las notificaciones como leídas. |
+| `POST /payments` y `GET /payments?tripId={id}` | Para crear: `tripId`, `totalAmount`, `method` y `paymentToken` de prueba. | `201` con el estado que devuelve la pasarela. `409` ante cobro duplicado o en curso y `422` si el viaje aún no se completó. |
+| `POST /ratings` y `GET /ratings?rateeId={id}` | Al crear: `tripId`, `raterId`, `raterType`, `score` de 1 a 5 y comentario opcional. | `201` al registrar y `409` en un segundo intento del mismo participante para el viaje. La consulta lista las calificaciones del destinatario. |
+
+**Ejemplos de lectura del contrato.** Una consulta del contador devuelve un objeto como `{"unreadCount":2}`. Después de marcar los avisos, la escritura responde `204` sin cuerpo y se puede repetir la consulta para observar el nuevo conteo. Un incidente admite `MECHANICAL_FAILURE`, `ROAD_BLOCKAGE` o `ACCIDENT`. La respuesta identifica el incidente con `id` y expone `evidenceUrl` para que un participante autorizado consulte la evidencia. Otros fragmentos de respuesta ilustran cómo leer cada operación. Un tipo de documento puede incluir `"code":"DRIVER_LICENSE"` y `"requiresExpiration":true`. Al subir un archivo, `validationStatus` y `rejectionReasonCode` permiten saber si el documento se aprobó o por qué fue rechazado. Un pago distingue el importe cobrado (`totalAmount`), la comisión (`platformFee`), el abono al transportista (`payoutAmount`) y el estado (`status`). Una calificación devuelve `score`, `raterType` y el identificador de la contraparte (`rateeId`). Son campos del contrato de desarrollo.
+
+**Cómo ubicar las operaciones del Sprint 4.** En Swagger local (`/swagger-ui/index.html`), las acciones de `Trips` se identifican como `reportIncident`, `getIncidents` y `downloadEvidence`. En `Notifications` están `getNotifications`, `getUnreadCount` y `markAllAsRead`. En `Payments`, `createPayment` y `getPaymentsByTripId`. En `Ratings`, `registerRating` y `getRatingsByRatee`. Para documentos, los controladores exponen `getDocumentTypes`, `upload`, `getCarrierDocuments` y `getFile`. La sesión y el registro ya se pueden localizar en la documentación pública. <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Tokens/generateToken> · <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Shippers/registerShipper> · <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/registerCarrier>
+
+**Consulta pública reproducida el 29/11.** Una llamada `GET /api/v1/vehicle-types` devolvió el tipo `Camioneta` con `maxWeightKg: 1000` y la descripción «Camioneta para cargas ligeras». Este catálogo se puede consultar directamente. <https://loadmatch-backend-application.onrender.com/api/v1/vehicle-types>
+
+**Comprobación pública.** El documento OpenAPI consultado el 29/11 declaraba la versión 0.1.0 del servicio y contenía 19 rutas. Incluía cargas, vehículos, perfiles y viajes. El listado de esa consulta todavía no incluía las rutas de incidentes, campana, pagos y calificaciones de este sprint. El Anexo K.9 conserva la captura pública. <https://loadmatch-backend-application.onrender.com/v3/api-docs> · <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html>
+
+![Ejecución en Swagger de GET vehicle-types en Render con respuesta HTTP 200](../assets/images/sprint4/13-swagger-catalogo.jpg)
+
+*Interacción capturada el 29 de noviembre. Swagger muestra la URL consultada, el HTTP 200 y la capacidad máxima en kilogramos de cada tipo de vehículo.*
+
+Los controladores de este incremento pueden contrastarse en el repositorio del API. En particular, `1098433` incorpora la documentación de incidentes, `dd127ec` la de notificaciones, `acdba5f` expone pagos y `b3f03c0` expone calificaciones. Para abrir el contrato de esa rama en un entorno local, la ruta de Swagger es <http://localhost:8080/swagger-ui/index.html>. Repositorio: <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/tree/develop>.
+
+**Evidencia posterior al release.** Añadir una captura de Swagger con un ejemplo expandido de solicitud y respuesta de una de las nuevas operaciones, su código HTTP y la versión publicada.
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+El 29 de noviembre se pudo abrir la landing, la aplicación pública y el contrato de Render. La configuración del proveedor y el estado de la release permiten identificar hasta qué incremento llega esa comprobación.
+
+| Producto | Qué estaba publicado al corte | Evidencia |
+| --- | --- | --- |
+| Landing Page | GitHub Pages sirve el sitio desde `main`. La referencia de esa rama era `245b3b9`. Los dos espacios de video conservaban el aviso de próxima publicación y los reproductores estaban comentados en el HTML. | Anexo E y URL de la landing. <https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/> |
+| Web Application | Vercel responde en `/home`. El proyecto usa el build de Angular y redirige las rutas del cliente a `index.html`. En GitHub, `main` apuntaba a `9756bac` y `develop` a `7ead7d8`. | Anexo K.8. La pantalla de inicio demuestra acceso al sitio. <https://loadmatch-frontend-application.vercel.app/home> |
+| Web Services | Render sirve Swagger y el documento OpenAPI. En GitHub, `main` apuntaba a `b39a374` y `develop` a `89d431e`. La etiqueta `v1.3.0` estaba publicada. | Anexos H y K.9. La versión de la API se comprueba en el documento que sirve Render. <https://loadmatch-backend-application.onrender.com/v3/api-docs> |
+
+T61 prevé integrar la release en `main`, etiquetarla como `v1.4.0`, sincronizar `develop` y desplegar el backend. Al corte, T61 seguía por hacer y GitHub aún no mostraba la etiqueta `v1.4.0`. Los SHA de las ramas identifican código del repositorio. El SHA servido por cada proveedor se acredita con su registro de despliegue. <https://upc-team-m57tll9j.atlassian.net/browse/US-130> · <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/tags>
+
+**Evidencia de cierre pendiente.** Incorporar los registros de Render y Vercel que identifiquen los commits desplegados y sus fechas, el enlace de la etiqueta final y la captura del resultado de una operación nueva desde la aplicación pública. Los datos de conexión deben quedar fuera de la captura.
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+
+El historial permite seguir una dependencia completa. Ismael implementó los incidentes y la campana. Harold incorporó las guardas de acceso del cliente. Christoper conectó los pagos con el estado del viaje y Jean incorporó la comprobación del pago en la calificación de la empresa. En documentos, Jira asignaba el aspecto a Marco y los PR 37 y 38 del backend registran commits de Mayel-dev. Estas dos fuentes permiten distinguir la responsabilidad planificada de la contribución que dejó registrada GitHub.
+
+![Pull request 26 del frontend con los cambios de la campana](../assets/images/sprint4/04-github-frontend-pr26-campana.jpg)
+
+*Revisión de la campana. El historial permite abrir por separado la implementación y sus pruebas.* <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/26>
+
+![Historial de integración del backend en develop](../assets/images/sprint4/06-github-backend-commits-develop.jpg)
+
+![Historial de integración del frontend en develop](../assets/images/sprint4/05-github-frontend-commits-develop.jpg)
+
+*Los dos historiales muestran qué cambios llegaron a cada producto. La marca temporal de un merge puede reunir varios commits anteriores.* <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/commits/develop/> · <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/commits/develop/>
+
+![GitHub Pulse del backend, semana del 22 al 29 de noviembre](../assets/images/sprint4/11-github-pulse-backend-22a29nov.jpg)
+
+![GitHub Pulse del frontend, semana del 22 al 29 de noviembre](../assets/images/sprint4/12-github-pulse-frontend-22a29nov.jpg)
+
+*GitHub Pulse muestra 16 PR fusionados en el backend y 13 en el frontend entre el 22 y el 29 de noviembre. La ventana semanal empieza cuatro días antes del sprint. Para verificar un cambio del Sprint 4 se puede seguir su PR y su fecha individual en 5.2.4.4. La colaboración específica del informe se documenta en Project Report Collaboration Insights.*
+
 ## 5.3. Validation Interviews
 
-Con el propósito de evaluar la experiencia de usuario de LoadMatch, el equipo Cargo Link Labs llevó a cabo sesiones de entrevistas de validación con representantes de los segmentos objetivo de la plataforma: Shippers (personas y empresas que requieren servicios de transporte de carga) y Carriers (transportistas que ofrecen estos servicios).
+Con el propósito de evaluar la experiencia de usuario de LoadMatch, el equipo CargoLink Labs llevó a cabo sesiones de entrevistas de validación con representantes de los segmentos objetivo de la plataforma: Shippers (personas y empresas que requieren servicios de transporte de carga) y Carriers (transportistas que ofrecen estos servicios).
 
 Las entrevistas tuvieron como finalidad conocer las primeras impresiones sobre el producto, evaluar la comprensión de las funcionalidades, identificar dificultades de navegación y recopilar sugerencias de mejora relacionadas con la usabilidad, la seguridad, la confianza y la gestión de operaciones logísticas.
 
@@ -1405,7 +1644,7 @@ A continuación, se presenta el registro de las cuatro entrevistas realizadas, o
 | Distrito            | Pendiente de confirmar                                                                                                                                                                                                                                                                                                                                      |
 | Segmento objetivo   | Shippers                                                                                                                                                                                                                                                                                                                                                    |
 | Evidencia           | <img src="../assets/images/sprint3/validation/entrevista_ronald.png" alt="Evidencia de entrevista de validación de Ronald Cortez" width="600">                                                                                                                                                                                                              |
-| Enlace del video    | [Entrevista de Ronald Cortez](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQA6RafZoub6QoU_Xk0nyzvaAf8H7tHmj80k_ZUXtpzwg0c?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=DBcMuw) |
+| Enlace del video    | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQA6RafZoub6QoU_Xk0nyzvaAf8H7tHmj80k_ZUXtpzwg0c?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=DBcMuw> |
 | Timing donde inicia | 00:01                                                                                                                                                                                                                                                                                                                                                       |
 | Duración            | 12:32 min                                                                                                                                                                                                                                                                                                                                                   |
 
@@ -1429,7 +1668,7 @@ Como oportunidades de mejora, propuso incorporar una guía interactiva para usua
 | Distrito            | Pendiente de confirmar                                                                                                                                                                                                                                                                                             |
 | Segmento objetivo   | Shippers                                                                                                                                                                                                                                                                                                           |
 | Evidencia           | <img src="../assets/images/sprint3/validation/entrevista_victor.png" alt="Evidencia de entrevista de validación de Víctor Miñope" width="600">                                                                                                                                                                     |
-| Enlace del video    | [Entrevista de Víctor Miñope](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDE2m_jYOlUTa72ZcIaFthRAaj_zb7DpDFhMMs7NJuur_0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvXNpbmVzcyIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=IQvh8v) |
+| Enlace del video    | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDE2m_jYOlUTa72ZcIaFthRAaj_zb7DpDFhMMs7NJuur_0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvXNpbmVzcyIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=IQvh8v> |
 | Timing donde inicia | 00:01                                                                                                                                                                                                                                                                                                              |
 | Duración            | 20:30 min                                                                                                                                                                                                                                                                                                          |
 
@@ -1453,7 +1692,7 @@ Entre sus recomendaciones, planteó diferenciar visualmente algunos botones, inc
 | Distrito            | Breña (ubicación del negocio; residencia por confirmar)                                                                                                                                                                                                                                                                                                              |
 | Segmento objetivo   | Shippers                                                                                                                                                                                                                                                                                                                                                             |
 | Evidencia           | <img src="../assets/images/sprint3/validation/entrevista_jeanette.png" alt="Evidencia de entrevista de validación del segmento Shippers" width="600">                                                                                                                                                                                                                |
-| Enlace del video    | [Entrevista de validación de Jeanette](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDoVyjVhOO6Rr3q3doOJRh8AT0PGcCfC2_MUgE4ed8wX4Y?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FiSSsQ) |
+| Enlace del video    | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDoVyjVhOO6Rr3q3doOJRh8AT0PGcCfC2_MUgE4ed8wX4Y?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FiSSsQ> |
 | Timing donde inicia | 00:02                                                                                                                                                                                                                                                                                                                                                                |
 | Duración            | 19:36 min                                                                                                                                                                                                                                                                                                                                                            |
 
@@ -1485,7 +1724,7 @@ La sesión fue conducida mediante navegación del entrevistador, por lo que sus 
 | Distrito            | Los Olivos                                                                                                                                                                                                                                                                                                                                                      |
 | Segmento objetivo   | Carriers                                                                                                                                                                                                                                                                                                                                                        |
 | Evidencia           | <img src="../assets/images/sprint3/validation/entrevista_carmen.png" alt="Evidencia de entrevista de validación de Carmen Rosa Rojas" width="600">                                                                                                                                                                                                              |
-| Enlace del video    | [Entrevista de Carmen Rosa Rojas](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQD_pJLqt-S4SL3uPx38c7xDAehr8WKa1HjhBhzkeqslM4k?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=2C4bcQ) |
+| Enlace del video    | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQD_pJLqt-S4SL3uPx38c7xDAehr8WKa1HjhBhzkeqslM4k?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=2C4bcQ> |
 | Timing donde inicia | 00:00                                                                                                                                                                                                                                                                                                                                                           |
 | Duración            | 16:01 min                                                                                                                                                                                                                                                                                                                                                       |
 
@@ -1507,7 +1746,7 @@ La participante mostró interés en utilizar LoadMatch, aunque consideró necesa
 
 ### 5.3.3. Evaluaciones según heurísticas
 
-La evaluación se realizó el 28 de noviembre de 2026 sobre la Landing Page (rama `main` del repositorio `Loadmatch-landing-page`, publicada en GitHub Pages) y la Frontend Web Application (rama `main` del repositorio `Loadmatch-frontend-application`, commit `7ead7d8`), siguiendo el formato del Anexo D del enunciado. La versión publicada en Vercel todavía corresponde al Sprint 2 (selección de perfiles de demostración sin inicio de sesión); por ello, la Web Application se recorrió a partir del código de `main`, ejecutado con los datos de muestra del repositorio, y los problemas 2, 5 y 10 se comprobaron también en la versión publicada.
+La evaluación del 28 de noviembre de 2026 examinó la Landing Page de GitHub Pages y la Web Application siguiendo el Anexo D del enunciado. El equipo usó también una ejecución con datos de muestra. Los problemas 2, 5 y 10 se comprobaron en la versión pública de Vercel. Al contrastar las referencias el 29/11, `7ead7d8` correspondía a `develop` del frontend y `9756bac` a `main`. Las dieciséis fichas conservan las observaciones de aquella evaluación. Para dar una mejora por validada con usuarios se necesita volver a observar la tarea en la nueva versión.
 
 Los problemas se identificaron a partir de dos fuentes: lo que los participantes manifestaron durante las entrevistas de validación registradas en la sección 5.3.2 y la inspección del equipo al recorrer las mismas tareas de los flujos definidos en la sección 5.3.1. Cada problema indica el producto y la pantalla donde ocurre, lo que observa el usuario y, cuando corresponde, la entrevista que lo respalda. Las capturas se tomaron con la interfaz en español; el recuadro rojo señala el elemento observado.
 
@@ -1518,8 +1757,8 @@ Los problemas se identificaron a partir de dos fuentes: lo que los participantes
 | **SECCIÓN** | 7729 |
 | **PROFESOR** | Mori Paiva, Hugo Allan |
 | **AUDITOR** | CargoLink Labs |
-| **CLIENTE(S)** | Ronald Cortez, Víctor Miñope, participante del negocio de repostería (Jeanette, por confirmar) y Carmen Rosa Rojas |
-| **SITE O APP A EVALUAR** | LoadMatch: Landing Page ([GitHub Pages](https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/)) y Frontend Web Application ([loadmatch-frontend-application.vercel.app](https://loadmatch-frontend-application.vercel.app/)) |
+| **CLIENTE(S)** | Ronald Cortez, Víctor Miñope, participante del negocio de repostería (Jeanette) y Carmen Rosa Rojas |
+| **SITE O APP A EVALUAR** | LoadMatch: Landing Page (<https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/>) y Frontend Web Application (<https://loadmatch-frontend-application.vercel.app/>) |
 
 <p align="center">
   <em>Tabla: Datos generales de la evaluación</em>
@@ -2004,10 +2243,10 @@ El video combina la explicación del problema que resuelve LoadMatch con un reco
 | **Título** | LoadMatch — About the Product |
 | **Startup** | CargoLink Labs |
 | **Producto** | LoadMatch |
-| **Duración** | 3 min 8 s |
+| **Duración de la versión disponible** | 3 min 8 s (límite TB2: 3 min) |
 | **Plataformas de publicación** | YouTube y Microsoft Stream |
-| **Enlace en YouTube** | [Ver video en YouTube](https://youtu.be/SqLulXvf-64) |
-| **Enlace en Microsoft Stream** | [Ver video en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQAbXg4pk9VMR7BhMRjlDivvAX8lw_XnXH-JxP_goUCjSF0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=EvrPE2) |
+| **Enlace en YouTube** | <https://youtu.be/SqLulXvf-64> |
+| **Enlace en Microsoft Stream** | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQAbXg4pk9VMR7BhMRjlDivvAX8lw_XnXH-JxP_goUCjSF0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=EvrPE2> |
 
 </div>
 
@@ -2017,9 +2256,9 @@ El video combina la explicación del problema que resuelve LoadMatch con un reco
 
 <div align="center">
   <a href="https://youtu.be/SqLulXvf-64">
-    <img src="https://img.youtube.com/vi/SqLulXvf-64/hqdefault.jpg" alt="Miniatura del video LoadMatch — About the Product" width="560">
+    <img src="../assets/images/sprint-review/AboutTheProductFrame.jpg" alt="Fotograma del video mostrando la búsqueda de fletes por un transportista" width="560">
   </a>
-  <p><em>Figura: Video About-the-Product de LoadMatch (clic en la imagen para reproducirlo en YouTube)</em></p>
+  <p><em>Fotograma del archivo de la entrega, 00:12. El transportista busca fletes por ubicación, radio y compatibilidad.</em></p>
 </div>
 
 ### Descripción del contenido
@@ -2032,4 +2271,4 @@ El video combina la explicación del problema que resuelve LoadMatch con un reco
 
 ### Relación con el desarrollo del producto
 
-El video complementa la Landing Page (sección 5.2) y las entrevistas de validación (sección 5.3), porque permite a un visitante comprender en pocos minutos qué ofrece LoadMatch antes de crear una cuenta. Una vez publicado, el video debe insertarse en la sección "Conoce LoadMatch" de la Landing Page, en lugar del aviso "Video disponible próximamente" señalado en el problema 16 de la evaluación heurística.
+El video complementa la Landing Page (sección 5.2) y las entrevistas de validación (sección 5.3), porque permite a un visitante comprender en pocos minutos qué ofrece LoadMatch antes de crear una cuenta. La edición disponible supera por aproximadamente ocho segundos el máximo de tres minutos. Para publicar la edición final, ajustar el metraje, verificar el testimonio de cada segmento en el corte final, actualizar las copias de Stream y YouTube e incorporar el reproductor en «Conoce LoadMatch». El 29/11 los reproductores de producto y equipo seguían comentados en el HTML de la landing. La evidencia de cierre es una captura de cada reproductor activo y, para el video de producto, la duración de la edición final. <https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/>
