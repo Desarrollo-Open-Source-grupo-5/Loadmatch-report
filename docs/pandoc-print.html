@@ -31,6 +31,12 @@
     max-height: 220mm;
     object-fit: contain;
   }
+  img[src$="08-ejecucion-local-campana-T71.png"] {
+    display: block;
+    max-height: 118mm;
+    width: auto;
+    margin-inline: auto;
+  }
   table {
     display: table;
     width: 100%;
@@ -39,6 +45,16 @@
   td, th {
     overflow-wrap: anywhere;
   }
+  /* Widths for the release planning and commit tables in the printed report. */
+  [id="524-sprint-4"] { break-before: page; }
+  [id="5241-sprint-planning-4"] + table th:first-child { width: 24%; }
+  [id="5244-development-evidence-for-sprint-review"] + p + p + table { table-layout: fixed; }
+  [id="5244-development-evidence-for-sprint-review"] + p + p + table th:nth-child(1) { width: 6%; }
+  [id="5244-development-evidence-for-sprint-review"] + p + p + table th:nth-child(2) { width: 18%; }
+  [id="5244-development-evidence-for-sprint-review"] + p + p + table th:nth-child(3) { width: 10%; }
+  [id="5244-development-evidence-for-sprint-review"] + p + p + table th:nth-child(4) { width: 25%; }
+  [id="5244-development-evidence-for-sprint-review"] + p + p + table th:nth-child(5) { width: 30%; }
+  [id="5244-development-evidence-for-sprint-review"] + p + p + table th:nth-child(6) { width: 11%; }
   pre {
     white-space: pre-wrap;
     overflow-wrap: anywhere;

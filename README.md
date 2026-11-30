@@ -112,7 +112,7 @@ Proyecto
 <td>4.0 · TB2, corte del informe</td>
 <td style="white-space: nowrap">29/11/2026</td>
 <td>Ismael Simon</td>
-<td>Se integraron en <code>develop</code> la portada, la exportación a PDF y las evidencias del proyecto. Esta revisión documenta las acciones y conclusiones de Student Outcome 3, los commits del informe por entrega y las evidencias de las exposiciones y los despliegues.</td>
+<td>Se integraron en <code>develop</code> la portada, la exportación a PDF y las evidencias del proyecto. Esta revisión documenta las acciones y conclusiones de Student Outcome 3, los commits del informe por entrega y las evidencias de las exposiciones y los despliegues. Se incorpora el Sprint 4, se concilian los datos históricos de los sprints con Jira y se identifican la versión pública del API y las evidencias que dependen del release.</td>
 </tr>
 </tbody>
 </table>
@@ -295,6 +295,15 @@ Ismael incorporó la portada TB2 y la exportación con Pandoc (`38b39b4`). Marco
       - [5.2.3.6. Services Documentation Evidence for Sprint Review](docs/chapter5.md#5236-services-documentation-evidence-for-sprint-review)
       - [5.2.3.7. Software Deployment Evidence for Sprint Review](docs/chapter5.md#5237-software-deployment-evidence-for-sprint-review)
       - [5.2.3.8. Team Collaboration Insights during Sprint](docs/chapter5.md#5238-team-collaboration-insights-during-sprint)
+    - [5.2.4. Sprint 4](docs/chapter5.md#524-sprint-4)
+      - [5.2.4.1. Sprint Planning 4](docs/chapter5.md#5241-sprint-planning-4)
+      - [5.2.4.2. Aspect Leaders and Collaborators](docs/chapter5.md#5242-aspect-leaders-and-collaborators)
+      - [5.2.4.3. Sprint Backlog 4](docs/chapter5.md#5243-sprint-backlog-4)
+      - [5.2.4.4. Development Evidence for Sprint Review](docs/chapter5.md#5244-development-evidence-for-sprint-review)
+      - [5.2.4.5. Execution Evidence for Sprint Review](docs/chapter5.md#5245-execution-evidence-for-sprint-review)
+      - [5.2.4.6. Services Documentation Evidence for Sprint Review](docs/chapter5.md#5246-services-documentation-evidence-for-sprint-review)
+      - [5.2.4.7. Software Deployment Evidence for Sprint Review](docs/chapter5.md#5247-software-deployment-evidence-for-sprint-review)
+      - [5.2.4.8. Team Collaboration Insights during Sprint](docs/chapter5.md#5248-team-collaboration-insights-during-sprint)
   - [5.3. Validation Interviews](docs/chapter5.md#53-validation-interviews)
     - [5.3.1. Diseño de Entrevistas](docs/chapter5.md#531-diseño-de-entrevistas)
     - [5.3.2. Registro de Entrevistas](docs/chapter5.md#532-registro-de-entrevistas)
