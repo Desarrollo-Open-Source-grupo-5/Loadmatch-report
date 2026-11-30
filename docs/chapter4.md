@@ -1481,7 +1481,7 @@ El equipo desarrolló una sesión de Design-Level Event Storming con una duraci�
   <i>Nota. Comandos y actores que disparan cada evento de dominio.</i>
 </div>
 
-**Step 6 — Policies.** Se documentaron las reglas de reacción automática del sistema, expresadas con la estructura "cuando ocurre tal evento, entonces el sistema debe ejecutar tal acción". Las más relevantes son: cuando un documento es subido, validarlo automáticamente contra el padrón del MTC; cuando la documentación queda aprobada, habilitar el perfil del transportista; cuando un transportista no validado intenta aceptar un viaje, bloquear la operación; cuando un viaje queda asignado, retirar la solicitud del mercado; cuando la mercadería es entregada en destino, marcar el viaje como completado; y cuando el pago es procesado exitosamente, notificar al transportista.
+**Step 6 — Policies.** Se documentaron las reglas de reacción automática del sistema, expresadas con la estructura "cuando ocurre tal evento, entonces el sistema debe ejecutar tal acción". Las más relevantes son: al recibir un documento, comprobar su vigencia y, para el SOAT y la tarjeta de propiedad, contrastar la placa con la flota activa del titular; al aprobar los tres documentos obligatorios, habilitar el perfil del transportista; cuando un transportista no validado intenta aceptar un viaje, bloquear la operación; cuando un viaje queda asignado, retirar la solicitud del mercado; cuando la mercadería es entregada en destino, marcar el viaje como completado; y cuando el pago es procesado exitosamente, notificar al transportista.
 
 <div align="center">
   <img src="../assets/images/event-storming/es-step06-policies.png" alt="Step 6 Policies" width="800"><br>
@@ -1495,7 +1495,7 @@ El equipo desarrolló una sesión de Design-Level Event Storming con una duraci�
   <i>Nota. Modelos de lectura requeridos por los actores del dominio.</i>
 </div>
 
-**Step 8 — External Systems.** Se identificaron los sistemas fuera del control de LoadMatch de los cuales depende la operación: el Padrón del MTC para validar placas, SOAT y licencias de conducir; Mapbox para geocodificación, rutas y cálculo de distancias; PayPal para procesar el cobro y la liquidación; el Servicio de Correo Electrónico para las notificaciones transaccionales; y el Object Storage para almacenar los documentos que sube el transportista.
+**Step 8 — External Systems.** El taller identificó estas integraciones para el diseño inicial: el Padrón del MTC para validar placas, SOAT y licencias de conducir; Mapbox para geocodificación, rutas y cálculo de distancias; PayPal para procesar el cobro y la liquidación; el Servicio de Correo Electrónico para las notificaciones transaccionales; y el Object Storage para almacenar los documentos que sube el transportista.
 
 <div align="center">
   <img src="../assets/images/event-storming/es-step08-external-systems.png" alt="Step 8 External Systems" width="800"><br>
@@ -1548,7 +1548,7 @@ Estas tres historias **no crean bounded contexts nuevos**: se resuelven dentro d
 
 El Diagrama de Contexto define el alcance del sistema LoadMatch. Ubica a la plataforma en el centro, rodeada por los dos actores principales —la Empresa que necesita transportar mercadería y el Transportista que busca oportunidades de flete— y por los cinco sistemas externos de los cuales depende su operación.
 
-La validación documental se apoya en el **Padrón del MTC**, que permite verificar la vigencia de placas, SOAT y licencias de conducir sin intervención manual. **Mapbox** provee geocodificación, cálculo de rutas y distancias, necesarios tanto para publicar una carga como para encontrar fletes cercanos. **PayPal** procesa el cobro del servicio a la empresa y la liquidación al transportista. El **Object Storage** almacena los documentos que el transportista sube durante su habilitación. Finalmente, el **Servicio de Correo Electrónico** entrega las notificaciones transaccionales, razón por la cual aparece también como origen de comunicaciones hacia ambos actores.
+El diagrama de contexto recoge la propuesta inicial de consultar el **Padrón del MTC**. En TB2, LoadMatch comprueba la fecha declarada del documento y consulta las placas activas registradas en Fleet. La verificación con el padrón oficial queda como trabajo futuro. **Mapbox** provee geocodificación, cálculo de rutas y distancias, necesarios tanto para publicar una carga como para encontrar fletes cercanos. **PayPal** procesa el cobro del servicio a la empresa y la liquidación al transportista. El diseño inicial contemplaba **Object Storage**. La versión de TB2 guarda los archivos en PostgreSQL. Finalmente, el **Servicio de Correo Electrónico** entrega las notificaciones transaccionales, razón por la cual aparece también como origen de comunicaciones hacia ambos actores.
 
 <div align="center">
   <img src="../assets/images/c4/c4-l1-context.png" alt="Diagrama de Contexto C4" width="800"><br>
@@ -1634,7 +1634,7 @@ Este contexto administra dos agregados independientes, `Shipper` y `Carrier`, am
 
 #### Bounded Context: Fleet
 
-El agregado `Vehicle` mantiene los datos técnicos de la unidad y su estado de validación ante el MTC, mientras que `VehicleType` actúa como catálogo que define las capacidades máximas admitidas. La consulta al padrón se realiza a través del puerto `MtcRegistryService`, que devuelve un `MtcLookupResult` traducido al lenguaje del dominio. Un vehículo puede desactivarse (US33), lo que lo retira de la búsqueda de fletes sin borrar su historial.
+El agregado `Vehicle` mantiene los datos técnicos de la unidad y `VehicleType` define las capacidades máximas por tipo de vehículo. El diagrama conserva la consulta al MTC del diseño inicial. En TB2, Documents usa `FleetContextFacade.hasActivePlate` para comprobar que la placa corresponde a un vehículo activo del transportista. Un vehículo puede desactivarse (US33), lo que lo retira de la búsqueda de fletes sin borrar su historial.
 
 <div align="center">
   <img src="../assets/images/class-diagrams/class-03-fleet.png" alt="Diagrama de Clases del bounded context Fleet" width="800"><br>
@@ -1643,11 +1643,15 @@ El agregado `Vehicle` mantiene los datos técnicos de la unidad y su estado de v
 
 #### Bounded Context: Document Validation
 
-El agregado `Document` controla el ciclo de aprobación de licencias, SOAT y tarjetas de propiedad. La validación es automática: el Domain Service `DocumentValidationService` consulta el padrón del MTC y determina el estado resultante. El archivo físico se almacena mediante el puerto `FileStorageService`, que devuelve la URL firmada. La enumeración `ValidationStatus` recorre los cinco estados que consulta el transportista en US35: pendiente, en revisión, aprobado, rechazado y vencido.
+En TB2, `CarrierDocument` representa la licencia de conducir, el SOAT o la tarjeta de propiedad que presenta el transportista. La licencia y el SOAT requieren fecha de vencimiento. Para el SOAT y la tarjeta de propiedad, el servicio también comprueba que la placa esté activa y pertenezca al titular. Si una regla falla, se registra el motivo del rechazo.
+
+El transportista envía el archivo en Base64. `FileStorageService` comprueba el formato (PDF, JPEG o PNG) y el límite de 5 MB sobre los bytes decodificados. PostgreSQL conserva los metadatos en `documents.carrier_documents` y el contenido binario en `documents.document_files`, en una columna `bytea`. El titular puede descargarlo con su sesión mediante `GET /api/v1/documents/{documentId}/file`.
+
+Tras la integración del PR #39, Profiles procesa `DocumentValidatedEvent` y habilita al transportista cuando el documento más reciente de cada uno de los tres tipos obligatorios está aprobado y vigente. Esta decisión sustituyó la habilitación manual mediante `POST /api/v1/carriers/{carrierId}/enablement`. Si el transportista intenta aceptar una carga antes de quedar habilitado, `POST /api/v1/trips` responde `403 Forbidden`.
 
 <div align="center">
   <img src="../assets/images/class-diagrams/class-04-document-validation.png" alt="Diagrama de Clases del bounded context Document Validation" width="800"><br>
-  <i>Nota. Diagrama de Clases del bounded context Document Validation, elaborado en PlantUML.</i>
+  <i>Diagrama de clases del diseño inicial de Document Validation. El texto describe las reglas y el almacenamiento implementados en TB2.</i>
 </div>
 
 #### Bounded Context: Freight Publishing
@@ -1769,7 +1773,7 @@ Las tablas `shippers` y `carriers` se vinculan a `iam.users` mediante una llave 
 
 #### Bounded Context: Fleet
 
-El catálogo `vehicle_types` define las capacidades máximas admitidas y se carga como datos semilla en la migración inicial. La tabla `vehicles` registra las dimensiones completas de la unidad —largo, ancho y alto—, necesarias para el filtro de compatibilidad descrito en la sección 4.2.4. El estado de validación ante el MTC se modela como enumeración de tres valores y no como booleano, de modo que sea posible distinguir una unidad pendiente de validación de una efectivamente rechazada. La columna `active` permite retirar un vehículo de la búsqueda de fletes sin eliminarlo (US33).
+El catálogo `vehicle_types` define las capacidades máximas admitidas y se carga como datos semilla en la migración inicial. La tabla `vehicles` registra las dimensiones completas de la unidad —largo, ancho y alto—, necesarias para el filtro de compatibilidad descrito en la sección 4.2.4. En el diseño inicial, el estado de validación ante el MTC se modela como enumeración de tres valores y no como booleano, de modo que sea posible distinguir una unidad pendiente de validación de una efectivamente rechazada. La columna `active` permite retirar un vehículo de la búsqueda de fletes sin eliminarlo (US33).
 
 <div align="center">
   <img src="../assets/images/database/db-03-fleet.png" alt="Diagrama Entidad-Relación del bounded context Fleet" width="800"><br>
@@ -1778,7 +1782,7 @@ El catálogo `vehicle_types` define las capacidades máximas admitidas y se carg
 
 #### Bounded Context: Document Validation
 
-La tabla `documents` incorpora un **índice único parcial** que permite un solo documento aprobado por tipo y transportista, pero deja abierta la posibilidad de volver a presentarlo tras un rechazo o un vencimiento. Una restricción `CHECK` exige que todo documento rechazado registre su motivo, dando soporte al evento de notificación identificado en el Event Storming. El estado de validación admite los cinco valores de US35: pendiente, en revisión, aprobado, rechazado y vencido.
+En el diseño previsto, la tabla `documents` incorpora un **índice único parcial** que permite un solo documento aprobado por tipo y transportista, pero deja abierta la posibilidad de volver a presentarlo tras un rechazo o un vencimiento. Una restricción `CHECK` exige que todo documento rechazado registre su motivo, dando soporte al evento de notificación identificado en el Event Storming. El estado de validación admite los cinco valores de US35: pendiente, en revisión, aprobado, rechazado y vencido.
 
 <div align="center">
   <img src="../assets/images/database/db-04-document-validation.png" alt="Diagrama Entidad-Relación del bounded context Document Validation" width="800"><br>
