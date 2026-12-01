@@ -156,11 +156,11 @@ El video muestra la navegación de la aplicación web al cierre del Sprint 2 y d
 
 ### Sprint 3 · AV2
 
-La sección 5.2.3.5 reúne las capturas de ejecución. El Anexo I incluye la exposición AV2 (15:08). **Pendiente:** video de navegación específico de la Sprint Review 3 o tramo identificable de una grabación del recorrido. [Evidencias de ejecución del Sprint 3](chapter5.md#5235-execution-evidence-for-sprint-review)
+La empresa prepara una solicitud de carga, el transportista busca fletes y la empresa consulta el historial de la solicitud LR-0002. Las capturas de cada vista están en el [recorrido del Sprint 3, sección 5.2.3.5](chapter5.md#5235-execution-evidence-for-sprint-review). El video de navegación queda pendiente.
 
 ### Sprint 4 · TB2
 
-La sección 5.2.4.5 contiene el recorrido de la revisión y la captura local de la campana. **Pendiente de incorporar:** URL del video de la Sprint Review 4, duración y minutos en que se ven el registro, los documentos, los incidentes, los avisos y el pago con calificación. [Recorrido del Sprint 4](chapter5.md#5245-execution-evidence-for-sprint-review)
+La cuenta del transportista muestra el bloqueo por documentos pendientes, su posterior aprobación y el viaje Lima → Ate en curso. Desde su cuenta, Pepo Store consulta el avance de la misma carga. La secuencia está en el [recorrido del Sprint 4, sección 5.2.4.5](chapter5.md#5245-execution-evidence-for-sprint-review). El video de navegación queda pendiente.
 
 ## Anexo H. Productos desplegados y configuración
 

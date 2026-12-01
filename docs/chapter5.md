@@ -1051,87 +1051,50 @@ Los commits fechados el 3, 6 y 7 de noviembre suman **9 004 adiciones y 170 elim
 
 #### 5.2.3.5. Execution Evidence for Sprint Review
 
-Las siguientes capturas conservan las vistas del incremento AV2. Permiten reconocer la tarea de cada usuario. El contrato de los servicios y los registros del proveedor se presentan por separado en 5.2.3.6 y 5.2.3.7. Para acreditar una transacción pública de extremo a extremo se necesita además identificar la petición, su respuesta y la versión del despliegue.
+Las capturas de AV2 recorren tres tareas de LoadMatch desde las vistas de empresa y de transportista. Los ejemplos de publicación y búsqueda usan distintas cargas. En el último paso, el identificador LR-0002 permite seguir una misma solicitud desde la lista de la empresa hasta el historial del viaje.
 
-**Evidencia visual de ejecución:**
+**1. La empresa entra a su perfil y prepara una solicitud de carga.** En la pantalla de bienvenida se elige un perfil. Desde «Publicar carga», la empresa indica la ruta, las características de la carga, el vehículo requerido, la tarifa y el recojo.
 
-**1. Inicio de sesión y autenticación de usuarios**
-
-La vista de autenticación permite que empresas y transportistas ingresen con sus credenciales, validando la identidad contra el endpoint de tokens y redirigiendo al dashboard correspondiente según el rol del usuario.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Inicio de sesión en la Web Application.png"
-       alt="Inicio sesion"
-       width="800">
-  <br>
-  <em>Figura. Formulario de inicio de sesión de LoadMatch con validación de credenciales y redirección por rol.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Inicio de sesión en la Web Application.png" alt="Selector de perfiles de empresa y transportista de LoadMatch" width="800"><br>
+  <em>La pantalla de entrada ofrece las opciones «Enter as Shipper» y «Enter as Carrier».</em>
 </p>
 
-**2. Publicación de solicitud de carga sobre la API real**
-
-La pantalla permite que la empresa registre los datos del flete (origen, destino, dimensiones, peso y presupuesto ofrecido), para enviarlos al servicio de solicitudes de carga.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Publicacion solicitud de carga conectada a la API.png"
-       alt="Formulario de publicación de carga"
-       width="800">
-  <br>
-  <em>Figura. Formulario de publicación de solicitud de flete con validación de objetos de valor en backend.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Publicacion solicitud de carga conectada a la API.png" alt="Formulario de publicación con origen Lurín y destino Ate" width="800"><br>
+  <em>El formulario muestra la ruta Lurín → Ate y señala las direcciones de recojo y entrega que faltan para publicar.</em>
 </p>
 
-**3. Búsqueda geoespacial de fletes disponibles**
+**2. El transportista busca un flete y revisa sus requisitos.** Desde «Buscar fletes» puede elegir la ubicación, ajustar el radio de búsqueda y abrir «Ver detalles». En la ficha puede consultar el peso, el tipo de vehículo requerido y la tarifa antes de aceptar.
 
-La vista del transportista presenta los fletes publicados en Lima, calculando la distancia en kilómetros entre las coordenadas de la unidad y el punto de recojo mediante el servicio de matching con fórmula de Haversine.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Listado de fletes.png"
-       alt="Resultados de búsqueda de fletes"
-       width="800">
-  <br>
-  <em>Figura. Listado de fletes disponibles ordenados por proximidad geográfica con el cálculo del radio de cobertura.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Listado de fletes.png" alt="Resultados de búsqueda del transportista con origen de búsqueda en Callao" width="800"><br>
+  <em>La búsqueda desde Callao muestra las cargas en tarjetas, con la ruta, el peso y la tarifa de cada opción.</em>
 </p>
 
-**4. Aceptación de viaje por el transportista**
-
-El transportista visualiza el detalle técnico del flete, los requisitos de carga y procede a aceptar el servicio, generando la entidad Trip en el backend y asignando su unidad de transporte.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Aceptacion viaje tranportista.png"
-       alt="Vista del flujo de viaje"
-       width="800">
-  <br>
-  <em>Figura. Vista de confirmación y aceptación de viaje, actualizando el estado de la carga a asignada.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Aceptacion viaje tranportista.png" alt="Detalle del flete LR-0011 de Callao a Arequipa" width="800"><br>
+  <em>La ficha de LR-0011 indica que se requiere un tráiler para 28 000 kg. En esta captura el botón «Aceptar viaje» aparece deshabilitado.</em>
 </p>
 
-**5. Seguimiento del viaje y actualización de estados**
+**3. La empresa consulta el seguimiento.** En «Mis solicitudes de carga», Ferretería Industrial Sur selecciona LR-0002, de Arequipa a Cusco. Puede abrir el detalle para consultar el transportista asignado o ir a «Ver seguimiento» para revisar las etapas del viaje.
 
-La interfaz de trazabilidad permite que el transportista avance las etapas operativas del servicio (rumbo al recojo, en punto de recojo, en tránsito y entregado), actualizando la línea de tiempo en el dashboard de la empresa.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Actualizacion pedido recojo2.png"
-       alt="Actualización del pedido de recojo - Vista 2"
-       width="800">
-  <br>
-  <img src="../assets/images/sprint-review/Actualizacion pedido recojo1.png"
-       alt="Actualización del pedido de recojo - Vista 1"
-       width="800">
-  <br>
-  <em>Figura. Línea de tiempo de seguimiento de viaje con actualización del historial de estados.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Confirmación de entrega y gestión de vehículos.png" alt="Lista de cargas de la empresa con LR-0002 entregada" width="800"><br>
+  <em>La fila de LR-0002 figura como «Entregada» y ofrece «Ver detalle» y «Ver seguimiento».</em>
 </p>
 
-**6. Confirmación de entrega por la empresa y gestión de flota**
-
-La empresa valida la llegada de la carga en destino mediante el endpoint de confirmación de entrega. Asimismo, se verifica la gestión del catálogo de unidades vehiculares del transportista.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Confirmación de entrega y gestión de vehículos.png"
-       alt="Vista del flujo de viaje"
-       width="800">
-  <br>
-  <em>Figura. Pantalla de confirmación de entrega exitosa y resumen de unidades de transporte habilitadas.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Actualizacion pedido recojo2.png" alt="Detalle de LR-0002 con los datos de la ruta y del transportista" width="800"><br>
+  <em>El detalle reúne los datos de la carga y del vehículo asignado a la ruta Arequipa → Cusco.</em>
 </p>
 
-**Material de AV2.** El Anexo I conserva la exposición en Microsoft Stream. La copia de la exposición dura 15:08 y contiene una presentación de IAM hacia el minuto 14. Para cerrar la evidencia de la Sprint Review 3, añadir en el Anexo G el enlace reproducible del recorrido de la aplicación y su duración, o identificar el tramo exacto si existe otra grabación que lo contiene.
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Actualizacion pedido recojo1.png" alt="Historial de LR-0002 con el viaje completado" width="800"><br>
+  <em>La línea de tiempo de la misma solicitud muestra las etapas desde la asignación hasta «Completado».</em>
+</p>
+
+El [Anexo G](anexos.md#anexo-g-video-de-sprint-review) referencia este recorrido por capturas. El video de navegación del Sprint 3 sigue pendiente.
 
 #### 5.2.3.6. Services Documentation Evidence for Sprint Review
 
@@ -1437,7 +1400,45 @@ El PR 37 del backend incorporó la carga de documentos y el PR 38 las pruebas de
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
-El recorrido del Sprint Review comienza con dos cuentas de prueba, una de empresa y otra de transportista. El mismo viaje permite observar qué información puede consultar cada participante y qué cambia después de una acción.
+El 30 de noviembre, Ismael Simon y Pepo Store recorrieron el mismo viaje desde sus cuentas de transportista y empresa en la aplicación publicada en Vercel. La solicitud **LR-ffd42ab3-dabf-4075-98ff-d7f217eee430**, de Lima a Ate, corresponde al traslado de 800 kg de escritorios en un furgón por S/ 2 000. El identificador vincula las pantallas de ambos roles.
+
+**1. El transportista intenta aceptar el viaje con los documentos pendientes.** En «My documents» se muestra el estado de la licencia, el SOAT y la tarjeta de propiedad. Al intentar aceptar la carga, Ismael recibe un aviso con acceso directo a esa pantalla.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/14-transportista-documentos-sin-cargar.png" alt="Cuenta de Ismael con cero de tres documentos aprobados" width="800"><br>
+  <em>En la cuenta del transportista, los tres documentos figuran como «Not uploaded» y el contador marca 0 de 3 aprobados.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/15-transportista-aceptacion-bloqueada.png" alt="Aviso de validación al intentar aceptar el viaje Lima → Ate" width="800"><br>
+  <em>En el detalle del viaje, LoadMatch solicita completar la validación y ofrece «Go to My Documents».</em>
+</p>
+
+**2. El transportista verifica la aprobación y consulta el viaje en curso.** Tras la carga de los documentos, el contador muestra 3 de 3 aprobados. La misma solicitud aparece en «My Trips» con el furgón T5U-316.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/16-transportista-documentos-aprobados.png" alt="Licencia, SOAT y tarjeta de propiedad aprobados en la cuenta de Ismael" width="800"><br>
+  <em>Los tres documentos figuran como «Approved» y muestran el 30/11/2026 como fecha de carga.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/17-transportista-viaje-en-curso.png" alt="Viaje de escritorios en curso con el furgón T5U-316 y estado en camino al recojo" width="800"><br>
+  <em>En «My Trips» el estado actual es «On the way to the pickup point». «At pickup point» aparece como siguiente estado disponible.</em>
+</p>
+
+**3. La empresa comprueba el avance del mismo viaje.** Pepo Store localiza la solicitud de escritorios en «My Loads» y abre «View tracking». La lista muestra la asignación de la carga y el seguimiento detalla en qué etapa se encuentra el transportista.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/18-empresa-cargas-asignadas.png" alt="Lista de Pepo Store con la carga de escritorios Lima → Ate asignada" width="800"><br>
+  <em>La fila de los 800 kg de escritorios muestra «Assigned» y ofrece «View tracking».</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/19-empresa-seguimiento-del-viaje.png" alt="Seguimiento de Pepo Store con Ismael y el furgón T5U-316 en camino al recojo" width="800"><br>
+  <em>El seguimiento identifica a Ismael Simon y al furgón T5U-316. La línea de tiempo marca «On the way to the pickup point», el mismo estado que ve el transportista.</em>
+</p>
+
+**Otras evidencias del sprint.** La siguiente tabla conserva el corte del 29 de noviembre para el registro de usuarios, la carga de documentos, los incidentes, las notificaciones, el pago y la calificación.
 
 | Paso | Qué se debe observar | Evidencia disponible al 29/11 |
 | --- | --- | --- |
@@ -1453,13 +1454,9 @@ El recorrido del Sprint Review comienza con dos cuentas de prueba, una de empres
 
 **Prueba con ambos roles.** El PR 27 del frontend registra ocho pruebas de perfiles e incidentes y una comprobación local de extremo a extremo. El transportista inició sesión, adjuntó un PNG y vio el viaje con estado `Delayed`. La empresa abrió el seguimiento y descargó el archivo original. En esa prueba la pantalla «Mis cargas» todavía consultaba JSON Server, por lo que se accedió al seguimiento mediante su URL directa. El PR 34 registra, por separado, carga local de PDF y PNG, descarga de PDF y rechazo de formatos o tamaños inválidos. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/27> · <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/34>
 
-**Figuras por incorporar después del despliegue.** Registrar el mismo viaje con dos cuentas de prueba. Cada pie de figura debe indicar el rol, la operación y el entorno que se ve.
+**Evidencias de ejecución pública pendientes.** Falta incorporar las capturas del incidente reportado en un viaje y el aviso recibido por la empresa, incluida la vista móvil de la campana. También quedan pendientes el resultado del pago de prueba y la calificación asociada al mismo viaje.
 
-- **Transportista, documentos.** Estado antes de subir el archivo y resultado de validación después de la carga.
-- **Empresa, incidente y aviso.** Detalle del viaje tras el reporte y campana de la cuenta destinataria. Incluir la vista móvil para documentar cómo se consulta el aviso.
-- **Empresa y transportista, pago y calificación.** Resultado del pago de prueba y valoración asociada al mismo viaje.
-
-**Video pendiente de la Sprint Review 4.** En el Anexo G se reserva el lugar para el enlace, la duración y los minutos de los cinco pasos. El video de la exposición TB2 se registra por separado en el Anexo I.
+El [Anexo G](anexos.md#anexo-g-video-de-sprint-review) referencia el recorrido por capturas. El video de navegación del Sprint 4 sigue pendiente. La exposición de TB2 está en el [Anexo I](anexos.md#anexo-i-videos-de-exposiciones).
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
