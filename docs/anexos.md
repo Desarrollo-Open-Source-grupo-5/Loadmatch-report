@@ -4,7 +4,9 @@
 
 ## Anexo A. Entrevistas a usuarios
 
-Las siguientes entrevistas corresponden al proceso de Requirements Elicitation realizado durante el AV1 para validar las necesidades, problemas y expectativas de los dos segmentos objetivo de LoadMatch.
+Estas seis entrevistas documentan las necesidades de empresas y transportistas identificadas en AV1. Se conservan los participantes, las grabaciones y las duraciones del informe del 18 de septiembre.
+
+En TB1, la sección 2.2.2 incorporó las grabaciones de Carmen Rosa Rojas y Carlos Mendoza en las fichas 4 y 6. Para esas dos fichas, el análisis de la sección 2.2.3 se refiere a las entrevistas de AV1 con Mateo Ignacio Vargas Huamán y Luciano Mateo Espinoza Vargas, disponibles en este anexo.
 
 ### Segmento 1: Dueños de negocios y emprendedores
 
@@ -70,9 +72,13 @@ https://upcedupe-my.sharepoint.com/:v:/g/personal/u202323551_upc_edu_pe/IQCXMP7Y
 
 ---
 
+### Validación de la aplicación en AV2
+
+El registro de la sección 5.3.2 recoge cuatro sesiones de validación del Sprint 3. Tres corresponden a empresas y una a transportistas. Cada ficha identifica al participante, el segmento, la grabación y las observaciones sobre el recorrido por la aplicación. Las entrevistas iniciales de este anexo documentan la investigación del problema en AV1. [Registro de entrevistas de validación](chapter5.md#532-registro-de-entrevistas)
+
 ## Anexo B. Prototipo de la aplicación
 
-El prototipo interactivo de la Web Application de LoadMatch fue desarrollado en Figma con el propósito de representar los principales flujos de navegación e interacción definidos durante el Product Design.
+El prototipo de Figma muestra los recorridos de la aplicación web definidos en el capítulo IV.
 
 **Prototipo de LoadMatch en Figma:**  
 https://www.figma.com/proto/b2Bc4VRPXUGY61iyefa5I6/LoadMatch---Open-Source?node-id=120-3&p=f&t=lAU4l4ZzCTUcVxt6-0&scaling=scale-down&content-scaling=fixed&page-id=120%3A2&starting-point-node-id=120%3A3
@@ -81,7 +87,7 @@ https://www.figma.com/proto/b2Bc4VRPXUGY61iyefa5I6/LoadMatch---Open-Source?node-
 
 ## Anexo C. Gestión del Product Backlog
 
-Las User Stories y tareas asociadas al desarrollo de LoadMatch son gestionadas mediante Jira Software.
+El equipo gestiona las historias de usuario y sus tareas en Jira.
 
 **Product Backlog de LoadMatch en Jira:**  
 https://upc-team-m57tll9j.atlassian.net/jira/software/projects/US/boards/2
@@ -106,9 +112,11 @@ https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application
 
 ---
 
-## Anexo E. Despliegue del Landing Page
+## Anexo E. Despliegue de la Landing Page
 
-La primera versión del Landing Page de LoadMatch fue desplegada públicamente mediante GitHub Pages durante el Sprint 1.
+<a id="anexo-e-despliegue-del-landing-page"></a>
+
+El equipo publicó la primera versión de la landing page de LoadMatch en GitHub Pages durante el Sprint 1.
 
 **Landing Page desplegada:**  
 https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/
@@ -116,69 +124,123 @@ https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/
 **Release v1.0.0:**  
 https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-landing-page/releases/tag/v1.0.0
 
+Al cierre de TB2, «Conoce LoadMatch» presenta [About the Product](https://www.youtube.com/watch?v=SqLulXvf-64) y [About the Team](https://www.youtube.com/watch?v=CdHa-KjOC9o).
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/landing-page/videos-publicados-tb2.png" alt="Dos reproductores publicados en la landing de LoadMatch" width="400"><br>
+  <em>Los dos reproductores aparecen con sus títulos y controles en la landing de GitHub Pages.</em>
+</p>
+
 ---
 
 ## Anexo F. Evidencias de colaboración
 
-La colaboración del equipo durante el desarrollo del Landing Page se encuentra registrada mediante branches, commits y Pull Requests en GitHub.
+Las referencias permiten seguir un cambio desde su descripción hasta los archivos revisados. El registro de versiones y las métricas de colaboración del informe se encuentran en las secciones iniciales del documento.
 
-**Pull Requests del Landing Page:**  
-https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-landing-page/pulls?q=is%3Apr+is%3Aclosed
+| Integrante | Ejemplo de comunicación escrita en el proyecto | Fuente |
+| --- | --- | --- |
+| Jean Noriega | Formulario de calificación de viajes y mensajes de la interfaz. | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/31> |
+| Christoper Rivas | Pantalla de pago y navegación posterior a la calificación. | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/32> |
+| Ismael Simon | Descripción del flujo y las pruebas de notificaciones internas. La vista de incidentes se documenta en el PR #23 del frontend. | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/pull/27> |
+| Marco Collantes | Revisión individual de sus acciones de AV2 y TB2 en Student Outcome. | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-report/commit/33dfe10299e3980cd9f142ebf5ef9f7e721e7e77> |
+| Harold Benigno | Actualización de las decisiones de arquitectura y las instrucciones del backend. | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/pull/29> |
 
----
+Historial de PR de la landing · <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-landing-page/pulls?q=is%3Apr+is%3Aclosed>
 
 ## Anexo G. Video de Sprint Review
 
-### Sprint 2 — TB1
+### Sprint 1 · AV1
 
-El equipo proporcionó el video de demostración de la Web Application correspondiente al Sprint 2. Su recorrido debe cubrir las vistas de empresa y transportista, la navegación desde la landing y los límites del uso de datos de prueba; el contenido completo debe revisarse antes de entregar.
+El equipo muestra la navegación de la landing del primer incremento. <https://upcedupe-my.sharepoint.com/:v:/g/personal/u202310342_upc_edu_pe/IQDWUFuRbr2mTbmyHe5Unle2ARQ_Ohp6v-p65qkdM2X-FTM?e=1wbyk6>
 
-**Link:** LoadMatch — Sprint 2 Execution Demo | Web Application: https://youtu.be/eCoQdmCrUJg.  
-**Duración:** 4 minutos y 38 segundos, según la captura suministrada.  
-**Disponibilidad:** No listado, según el reproductor mostrado.
+### Sprint 2 · TB1
 
-![Video de demostración del Sprint 2, duración total 4:38](../assets/images/sprint2/Sprint2Video.png)
+El video muestra la navegación de la aplicación web al cierre del Sprint 2 y dura 4 min 38 s. La copia disponible está en YouTube. <https://youtu.be/eCoQdmCrUJg>
 
-*Figura. Captura proporcionada por el equipo: título del video y contador 0:37 / 4:38.*
+![Reproductor de la demostración de la Web Application de Sprint 2](../assets/images/sprint2/Sprint2Video.png)
 
-### Sprint 1 — AV1
+*Figura. La captura identifica el video de demostración del Sprint 2 y su duración de 4:38.*
 
-El video del Sprint Review presenta la navegación y funcionamiento del incremento desarrollado durante el Sprint 1.
+### Sprint 3 · AV2
 
-**Video de navegación del Sprint 1:**  
-https://upcedupe-my.sharepoint.com/:v:/g/personal/u202310342_upc_edu_pe/IQDWUFuRbr2mTbmyHe5Unle2ARQ_Ohp6v-p65qkdM2X-FTM?e=1wbyk6
+La empresa prepara una solicitud de carga, el transportista busca fletes y la empresa consulta el historial de la solicitud LR-0002. Las capturas de cada vista están en el [recorrido del Sprint 3, sección 5.2.3.5](chapter5.md#5235-execution-evidence-for-sprint-review).
 
----
+### Sprint 4 · TB2
 
-## Anexo H. Productos y configuración de Sprint 2
+El [recorrido del Sprint 4, sección 5.2.4.5](chapter5.md#5245-execution-evidence-for-sprint-review) sigue la carga de escritorios de Lima a Ate desde la validación documental hasta el cierre. Muestra el reporte del accidente, el aviso urgente en la cuenta de la empresa, la confirmación de recepción y las vistas finales de ambos roles. La evidencia de navegación de esta entrega se presenta en capturas.
 
-| Producto / recurso | Enlace |
+## Anexo H. Productos desplegados y configuración
+
+<a id="anexo-h-productos-y-configuración-de-sprint-2"></a>
+
+### Sprint 2 · Primera aplicación con datos simulados
+
+| Recurso documentado en TB1 | Dirección |
 | --- | --- |
-| Landing Page actualizada | https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/ |
-| Web Application | https://loadmatch-frontend-application.vercel.app/home |
-| API simulada de producción | https://loadmatch-api.onrender.com/api/v1 |
-| Configuración Vercel del frontend | https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/blob/main/vercel.json |
-| Entorno de producción del frontend | https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/blob/main/src/environments/environment.ts |
-| Integraciones del frontend | https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pulls?q=is%3Apr+is%3Aclosed |
+| Landing en GitHub Pages | <https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/> |
+| Web Application en Vercel | <https://loadmatch-frontend-application.vercel.app/home> |
+| API simulada de Sprint 2 (JSON Server) | [Catálogo de vehículos del servicio de demostración](https://loadmatch-api.onrender.com/api/v1/vehicle-types) |
+| Configuración de Vercel en el corte histórico del frontend | <https://raw.githubusercontent.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/9756bacebe19bb5d317cb675d20a1e9304b0ef28/vercel.json> |
+| URL de la API en ese mismo corte | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/blob/9756bacebe19bb5d317cb675d20a1e9304b0ef28/src/environments/environment.ts> |
 
-La API de Render es JSON Server y no se presenta como el backend definitivo. Los pasos, commits y evidencias correspondientes están detallados en 5.2.2.6–5.2.2.8.
+Las secciones 5.2.2.6 a 5.2.2.8 conservan la documentación, el despliegue y la colaboración de esa versión.
+
+### TB2 · Comprobación pública del 29/11/2026
+
+| Producto | Dirección consultada | Resultado observado |
+| --- | --- | --- |
+| Landing Page | <https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/> | HTTP 200. La página presenta las opciones de enviar carga y ofrecer transporte. |
+| Web Application | <https://loadmatch-frontend-application.vercel.app/home> | HTTP 200. La página de entrada permite elegir el perfil de empresa o de transportista. La captura está en el Anexo K.8. |
+| Web Services en Render | <https://loadmatch-backend-application.onrender.com/v3/api-docs> | HTTP 200. El servicio publicó el documento OpenAPI 3.1.0 de **LoadMatch Platform**, con 19 rutas distintas. Entre ellas figuran cargas, perfiles, vehículos y viajes. |
+
+El 30/11/2026, el contrato de Render incluyó 28 rutas y mantuvo `0.1.0` en `info.version`. El [registro final de despliegue](chapter5.md#5247-software-deployment-evidence-for-sprint-review) muestra los commits de producción de Vercel y Render. La [revisión de servicios](chapter5.md#5246-services-documentation-evidence-for-sprint-review) enlaza las operaciones de incidentes, campana, pagos y calificaciones en Swagger.
 
 ## Anexo I. Videos de Exposiciones
 
-**Exposición TB1**  
-**Link:** https://youtu.be/VTUocRSprT4  
-**Duración:** 17 minutos y 4 segundos.  
-**Captura:** se presenta a continuación.
+Las grabaciones de CargoLink Labs se consultan en Microsoft Stream. La duración corresponde al archivo MP4 de cada exposición.
 
-![Video de exposición TB1](../assets/images/sprint2/TB1Presentation.png)
+<table style="table-layout: fixed; width: 100%;">
+<colgroup><col style="width: 22%;"><col style="width: 14%;"><col style="width: 64%;"></colgroup>
+<thead>
+<tr><th scope="col">Entrega y título</th><th scope="col">Duración<br>(mm:ss)</th><th scope="col">Microsoft Stream</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>AV1 · Exposición de CargoLink Labs</td>
+<td>20:30</td>
+<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQAfEOlBBaoRTpVHZdf8qcmaAUUAqAcKRFX6vd3R_sc80tA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=syuKLg">Ver exposición AV1 en Microsoft Stream</a></td>
+</tr>
+<tr>
+<td>TB1 · Exposición de CargoLink Labs</td>
+<td>17:04</td>
+<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDeunCZWVNqTYIoHAKr31CGATYYo5FOV5xr1hnlPSEzz9k?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=YCBq3F">Ver exposición TB1 en Microsoft Stream</a></td>
+</tr>
+<tr>
+<td>AV2 · Exposición de CargoLink Labs</td>
+<td>15:08</td>
+<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQBSLVvUEL8cTaz80foEALAoAWnnFnYR93IRM7jMbgYfnuQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=pdebEh">Ver exposición AV2 en Microsoft Stream</a></td>
+</tr>
+<tr>
+<td>TB2 · Exposición final de CargoLink Labs</td>
+<td>21:52</td>
+<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQBwAJhO-RiuTbh8oZR-hv5PAdgxtm8o1vORKnSm-KZFchg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=nHsTNT">Ver exposición TB2 en Microsoft Stream</a></td>
+</tr>
+</tbody>
+</table>
 
-*Figura. Video de exposición correspondiente a la entrega TB1 de LoadMatch.*
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint2/TB1Presentation.png" alt="Presentación de CargoLink Labs para TB1" width="430"><br>
+  <em>Presentación de CargoLink Labs en la exposición de TB1.</em>
+</p>
 
-El video de exposición del hito y el recorrido de navegación del Sprint 2 corresponden a evidencias distintas.
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/exposicion-tb2.jpg" alt="Presentación de CargoLink Labs durante la exposición de TB2" width="430"><br>
+  <em>Exposición TB2 de CargoLink Labs. El archivo MP4 dura 21 min 52 s.</em>
+</p>
 
-El video de exposición del hito y el recorrido de navegación de Sprint 2 son evidencias distintas.
+## Anexo J. Evidencias de Jira
 
-## Anexo J. Evidencia de Jira de Sprint 2
+<a id="anexo-j-evidencia-de-jira-de-sprint-2"></a>
 
 Las tres capturas originales del equipo se conservan en `assets/images/sprint2/`: `SprintReport.png`, `SprintBurndown.png` y `SprintScopeChange.png`. Están integradas en 5.2.2.3. El informe distingue claves Jira (`US-14`) e IDs funcionales (`US09`) y documenta el aumento del alcance de 22 a 49 puntos.
 
@@ -210,13 +272,28 @@ Las capturas `RemainingBacklog1.png` y `RemainingBacklog2.png`, también integra
 
 *Figuras. Las 28 historias por hacer y sus 95 puntos corresponden al alcance futuro del producto, no al trabajo restante del Sprint 2 cerrado.*
 
-**Contraste directo con Atlassian, 06/10/2026:** tablero CL (ID 2), Sprint 2 (ID 67), estado cerrado; 18 historias finalizadas por 49 Story Points y 18 subtareas finalizadas. El cierre registrado corresponde al 05/10/2026 a las 11:30:17 p. m. en America/Lima. Los IDs, títulos y responsables de subtareas se detallan en 5.2.2.3; las horas no están registradas y no se convierten desde puntos. Se conservan las 10 diferencias de asignación entre historia y subtarea para revisión del equipo.
+El 6 de octubre de 2026 se consultó el tablero CL de Jira (ID 2). El Sprint 2 (ID 67) cerró el 5 de octubre a las 11:30:17 p. m., hora de Lima, con 18 historias finalizadas que sumaron 49 puntos de historia y 18 subtareas finalizadas. La sección 5.2.2.3 identifica cada subtarea y su responsable. Jira no registra estimaciones en horas para estas subtareas. Diez tuvieron un responsable distinto al de la historia correspondiente.
 
-**Consulta de historias y subtareas:** Jira: Sprint 2: https://upc-team-m57tll9j.atlassian.net/issues/?jql=project%20%3D%20US%20AND%20sprint%20%3D%2067, Jira: ejemplo de subtarea T32 / US-97. Los enlaces requieren permisos del sitio. El backlog restante se contrastó mediante la consulta del tablero y confirma 28 historias por 95 puntos, excluyendo épicas y subtareas.
+Consulta del Sprint 2 en Jira · <https://upc-team-m57tll9j.atlassian.net/issues/?jql=project%20%3D%20US%20AND%20sprint%20%3D%2067>. La ficha de T32 ilustra el nivel de subtarea de ese sprint. <https://upc-team-m57tll9j.atlassian.net/browse/US-97>
+
+**Backlog después del Sprint 4.** Al corte del 29/11/2026, seis historias del Product Backlog permanecen fuera del alcance entregado: US19, US30, US53, US54, US55 y US50, con 26 Story Points. Su estado en Jira y la situación de cada una se detallan en la sección [5.2.4.3. Sprint Backlog 4](chapter5.md#5243-sprint-backlog-4).
+
+### J.5. Trazabilidad de incidentes y notificaciones en el Sprint 4
+
+Cada historia tiene una subtarea para el servicio web y otra para la interfaz. Los PR muestran el alcance del cambio y las pruebas descritas por su autor.
+
+| Flujo | Jira | Pull request en GitHub |
+| --- | --- | --- |
+| Registrar y consultar incidentes durante el viaje · API | T51 · <https://upc-team-m57tll9j.atlassian.net/browse/US-120> | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/pull/26> |
+| Reportar un incidente y ver su historial · Web | T52 · <https://upc-team-m57tll9j.atlassian.net/browse/US-121> | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/23> |
+| Recibir notificaciones de los viajes · API | T70 · <https://upc-team-m57tll9j.atlassian.net/browse/US-139> | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/pull/27> |
+| Consultar y marcar notificaciones desde la campana · Web | T71 · <https://upc-team-m57tll9j.atlassian.net/browse/US-140> | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/26> |
+
+El tablero, el progreso de las historias y la estimación de T51 se reproducen en [Sprint Backlog 4](chapter5.md#5243-sprint-backlog-4). Allí se pueden contrastar las 14 historias, sus 28 subtareas y las 10 tareas técnicas con las capturas del 29/11.
 
 ## Anexo K. Capturas de ejecución y respuesta de API
 
-`LandingLocal.png` y `WebAppHome.png` se incorporan en 5.2.2.5 y muestran la landing local y el inicio de la aplicación desplegada en Vercel. `ApiRoot.png` se incorpora en 5.2.2.6 y muestra la respuesta de la raíz del servicio en Render; debe distinguirse de consultar los endpoints de recursos.
+Las dos primeras capturas corresponden a la demostración de la sección 5.2.2.5. Muestran la landing page en ejecución local y la página de inicio de la aplicación en Vercel. La tercera recoge la respuesta de la dirección raíz de la API en Render, documentada en la sección 5.2.2.6.
 
 ### K.1. Landing Page en ejecución local
 
@@ -234,7 +311,7 @@ Las capturas `RemainingBacklog1.png` y `RemainingBacklog2.png`, también integra
 
 ![Respuesta de la raíz de la API en Render](../assets/images/sprint2/ApiRoot.png)
 
-*Figura. Respuesta `{}` en la dirección raíz del servicio. No es una interfaz web ni demuestra por sí sola un error. La consulta del recurso `/api/v1/shippers` realizada durante la revisión respondió HTTP 200 con cuatro empresas, como se documenta en 5.2.2.6.*
+*Figura. La dirección raíz del servicio devolvió `{}`. En la consulta de la sección 5.2.2.6, el recurso `/api/v1/shippers` respondió con el código HTTP 200 y los datos de cuatro empresas.*
 
 ### K.4. Landing publicada y Web Application en emulación móvil
 
@@ -274,6 +351,26 @@ Las capturas `RemainingBacklog1.png` y `RemainingBacklog2.png`, también integra
 
 *Figura. Estado Live, despliegue exitoso del commit `aafd95e` y duración de 49,3 segundos. La configuración final se describe en 5.2.2.7.*
 
+### K.7. Documentación del backend Spring Boot en AV2
+
+![Swagger con los recursos Shippers y Available Loads del Sprint 3](../assets/images/sprint3/SwaggerShippersFreight.png)
+
+*Figura. Swagger del Sprint 3 identifica por método y ruta los recursos de empresas y de búsqueda de fletes. La captura corresponde al backend Spring Boot que el equipo documentó en la sección 5.2.3.6.*
+
+### K.8. Web Application pública al corte de TB2
+
+![Inicio público de la Web Application de LoadMatch el 29 de noviembre](../assets/images/sprint-review/FrontendPublicTb2.png)
+
+*Figura. Vercel sirvió la página de entrada de LoadMatch en `/home` con las opciones para empresa y transportista. La comprobación del 29/11/2026 se realizó desde una sesión pública.* <https://loadmatch-frontend-application.vercel.app/home>
+
+### K.9. Swagger público al corte de TB2
+
+![Interfaz Swagger pública de LoadMatch con el nombre y la versión del contrato](../assets/images/sprint-review/OpenApiPublicTb2.png)
+
+*Figura. El 29/11/2026 Swagger mostró el contrato de LoadMatch Platform publicado en Render. El Anexo H registra la comprobación del documento OpenAPI y su alcance.* <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html>
+
+La [evidencia de despliegue del Sprint 4](chapter5.md#5247-software-deployment-evidence-for-sprint-review) identifica los commits de la aplicación y la API publicados el 30/11. El [recorrido de ejecución](chapter5.md#5245-execution-evidence-for-sprint-review) muestra el resultado en las dos cuentas.
+
 ## Anexo L. GitHub Contributors de los productos y del informe
 
 ### L.1. Landing Page
@@ -297,3 +394,11 @@ Ambas capturas se incorporan también en 5.2.2.8. Sus gráficos incluyen semanas
 *Figura. Contributors de `Loadmatch-report`, con la URL del repositorio visible. Las tarjetas muestran Mayel-dev: 82, dumbaskidd: 70, CODERT0PH: 68, Harold-11: 43 y Markollantes2307: 27 commits; su suma es 290. Son cifras acumuladas del intervalo mostrado, que incluye actividad anterior al Sprint 2, no commits exclusivos de TB1 ni un conteo del historial completo con merges.*
 
 La evidencia de colaboración documental y el registro de aportes por integrante se presentan en el README, en Project Report Collaboration Insights TB1.
+
+### L.4. Web Services
+
+![Contributors del backend de LoadMatch durante la revisión de AV2](../assets/images/sprint3/BackendContributors.png)
+
+*Figura. Captura de GitHub Contributors del repositorio de servicios web, conservada con las evidencias de AV2. Las tarjetas corresponden a ese repositorio y al intervalo visible.* <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/graphs/contributors>
+
+Para la entrega TB2, las capturas de los cuatro cortes del **repositorio del informe**, el gráfico semanal y su interpretación aparecen en [Project Report Collaboration Insights](../README.md#project-report-collaboration-insights).

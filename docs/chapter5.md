@@ -14,14 +14,14 @@ Para mantener la consistencia en el entorno de desarrollo y evitar discrepancias
 
 | Dominio                  | Herramienta / Estándar    | Propósito Técnico                                                                                    | Tipo de Acceso / Ruta                      | Imagen                                                                   |
 | ------------------------ | ------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------ |
-| **Project Management**   | Jira Software             | Gestión del Product Backlog, Sprints y estimación en Story Points para el seguimiento ágil.          | https://www.atlassian.com/es/software/jira | <img src="../assets/images/logos/LOGOJIRA.png" width="100" height="50">  |
-| **Product UX/UI Design** | Figma                     | Creación de wireframes, prototipos interactivos y diseño del sistema de componentes visuales.        | https://www.figma.com/es-la/               | <img src="../assets/images/logos/LOGOFIGMA.png" width="100" height="50"> |
-| **Frontend Structure**   | Semantic HTML5            | Estructuración semántica del Document Object Model (DOM) para optimización de accesibilidad y SEO.   | Estándar W3C                               | <img src="../assets/images/logos/LOGOHTML5.png" width="100" height="50"> |
-| **Frontend Styling**     | CSS3 (Grid/Flexbox)       | Diseño responsivo (Mobile-First), animaciones y maquetación sin dependencias de frameworks externos. | Estándar W3C                               | <img src="../assets/images/logos/LOGOCSS3.png" width="100" height="50">  |
-| **Frontend Logic**       | Vanilla JavaScript (ES6+) | Manipulación del DOM, validación de formularios asíncrona y control de eventos interactivos.         | Estándar ECMAScript                        | <img src="../assets/images/logos/LOGOJS.png" width="100" height="50">    |
-| **IDE**                  | Visual Studio Code        | Edición de código con extensiones de formateo (Prettier) y análisis estático de JS (ESLint).         | https://code.visualstudio.com/             | <img src="../assets/images/logos/VSLOGO.png" width="100" height="50">    |
-| **Version Control**      | Git + GitHub              | Gestión distribuida del código fuente, flujos de integración y revisión de pares (Pull Requests).    | https://github.com/                        | <img src="../assets/images/logos/GITLOGO.png" width="100" height="50">   |
-| **Comunicación**         | Google Meet               | Videollamadas para coordinación de equipo, reuniones remotas y presentaciones en tiempo real.        | https://meet.google.com/                   | <img src="../assets/images/logos/GMEETLOGO.png" width="100" height="50"> |
+| **Project Management**   | Jira Software             | Gestión del Product Backlog, Sprints y estimación en Story Points para el seguimiento ágil.          | https://www.atlassian.com/es/software/jira | <img src="../assets/images/logos/LOGOJIRA.png" alt="Jira" width="100" height="50">  |
+| **Product UX/UI Design** | Figma                     | Creación de wireframes, prototipos interactivos y diseño del sistema de componentes visuales.        | https://www.figma.com/es-la/               | <img src="../assets/images/logos/LOGOFIGMA.png" alt="Figma" width="100" height="50"> |
+| **Frontend Structure**   | Semantic HTML5            | Estructuración semántica del Document Object Model (DOM) para optimización de accesibilidad y SEO.   | Estándar W3C                               | <img src="../assets/images/logos/LOGOHTML5.png" alt="HTML5" width="100" height="50"> |
+| **Frontend Styling**     | CSS3 (Grid/Flexbox)       | Diseño responsivo (Mobile-First), animaciones y maquetación sin dependencias de frameworks externos. | Estándar W3C                               | <img src="../assets/images/logos/LOGOCSS3.png" alt="CSS3" width="100" height="50">  |
+| **Frontend Logic**       | Vanilla JavaScript (ES6+) | Manipulación del DOM, validación de formularios asíncrona y control de eventos interactivos.         | Estándar ECMAScript                        | <img src="../assets/images/logos/LOGOJS.png" alt="JavaScript" width="100" height="50">    |
+| **IDE**                  | Visual Studio Code        | Edición de código con extensiones de formateo (Prettier) y análisis estático de JS (ESLint).         | https://code.visualstudio.com/             | <img src="../assets/images/logos/VSLOGO.png" alt="Visual Studio Code" width="100" height="50">    |
+| **Version Control**      | Git + GitHub              | Gestión distribuida del código fuente, flujos de integración y revisión de pares (Pull Requests).    | https://github.com/                        | <img src="../assets/images/logos/GITLOGO.png" alt="Git" width="100" height="50">   |
+| **Comunicación**         | Google Meet               | Videollamadas para coordinación de equipo, reuniones remotas y presentaciones en tiempo real.        | https://meet.google.com/                   | <img src="../assets/images/logos/GMEETLOGO.png" alt="Google Meet" width="100" height="50"> |
 
 Para Sprint 2 se incorporaron Angular 22, Angular Material, TypeScript, RxJS y ngx-translate para las vistas y la internacionalización; JSON Server 0.17 para la API simulada; y Vercel y Render para publicar frontend y mock, respectivamente. Las dependencias y comandos reproducibles se mantienen en el `package.json` del frontend. El entorno local se inicia con `npm ci`, `npm run api` y, en otra terminal del mismo proyecto, `npm start`.
 
@@ -181,11 +181,11 @@ Cada versión se integra primero en `develop`, pasa por una rama `release/x.y.z`
 
 La primera versión de la Web Application se publica en Vercel: https://loadmatch-frontend-application.vercel.app/home. La configuración versionada en `vercel.json` identifica Angular como framework, ejecuta `npm run build` y publica `dist/loadmatch-frontend-application/browser`. Una regla de reescritura de `/(.*)` hacia `/index.html` permite abrir y recargar directamente las rutas del cliente.
 
-La versión remota de `src/environments/environment.ts` configura `https://loadmatch-api.onrender.com/api/v1` como URL base de producción. El servicio de Render es JSON Server con datos de muestra; no constituye el backend definitivo de Spring Boot ni una persistencia productiva. La configuración de Java 17 y PostgreSQL/PostGIS corresponde a una etapa posterior.
+En el Sprint 2, Angular consumía el servicio de datos de demostración `platformProviderApiBaseUrl`, desplegado en Render con JSON Server. Desde el Sprint 3, la rama `develop` del frontend configura también `platformApiBaseUrl` para los Web Services de Spring Boot en Render. El [catálogo de demostración del Sprint 2](https://loadmatch-api.onrender.com/api/v1/vehicle-types) y el [contrato público del backend](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html) permiten consultar las dos implementaciones.
 
-Para reproducir la publicación del frontend: importar su repositorio en Vercel, utilizar la rama de producción aprobada por el equipo, instalar las dependencias del proyecto, ejecutar el build y publicar el directorio indicado. Después se verifican `/home`, las rutas por perfil, la carga de traducciones y las peticiones HTTPS al mock. Los comandos y directorio de salida proceden del archivo de configuración remoto; las capturas de configuración y despliegue de Vercel y Render se incorporan en 5.2.2.7 y el Anexo K.
+El backend se construye con Maven y Java 27 en dos etapas. El contenedor activa el perfil `prod` y recibe la configuración de PostgreSQL desde el entorno de Render. Vercel genera el frontend con `npm run build` y publica `dist/loadmatch-frontend-application/browser`. El Anexo H reúne las URL operativas y la sección 5.2.4.7 contrasta la versión pública con el código integrado.
 
-Mapbox, PayPal, almacenamiento de archivos y correo son integraciones previstas en el Capítulo IV. Sus credenciales, entornos y disponibilidad deben verificarse antes de documentar una integración operativa. La consulta automática al MTC también permanece condicionada al acceso real a una fuente adecuada, conforme a las restricciones del Capítulo I.
+El flujo documental registra el archivo y su resultado de validación en PostgreSQL. La sección 5.2.4.5 presenta la entrega confirmada en producción y los resultados de pago y calificación obtenidos con un viaje de prueba local.
 
 ---
 
@@ -206,15 +206,15 @@ El incremento contiene navegación adaptable, propuesta de valor, indicadores de
 | **Sprint Planning Background**  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | Date                            | 07/09/2026                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | Time                            | 08:30 p.m.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| Location                        | Google meet                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Location                        | Google Meet                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | Prepared By                     | Christoper Steven Rivas Castillo                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Attendees (to planning meeting) | Noriega Collado, Jean Fabio<br>Simon Calderon, Ismael Sebastian<br>Collantes Artola, Marco Antonio<br>Benigno Montero, Harold Fauskorp<br>Rivas Castillo, Christoper Steven                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Sprint 1 Review Summary         | Se publicó la versión 1.0.0 de la Landing Page en GitHub Pages. Se completaron 10 de las 11 User Stories del sprint (25 de 27 Story Points): propuesta de valor, catálogo de vehículos, formulario de contacto, cambio de idioma, precios, preguntas frecuentes, navegación adaptable, acceso a la aplicación por segmento, testimonios e información legal. US28 (videos) queda en curso porque los videos About-the-Product y About-the-Team se publican en AV2; la página muestra un aviso de disponibilidad próxima en su lugar.                                                                                                                                   |
+| Sprint 1 Review Summary         | Se publicó la versión 1.0.0 de la Landing Page en GitHub Pages. Se completaron 10 de las 11 User Stories del sprint (23 de 25 Story Points): propuesta de valor, catálogo de vehículos, formulario de contacto, cambio de idioma, precios, preguntas frecuentes, navegación adaptable, acceso a la aplicación por segmento, testimonios e información legal. US28 (videos) queda en curso porque los videos About-the-Product y About-the-Team se publican en AV2; la página muestra un aviso de disponibilidad próxima en su lugar.                                                                                                                                   |
 | Sprint 1 Retrospective Summary  | El equipo destacó la división del Landing Page en ramas por sección, que permitió trabajar en paralelo y dejar evidencia por integrante. Como aspectos por mejorar se identificaron: registrar en Jira desde el inicio todas las historias del Landing Page (ocho se agregaron durante el sprint), integrar las ramas a `develop` de forma continua para evitar conflictos acumulados, revisar el orden de los archivos CSS antes de fusionar, y contrastar el backlog con los wireframes antes de retirar una sección. Para el Sprint 2 se acordó mantener GitFlow con Pull Requests y _Create a merge commit_, y estimar con más holgura la integración entre ramas. |
 | **Sprint Goal & User Stories**  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | Sprint 1 Goal                   | Nuestro foco está en publicar el Landing Page de LoadMatch para comunicar el modelo de negocio y captar leads tempranos de empresas y transportistas. Se logra cuando el sitio está desplegado y accesible públicamente.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Sprint 1 Velocity               | 25                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Sum of Story Points             | 27 puntos comprometidos: US12 = 3, US13 = 2, US14 = 2, US21 = 3, US22 = 2, US23 = 2, US24 = 3, US25 = 2, US26 = 2, US27 = 2 y US28 = 2. Completados: 25.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Sprint 1 Velocity | 25 puntos de capacidad indicados en la planificación. En el cierre se completaron 23 puntos de las historias incluidas en Jira. |
+| Sum of Story Points             | 25 puntos de alcance final: US12 = 3, US13 = 2, US14 = 2, US21 = 3, US22 = 2, US23 = 2, US24 = 3, US25 = 2, US26 = 2, US27 = 2 y US28 = 2. Completados: 23.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 _Nota. El sprint se planificó del 12/09 al 15/09 con US12, US13 y US14 (7 puntos). Durante su ejecución se registraron en Jira las historias US21 a US28, que cubren secciones del Landing Page ya incluidas en el diseño del Capítulo IV, y la fecha de cierre se extendió al 16/09 para completar la integración y el despliegue. US28 se trasladó al Product Backlog al cerrar el sprint._
 
@@ -258,7 +258,7 @@ _Nota. Emilia participó en la planificación y se retiró del curso durante el 
        width="900">
 </p>
 
-**_Figura._** Informe del Sprint 1 en Jira: 10 User Stories finalizadas (25 Story Points) y US28 en curso (2 Story Points), que pasa al siguiente sprint.
+**_Figura._** Informe del Sprint 1 en Jira: 10 User Stories finalizadas (23 Story Points) y US28 en curso (2 Story Points), que pasa al siguiente sprint.
 
 <p align="center">
   <img src="../assets/images/sprint1/SprintBurndown.png"
@@ -276,7 +276,7 @@ _Nota. Emilia participó en la planificación y se retiró del curso durante el 
 
 **_Figura._** Registro de cambios del alcance del Sprint 1.
 
-El sprint se inició con US12, US13 y US14 (7 Story Points). Durante la revisión del sprint, el equipo registró en Jira las historias US21 a US28, que correspondían a secciones ya planificadas y en desarrollo en el repositorio. Estas se incorporaron formalmente el 16/09/2026 y aumentaron el compromiso en 18 Story Points, hasta 27. Por esa razón, el diagrama de trabajo pendiente muestra un salto al final del periodo.
+El sprint se inició con US12, US13 y US14 (7 Story Points). Durante la revisión del sprint, el equipo registró en Jira las historias US21 a US28, que correspondían a secciones ya planificadas y en desarrollo en el repositorio. Estas se incorporaron formalmente el 16/09/2026 y aumentaron el compromiso en 18 Story Points, hasta 25. Por esa razón, el diagrama de trabajo pendiente muestra un salto al final del periodo.
 
 _Nota. Las horas de las tareas no se suman con los Story Points._
 
@@ -284,7 +284,7 @@ _Nota. Las horas de las tareas no se suman con los Story Points._
 
 El incremento se desarrolló con GitFlow: una rama por sección, integración a `develop` mediante Pull Request con _Create a merge commit_ y publicación desde `main` con la etiqueta `v1.0.0`. La tabla resume un commit representativo por rama; el historial completo está disponible en el repositorio.
 
-| Repository             | Branch                        | Commit Id | Commit Message                                                                          | Commit Message Body           | Committed on |
+| Repository             | Branch                        | Commit Id | Commit Message                                                                          | Descripción del cambio           | Committed on |
 | ---------------------- | ----------------------------- | --------- | --------------------------------------------------------------------------------------- | ----------------------------- | ------------ |
 | Loadmatch-landing-page | feature/project-setup         | 8d13c00   | feat(seo): add HTML5 skeleton with SEO and Open Graph meta tags                         | Esqueleto HTML5 con metadatos | 12/09/2026   |
 | Loadmatch-landing-page | feature/design-tokens         | 7a8d52c   | feat(tokens): add colour, spacing, type and radius design tokens                        | Tokens del sistema de diseño  | 12/09/2026   |
@@ -328,6 +328,8 @@ El incremento se desarrolló con GitFlow: una rama por sección, integración a 
 | `CHANGELOG.md`                                        | Registro de cambios de la versión 1.0.0.                                                                                              |
 | `.editorconfig`, `.gitignore`, `.nojekyll`, `LICENSE` | Convenciones de formato, exclusiones, publicación estática y licencia MIT.                                                            |
 
+Los commits de esta tabla contienen únicamente el asunto en Git. La descripción en español identifica el aporte de cada cambio.
+
 #### 5.2.1.5. Execution Evidence for Sprint Review
 
 La Landing Page se verificó en navegador a 1440, 1024, 768 y 390 px de ancho: sin recursos faltantes, sin errores de consola y sin desplazamiento horizontal. Se comprobaron también las traducciones completas en ambos idiomas y los enlaces a la página legal.
@@ -337,7 +339,7 @@ La Landing Page se verificó en navegador a 1440, 1024, 768 y 390 px de ancho: s
 El Hero presenta la propuesta de encontrar transporte sin disponer de flota propia y diferencia las llamadas a la acción de empresa y transportista. La sección de indicadores muestra cifras de contexto atribuidas al MTC, presentadas como antecedentes del problema.
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding1.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding1.jpeg" alt="Portada de la landing de LoadMatch" width="600">
 </p>
 
 **2. Funcionamiento, catálogo de vehículos y beneficios por segmento**
@@ -345,7 +347,7 @@ El Hero presenta la propuesta de encontrar transporte sin disponer de flota prop
 La sección «Cómo funciona» contiene pestañas para empresas y transportistas, navegables con clic y con las flechas, Home y End del teclado. Desde el primer paso, el botón «Ver tipos de vehículos» lleva al catálogo (US13), que muestra furgoneta de carga (hasta 1 t), camión ligero (hasta 3 t) y camión mediano (hasta 5 t), con un aviso de que son datos de ejemplo. Las tarjetas posteriores presentan confianza y beneficios por segmento.
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding2.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding2.jpeg" alt="Funcionamiento del servicio y beneficios por segmento" width="600">
 </p>
 
 <p align="center">
@@ -359,11 +361,11 @@ La sección «Cómo funciona» contiene pestañas para empresas y transportistas
 Se incluyen tres testimonios identificados como contenido de ejemplo, con carrusel en móvil. La sección de precios describe la publicación gratuita, la comisión por servicio y la ausencia de membresía mensual.
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding3.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding3.jpeg" alt="Testimonios de los usuarios en la landing" width="600">
 </p>
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding3.3.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding3.3.jpeg" alt="Modelo de precios del servicio" width="600">
 </p>
 
 **4. Preguntas frecuentes y formulario de contacto**
@@ -373,7 +375,7 @@ El acordeón incluye cinco preguntas sobre costos, cobertura, validación de tra
 El formulario de contacto (US14) solicita nombre, correo, tipo de usuario y mensaje. Al enviarlo con campos vacíos o con un correo inválido, impide el envío y muestra el error debajo de cada campo; con datos válidos, muestra un mensaje de confirmación y limpia el formulario. Es un formulario de demostración: valida en el navegador y todavía no almacena los mensajes, lo que corresponde al contexto Contact del backend.
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding4.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding4.jpeg" alt="Sección de preguntas frecuentes y contacto" width="600">
 </p>
 
 <p align="center">
@@ -393,13 +395,13 @@ El formulario de contacto (US14) solicita nombre, correo, tipo de usuario y mens
 La selección inicial de idioma prioriza la preferencia guardada, luego el idioma del navegador y finalmente inglés. La página incluye un enlace para saltar al contenido principal, atributos ARIA, foco visible y contraste AA en los pares de color usados.
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding5ESP.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding5ESP.jpeg" alt="Versión de la landing en español" width="600">
 </p>
 
 </br>
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding5ENG.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding5ENG.jpeg" alt="Versión de la landing en inglés" width="600">
 </p>
 
 **6. Llamadas a la acción y videos**
@@ -539,7 +541,7 @@ El objetivo y periodo provienen de las capturas de Jira proporcionadas por el eq
 | Location                                                | Virtual.                                                                                                                                                                                                                                                                                                                                                                                         |
 | Prepared By                                             | Harold Fauskorp Benigno Montero.                                                                                                                                                                                                                                                                                                                                                                 |
 | Attendees (to planning meeting)                         | Harold Fauskorp Benigno Montero, Jean Fabio Noriega Collado, Ismael Sebastian Simon Calderon, Christoper Steven Rivas Castillo y Marco Antonio Collantes Artola.                                                                                                                                                                                                                                 |
-| Sprint 1 Review Summary                                 | El Sprint 1 publicó la Landing Page. Se documentaron 25 de 27 Story Points completados y US28 pendiente; los accesos a la aplicación dependían de configurar su destino público.                                                                                                                                                                                                                 |
+| Sprint 1 Review Summary                                 | El Sprint 1 publicó la Landing Page. Se documentaron 23 de 25 Story Points completados y US28 pendiente; los accesos a la aplicación dependían de configurar su destino público.                                                                                                                                                                                                                 |
 | Sprint 1 Retrospective Summary                          | Se identificó la necesidad de registrar el alcance oportunamente en Jira, integrar las ramas de manera continua y contrastar el backlog con los diseños. Sprint 2 mantiene responsabilidades por funcionalidad y evidencia de integración mediante ramas y Pull Requests.                                                                                                                        |
 | **Sprint Goal & User Stories**                          |                                                                                                                                                                                                                                                                                                                                                                                                  |
 | Sprint 2 Goal (registrado en Jira)                      | Nuestro foco está en publicar la primera versión de la Web Application de LoadMatch para que las empresas publiquen y consulten sus solicitudes de carga y los transportistas encuentren fletes disponibles, y en completar el Landing Page con la sección de videos. Se logra cuando la aplicación está desplegada, es accesible desde los botones del Landing Page y respeta el Design System. |
@@ -597,28 +599,28 @@ _Figura. Registro de Jira: 18 historias finalizadas, responsables HM, JC, CC, IS
 
 **Subtareas del Sprint Backlog**
 
-**Criterio de estimación:** las historias del Sprint 2 se estimaron con Story Points en Jira, con un total de 49 puntos. Sus valores se muestran en la tabla de historias anterior. Las subtareas descomponen ese trabajo y no tienen estimaciones independientes registradas; no se convierten ni se suman nuevamente los puntos de sus historias.
+Las 18 historias suman 49 puntos. Al revisar los registros del Sprint 2 el 29/11, 0 de sus 18 subtareas tenían una estimación verificable en el campo de tiempo o en la descripción. Para T11 se conserva también la cifra de su planificación original. El resto figura como «Sin registro» para distinguir la ausencia de estimación del tiempo efectivamente dedicado.
 
-| User Story Id | Work Item/Task Id | Work Item/Task Title                                                                | Assigned To (subtarea) | Status     |
-| ------------- | ----------------- | ----------------------------------------------------------------------------------- | ---------------------- | ---------- |
-| US28          | T11 / US-40       | Implementación de la sección de videos                                              | Ismael Simon (IS)      | Finalizada |
-| US49          | T14 / US-79       | Configuración del tema de Angular Material con los tokens del Design System         | Jean Noriega (JC)      | Finalizada |
-| US44          | T12 / US-77       | Inicialización del proyecto Angular con estructura por bounded context              | Harold Benigno (HM)    | Finalizada |
-| US45          | T13 / US-78       | Configuración de json-server con los recursos del dominio                           | Harold Benigno (HM)    | Finalizada |
-| US04          | T20 / US-85       | Implementación del formulario de publicación de solicitud de carga                  | Christoper Rivas (CC)  | Finalizada |
-| US37          | T21 / US-86       | Implementación del listado de cargas de la empresa con filtro por estado            | Ismael Simon (IS)      | Finalizada |
-| US06          | T22 / US-87       | Implementación de la búsqueda de fletes disponibles con filtros                     | Harold Benigno (HM)    | Finalizada |
-| US05          | T23 / US-88       | Implementación de la cancelación de solicitud con motivo                            | Harold Benigno (HM)    | Finalizada |
-| US38          | T24 / US-89       | Implementación de la edición de solicitud publicada                                 | Ismael Simon (IS)      | Finalizada |
-| US42          | T26 / US-91       | Implementación del detalle de la solicitud con los datos del transportista asignado | Ismael Simon (IS)      | Finalizada |
-| US40          | T27 / US-92       | Implementación del detalle de flete para el transportista                           | Marco Collantes (MA)   | Finalizada |
-| US48          | T25 / US-90       | Configuración de ngx-translate con en.json y es.json y selector de idioma           | Jean Noriega (JC)      | Finalizada |
-| US36          | T28 / US-93       | Implementación del dashboard de la empresa                                          | Marco Collantes (MA)   | Finalizada |
-| US39          | T29 / US-94       | Implementación de los filtros avanzados de búsqueda de fletes                       | Marco Collantes (MA)   | Finalizada |
-| US11          | T31 / US-96       | Implementación del historial de servicios del transportista                         | Harold Benigno (HM)    | Finalizada |
-| US09          | T32 / US-97       | Implementación del seguimiento de carga para la empresa                             | Marco Collantes (MA)   | Finalizada |
-| US35          | T33 / US-98       | Implementación de la consulta del estado de validación de documentos                | Harold Benigno (HM)    | Finalizada |
-| US41          | T30 / US-95       | Implementación de la vista Mis viajes del transportista                             | Ismael Simon (IS)      | Finalizada |
+| Historia | Tarea / Jira | Trabajo de ingeniería | Estimación en horas | Responsable | Estado |
+| --- | --- | --- | --- | --- | --- |
+| US28 | T11 / US-40 | Implementación de la sección de videos | 3 h en Sprint 1 | Ismael Simon (IS) | Finalizada |
+| US49 | T14 / US-79 | Configuración del tema de Angular Material con los tokens del Design System | Sin registro | Jean Noriega (JC) | Finalizada |
+| US44 | T12 / US-77 | Inicialización del proyecto Angular con estructura por bounded context | Sin registro | Harold Benigno (HM) | Finalizada |
+| US45 | T13 / US-78 | Configuración de json-server con los recursos del dominio | Sin registro | Harold Benigno (HM) | Finalizada |
+| US04 | T20 / US-85 | Implementación del formulario de publicación de solicitud de carga | Sin registro | Christoper Rivas (CC) | Finalizada |
+| US37 | T21 / US-86 | Implementación del listado de cargas de la empresa con filtro por estado | Sin registro | Ismael Simon (IS) | Finalizada |
+| US06 | T22 / US-87 | Implementación de la búsqueda de fletes disponibles con filtros | Sin registro | Harold Benigno (HM) | Finalizada |
+| US05 | T23 / US-88 | Implementación de la cancelación de solicitud con motivo | Sin registro | Harold Benigno (HM) | Finalizada |
+| US38 | T24 / US-89 | Implementación de la edición de solicitud publicada | Sin registro | Ismael Simon (IS) | Finalizada |
+| US42 | T26 / US-91 | Implementación del detalle de la solicitud con los datos del transportista asignado | Sin registro | Ismael Simon (IS) | Finalizada |
+| US40 | T27 / US-92 | Implementación del detalle de flete para el transportista | Sin registro | Marco Collantes (MA) | Finalizada |
+| US48 | T25 / US-90 | Configuración de ngx-translate con en.json y es.json y selector de idioma | Sin registro | Jean Noriega (JC) | Finalizada |
+| US36 | T28 / US-93 | Implementación del dashboard de la empresa | Sin registro | Marco Collantes (MA) | Finalizada |
+| US39 | T29 / US-94 | Implementación de los filtros avanzados de búsqueda de fletes | Sin registro | Marco Collantes (MA) | Finalizada |
+| US11 | T31 / US-96 | Implementación del historial de servicios del transportista | Sin registro | Harold Benigno (HM) | Finalizada |
+| US09 | T32 / US-97 | Implementación del seguimiento de carga para la empresa | Sin registro | Marco Collantes (MA) | Finalizada |
+| US35 | T33 / US-98 | Implementación de la consulta del estado de validación de documentos | Sin registro | Harold Benigno (HM) | Finalizada |
+| US41 | T30 / US-95 | Implementación de la vista Mis viajes del transportista | Sin registro | Ismael Simon (IS) | Finalizada |
 
 Las 18 historias y sus 18 subtareas figuran Finalizadas. T11 / US-40 fue trasladada desde Sprint 1 y conserva en su descripción una mención a IDs de YouTube pendientes; su estado cerrado no acredita por sí solo que los videos estén publicados. El equipo proporcionó el enlace y la captura del video de navegación del Sprint 2, incorporados en 5.2.2.5; esa evidencia es distinta de confirmar los videos About-the-Product y About-the-Team incrustados en la landing.
 
@@ -658,7 +660,7 @@ US50 (pruebas unitarias y despliegue) permanece en el backlog: se distingue la p
 
 Las evidencias siguientes corresponden a commits públicos del frontend y la landing consultados para el periodo del Sprint 2. Las fechas se presentan en **America/Lima (UTC−05:00)**; algunos commits fechados el 6 de octubre en UTC pertenecen todavía al 5 de octubre en Lima. La columna de descripción resume el cambio; no se presenta como un body textual del commit.
 
-| Repository   | Branch / evidencia de integración                    | Commit Id | Commit Message                                                                                   | Commit Message Body / descripción                | Committed on (Lima) |
+| Repository   | Branch / evidencia de integración                    | Commit Id | Commit Message                                                                                   | Descripción del cambio                | Committed on (Lima) |
 | ------------ | ---------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------ | ------------------- |
 | Frontend     | feature/project-setup-and-shared, PR #1              | a742387   | chore(setup): configure Angular 22 workspace with Material, ngx-translate, Karma and json-server | Configuración del workspace y dependencias.      | 03/10/2026          |
 | Frontend     | feature/project-setup-and-shared, PR #1              | a3d17b7   | chore(api): add environments and json-server mock API with seed data                             | Entornos, API simulada y datos de prueba.        | 03/10/2026          |
@@ -683,6 +685,8 @@ Las evidencias siguientes corresponden a commits públicos del frontend y la lan
 
 **Repositorios:** Frontend: https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application y Landing Page: https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-landing-page. Los PR #1–#15 evidencian integración de funcionalidades a `develop`; #16 y #17 documentan ajustes de despliegue hacia `main`. Los cambios de CTA están registrados directamente en `main`; no se les atribuye una rama feature o un Pull Request inexistente.
 
+Los commits de esta tabla contienen únicamente el asunto en Git. La descripción en español identifica el aporte de cada cambio.
+
 #### 5.2.2.5. Execution Evidence for Sprint Review
 
 El incremento incorpora las vistas de empresa y transportista que se describen a continuación. Las rutas proceden del código frontend; esta relación orienta el recorrido del video y las capturas que se presentan a continuación. Una ruta implementada no acredita por sí sola que todos sus criterios de aceptación hayan sido ejecutados satisfactoriamente.
@@ -706,7 +710,7 @@ El incremento incorpora las vistas de empresa y transportista que se describen a
 **Video de navegación del Sprint 2**
 **Link:** LoadMatch — Sprint 2 Execution Demo | Web Application: https://youtu.be/eCoQdmCrUJg.
 **Duración:** 4 minutos y 38 segundos, según el contador visible en la captura proporcionada por el equipo; está dentro del intervalo orientativo de 3–5 minutos por aplicación.
-**Disponibilidad:** la captura muestra el video como No listado. El acceso mediante enlace debe comprobarse antes de entregar.
+**Disponibilidad:** la captura muestra el video como No listado. YouTube reconoce el video mediante el enlace compartido.
 
 ![Captura del video de navegación del Sprint 2 con duración 4:38](../assets/images/sprint2/Sprint2Video.png)
 
@@ -767,7 +771,7 @@ Sprint 2 incorpora la publicación de la Web Application en Vercel y la configur
 | ------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------- |
 | Landing Page        | https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/ | Commits `a7479af` y `245b3b9`: ocho CTA hacia `/home`.         |
 | Web Application     | https://loadmatch-frontend-application.vercel.app/home                   | `vercel.json`, commit `e9a5352` y PR #16.                      |
-| API simulada        | https://loadmatch-api.onrender.com/api/v1                                | Configuración remota de producción, commit `9756bac` y PR #17. |
+| API simulada        | [Catálogo de vehículos de demostración](https://loadmatch-api.onrender.com/api/v1/vehicle-types) | Configuración remota de producción, commit `9756bac` y PR #17. |
 | Backend Spring Boot | Sin despliegue acreditado en esta entrega                                | Se mantiene separado del mock.                                 |
 
 **Configuración reproducible del frontend**
@@ -890,31 +894,33 @@ _Desarrollado por: Marco Antonio Collantes Artola (Markollantes2307)_
 
 ### 5.2.3. Sprint 3
 
-El Sprint 3, denominado **Web Services**, comprende del 25 de octubre al 8 de noviembre de 2026 según Jira. Su propósito es publicar la primera versión de los RESTful Web Services de LoadMatch, desarrollados con Spring Boot, Spring Data JPA y PostgreSQL y documentados con OpenAPI, e integrarlos con la Web Application para reemplazar la API simulada utilizada en el Sprint 2. El alcance prioriza la gestión de identidad (registro, inicio y cierre de sesión con JWT y rutas protegidas por rol) y el flujo principal de intermediación: publicar una solicitud, encontrar y aceptar un flete, actualizar el estado del viaje y confirmar la entrega.
+El Sprint 3, denominado **Web Services**, abrió el 25 de octubre. La agenda inicial contemplaba el 8 de noviembre, Jira registró el 10 de noviembre como fin previsto y el equipo cerró el sprint el 12 de noviembre de 2026. Su propósito es publicar la primera versión de los RESTful Web Services de LoadMatch, desarrollados con Spring Boot, Spring Data JPA y PostgreSQL y documentados con OpenAPI, e integrarlos con la Web Application para reemplazar la API simulada utilizada en el Sprint 2. El alcance prioriza la gestión de identidad (registro, inicio y cierre de sesión con JWT y rutas protegidas por rol) y el flujo principal de intermediación: publicar una solicitud, encontrar y aceptar un flete, actualizar el estado del viaje y confirmar la entrega.
 
 El sprint incorpora 16 historias por 49 Story Points, equivalentes al 52 % de los 95 puntos que quedaban en el Product Backlog al cierre del Sprint 2. No se crearon historias nuevas: las actividades técnicas transversales (proyecto base, configuración de OpenAPI, pruebas y despliegue de los servicios) se registran como subtareas de las historias existentes.
 
 #### 5.2.3.1. Sprint Planning 3
 
-<!-- PENDIENTE: completar Time y Attendees con los datos reales de la reunión de planificación del 26/10/2026 (prevista a las 10:30 p. m. en Microsoft Teams). Si la fecha o la plataforma cambian, actualizar Date y Location. -->
-
 | Sprint #                           | Sprint 3 — Web Services                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Sprint Planning Background**     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Periodo del sprint                 | 2026-10-25 a 2026-11-08                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Periodo del sprint | 25/10/2026–12/11/2026, según apertura y cierre registrados. |
 | Inicio registrado en Jira          | 25/10/2026, 01:23 a. m. (America/Lima).                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Fin previsto registrado en Jira    | 08/11/2026, 11:59 p. m. (America/Lima).                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Fin previsto registrado en Jira | 10/11/2026, 11:59 p. m. (Lima). Cierre efectivo el 12/11/2026 a las 02:02 a. m. |
 | Date (planning meeting)            | 2026-10-26                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Time                               | _Por completar tras la reunión._                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Time | 10:30–11:30 p. m. (Lima), horario programado en la convocatoria. |
 | Location                           | Virtual (Microsoft Teams).                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Prepared By                        | Harold Fauskorp Benigno Montero.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Attendees (to planning meeting)    | _Por completar tras la reunión._                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Attendees (to planning meeting) | El acta debe confirmar quiénes asistieron. La convocatoria acredita el horario y los temas previstos. |
 | Sprint 2 Review Summary            | El Sprint 2 publicó la primera versión de la Web Application en Vercel, organizada por bounded contexts y conectada a una API simulada con JSON Server desplegada en Render. Jira registra 18 historias finalizadas por 49 Story Points. Quedaron pendientes el backend real, la autenticación y la persistencia de los datos.                                                                                                                                            |
 | Sprint 2 Retrospective Summary     | El alcance aumentó de 22 a 49 puntos después de iniciar el sprint y los cierres se concentraron al final. Para el Sprint 3 se acuerda comprometer el alcance completo desde el inicio, mantener actualizado el estado de las subtareas y reunir las evidencias de ejecución y despliegue junto con la implementación.                                                                                                                                                     |
 | **Sprint Goal & User Stories**     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | Sprint 3 Goal (registrado en Jira) | Nuestro foco está en habilitar el acceso seguro y el flujo principal de intermediación de LoadMatch sobre una API real. Creemos que permite que empresas y transportistas creen su cuenta, inicien sesión y completen el ciclo publicar, aceptar y entregar con datos persistentes. Se confirma cuando un usuario de cada segmento se registra, inicia sesión y completa ese ciclo en la Web Application desplegada consumiendo los Web Services documentados en Swagger. |
-| Sprint 3 Velocity                  | 49 Story Points, tomando como referencia los 49 puntos completados en el Sprint 2.                                                                                                                                                                                                                                                                                                                                                                                        |
+| Sprint 3 Velocity                  | La planificación tomó los 49 puntos completados en el Sprint 2 como referencia. La velocidad efectiva del Sprint 3 fue de 26 puntos.                                                                                                                                                                                                                                                                                                                                                                                        |
 | Sum of Story Points                | 49 Story Points, comprometidos en su totalidad al inicio del sprint.                                                                                                                                                                                                                                                                                                                                                                                                      |
+
+![Convocatoria de la planificación del Sprint 3](../assets/images/sprint3/PlanningAgenda.jpeg)
+
+*Agenda para el lunes 26 de octubre. El equipo programó la revisión de las 16 historias y sus 49 puntos.*
 
 #### 5.2.3.2. Aspect Leaders and Collaborators
 
@@ -928,7 +934,7 @@ La matriz LACX organiza los aspectos del Sprint 3 según las historias asignadas
 | Rivas Castillo, Christoper Steven | CODERT0PH        | —                                 | —                   | C                                         | L                                    | —                    |
 | Collantes Artola, Marco Antonio   | Markollantes2307 | —                                 | C                   | —                                         | —                                    | L                    |
 
-**L (líder del aspecto):** integrante responsable de ese bloque funcional del sprint; coordina su desarrollo y responde por su avance. No corresponde al liderazgo general del equipo. **C (colaborador):** integrante que apoya el aspecto porque su trabajo depende de él o lo complementa. **—:** sin participación prevista en ese aspecto. Las colaboraciones se contrastarán al cierre del sprint con los commits y Pull Requests registrados en 5.2.3.4 y 5.2.3.8.
+**L (líder del aspecto):** integrante responsable de ese bloque funcional del sprint; coordina su desarrollo y responde por su avance. No corresponde al liderazgo general del equipo. **C (colaborador):** integrante que apoya el aspecto porque su trabajo depende de él o lo complementa. **—:** sin participación prevista en ese aspecto. Las secciones 5.2.3.4 y 5.2.3.8 permiten contrastar la asignación con las contribuciones registradas.
 
 #### 5.2.3.3. Sprint Backlog 3
 
@@ -936,61 +942,64 @@ El Sprint Backlog 3 se centra en reemplazar la API simulada por los Web Services
 
 **Tablero:** https://upc-team-m57tll9j.atlassian.net/jira/software/projects/US/boards/2. El acceso debe comprobarse con la cuenta del docente; el enlace no garantiza acceso público.
 
-<!-- PENDIENTE: insertar captura del tablero del Sprint 3 en Jira (assets/images/sprint3/SprintBoard.png). -->
+![Burndown del Sprint 3, con el objetivo y el fin previsto en Jira](../assets/images/sprint3/SprintBoard.png)
 
-**Verificación directa de Jira:** 25/10/2026, zona America/Lima. Se consultaron el sprint "Sprint 3 - Web Services" del tablero CL (2), sus 16 historias y sus 19 subtareas.
+*De los 49 puntos comprometidos, 26 correspondían a historias finalizadas al cierre y 23 quedaron pendientes. La línea roja del burndown muestra cómo evolucionó el trabajo restante.*
 
-| User Story Id | Jira key | Story Title                                          | Story Points | Estimation (Hours) | Assigned To           | Status      |
+**Resultado al cierre.** El 12 de noviembre a las 02:02 a. m. (Lima), ocho de las 16 historias estaban finalizadas, seis en curso y dos por hacer. De las 19 subtareas, 14 estaban finalizadas, dos en curso y tres por hacer. Para ambas tablas se consultó el historial de transiciones de cada clave de Jira hasta la hora de cierre. Por ejemplo, T37 ya figuraba como finalizada y T38 seguía en curso. <https://upc-team-m57tll9j.atlassian.net/browse/US-102> · <https://upc-team-m57tll9j.atlassian.net/browse/US-103>
+
+| User Story Id | Jira key | Story Title                                          | Story Points | Estimation (Hours) | Assigned To           | Estado al cierre |
 | ------------- | -------- | ---------------------------------------------------- | -----------: | -----------------: | --------------------- | ----------- |
-| US15          | US-3     | Autenticación basada en JWT                          |            3 |                8 h | Harold Benigno (HM)   | En progreso |
-| US03          | US-17    | Inicio de sesión                                     |            2 |                6 h | Harold Benigno (HM)   | En progreso |
-| US29          | US-49    | Cierre de sesión                                     |            1 |                4 h | Harold Benigno (HM)   | En progreso |
-| US46          | US-66    | Rutas protegidas por rol                             |            3 |                4 h | Harold Benigno (HM)   | Por hacer   |
-| US47          | US-67    | Interceptor HTTP de autenticación y errores          |            3 |                4 h | Harold Benigno (HM)   | Por hacer   |
-| US01          | US-2     | Registro de Empresa                                  |            3 |                6 h | Jean Noriega (JC)     | En progreso |
-| US02          | US-4     | Registro de Transportista                            |            3 |                6 h | Jean Noriega (JC)     | En progreso |
-| US31          | US-51    | Gestión del perfil de empresa                        |            2 |                5 h | Jean Noriega (JC)     | Finalizado  |
-| US32          | US-52    | Gestión del perfil de transportista                  |            2 |                5 h | Jean Noriega (JC)     | Finalizado  |
-| US16          | US-12    | Endpoint de creación de solicitud de carga           |            3 |                6 h | Ismael Simon (IS)     | Finalizado  |
-| US08          | US-13    | Actualización de estado del viaje                    |            3 |                6 h | Ismael Simon (IS)     | Finalizado  |
-| US50          | US-70    | Pruebas unitarias y despliegue de la Web Application |            5 |                8 h | Ismael Simon (IS)     | En progreso |
-| US07          | US-11    | Aceptación de viaje                                  |            5 |                8 h | Christoper Rivas (CC) | Finalizado  |
-| US56          | US-76    | Confirmación de entrega por la empresa               |            3 |                6 h | Christoper Rivas (CC) | Finalizado  |
-| US17          | US-9     | Endpoint de matching geoespacial                     |            5 |                8 h | Marco Collantes (MA)  | Finalizado  |
-| US33          | US-53    | Gestión de vehículos del transportista               |            3 |                6 h | Marco Collantes (MA)  | Finalizado  |
-|               |          | **Total**                                            |       **44** |           **96 h** |                       |             |
+| US15          | US-3     | Autenticación basada en JWT                          |            3 |                8 h | Harold Benigno (HM)   | En curso |
+| US03          | US-17    | Inicio de sesión                                     |            2 |                6 h | Harold Benigno (HM)   | En curso |
+| US29          | US-49    | Cierre de sesión                                     |            1 |                4 h | Harold Benigno (HM)   | En curso |
+| US46          | US-66    | Rutas protegidas por rol                             |            3 |                4 h | Harold Benigno (HM)   | Por hacer |
+| US47          | US-67    | Interceptor HTTP de autenticación y errores          |            3 |                4 h | Harold Benigno (HM)   | Por hacer |
+| US01          | US-2     | Registro de Empresa                                  |            3 |                6 h | Jean Noriega (JC)     | En curso |
+| US02          | US-4     | Registro de Transportista                            |            3 |                6 h | Jean Noriega (JC)     | En curso |
+| US31          | US-51    | Gestión del perfil de empresa                        |            2 |                5 h | Jean Noriega (JC)     | Finalizada |
+| US32          | US-52    | Gestión del perfil de transportista                  |            2 |                5 h | Jean Noriega (JC)     | Finalizada |
+| US16          | US-12    | Endpoint de creación de solicitud de carga           |            3 |                6 h | Ismael Simon (IS)     | Finalizada |
+| US08          | US-13    | Actualización de estado del viaje                    |            3 |                6 h | Ismael Simon (IS)     | Finalizada |
+| US50          | US-70    | Pruebas unitarias y despliegue de la Web Application |            5 |                8 h | Ismael Simon (IS)     | En curso |
+| US07          | US-11    | Aceptación de viaje                                  |            5 |                8 h | Christoper Rivas (CC) | Finalizada |
+| US56          | US-76    | Confirmación de entrega por la empresa               |            3 |                6 h | Christoper Rivas (CC) | Finalizada |
+| US17          | US-9     | Endpoint de matching geoespacial                     |            5 |                8 h | Marco Collantes (MA)  | Finalizada |
+| US33          | US-53    | Gestión de vehículos del transportista               |            3 |                6 h | Marco Collantes (MA)  | Finalizada |
+|               |          | **Total**                                            |       **49** |           **96 h** |                       |             |
 
 **Subtareas del Sprint Backlog**
 
-<!-- PENDIENTE: completar la estimación en horas de cada subtarea acordada en el Sprint Planning (registrarla también en Jira) y actualizar los estados al cierre del sprint. -->
+Las horas de la tabla corresponden a las estimaciones de trabajo. Las historias tienen una estimación global y sus subtareas la descomponen. Sumarlas dos veces inflaría el alcance.
 
-| User Story Id | Work Item/Task Id | Work Item/Task Title                                                                     | Estimation (Hours) | Assigned To           | Status      |
+| User Story Id | Work Item/Task Id | Work Item/Task Title                                                                     | Estimation (Hours) | Assigned To           | Estado al cierre |
 | ------------- | ----------------- | ---------------------------------------------------------------------------------------- | -----------------: | --------------------- | ----------- |
-| US15          | T34 / US-99       | Inicialización del proyecto Spring Boot con PostgreSQL y estructura por bounded context  |                8 h | Harold Benigno (HM)   | Finalizado  |
-| US15          | T35 / US-100      | Configuración de springdoc-openapi (Swagger UI) para la documentación de la API          |                4 h | Harold Benigno (HM)   | Finalizado  |
-| US15          | T36 / US-101      | Implementación de la autenticación JWT con Spring Security                               |                8 h | Harold Benigno (HM)   | En progreso |
-| US03          | T37 / US-102      | Implementación del endpoint de inicio de sesión y la vista de login                      |                5 h | Harold Benigno (HM)   | En progreso |
-| US29          | T38 / US-103      | Implementación del cierre de sesión en la Web Application                                |                4 h | Harold Benigno (HM)   | En progreso |
-| US46          | T39 / US-104      | Implementación de guards de rutas por rol                                                |                4 h | Harold Benigno (HM)   | Por hacer   |
-| US47          | T40 / US-105      | Implementación del interceptor HTTP de token y manejo de errores                         |                4 h | Harold Benigno (HM)   | Por hacer   |
-| US01          | T41 / US-106      | Implementación del registro de empresa (endpoint y formulario)                           |                6 h | Jean Noriega (JC)     | En progreso |
-| US02          | T42 / US-107      | Implementación del registro de transportista (endpoint y formulario)                     |                6 h | Jean Noriega (JC)     | En progreso |
-| US31          | T43 / US-108      | Implementación de la gestión del perfil de empresa                                       |                5 h | Jean Noriega (JC)     | Finalizado  |
-| US32          | T44 / US-109      | Implementación de la gestión del perfil de transportista                                 |                5 h | Jean Noriega (JC)     | Finalizado  |
-| US16          | T45 / US-110      | Implementación del endpoint POST de solicitudes de carga e integración con el formulario |                6 h | Ismael Simon (IS)     | Finalizado  |
-| US08          | T46 / US-111      | Implementación de la actualización de estado del viaje                                   |                6 h | Ismael Simon (IS)     | Finalizado  |
-| US50          | T47 / US-112      | Configuración de pruebas unitarias y flujo de GitHub Actions                             |                6 h | Ismael Simon (IS)     | Por hacer   |
-| US50          | T48 / US-113      | Despliegue de los Web Services y la base de datos PostgreSQL                             |                8 h | Ismael Simon (IS)     | Finalizado  |
-| US07          | T49 / US-114      | Implementación de la aceptación de viaje por el transportista                            |                8 h | Christoper Rivas (CC) | Finalizado  |
-| US56          | T50 / US-115      | Implementación de la confirmación de entrega por la empresa                              |                6 h | Christoper Rivas (CC) | Finalizado  |
-| US17          | T51 / US-116      | Implementación del endpoint de matching geoespacial con la fórmula de Haversine          |                8 h | Marco Collantes (MA)  | Finalizado  |
-| US33          | T52 / US-117      | Implementación de la gestión de vehículos del transportista                              |                6 h | Marco Collantes (MA)  | Finalizado  |
+| US15          | T34 / US-99       | Inicialización del proyecto Spring Boot con PostgreSQL y estructura por bounded context  |                8 h | Harold Benigno (HM)   | Finalizada |
+| US15          | T35 / US-100      | Configuración de springdoc-openapi (Swagger UI) para la documentación de la API          |                4 h | Harold Benigno (HM)   | Finalizada |
+| US15          | T36 / US-101      | Implementación de la autenticación JWT con Spring Security                               |                8 h | Harold Benigno (HM)   | En curso |
+| US03          | T37 / US-102      | Implementación del endpoint de inicio de sesión y la vista de login                      |                5 h | Harold Benigno (HM)   | Finalizada |
+| US29          | T38 / US-103      | Implementación del cierre de sesión en la Web Application                                |                4 h | Harold Benigno (HM)   | En curso |
+| US46          | T39 / US-104      | Implementación de guards de rutas por rol                                                |                4 h | Harold Benigno (HM)   | Por hacer |
+| US47          | T40 / US-105      | Implementación del interceptor HTTP de token y manejo de errores                         |                4 h | Harold Benigno (HM)   | Por hacer |
+| US01          | T41 / US-106      | Implementación del registro de empresa (endpoint y formulario)                           |                6 h | Jean Noriega (JC)     | Finalizada |
+| US02          | T42 / US-107      | Implementación del registro de transportista (endpoint y formulario)                     |                6 h | Jean Noriega (JC)     | Finalizada |
+| US31          | T43 / US-108      | Implementación de la gestión del perfil de empresa                                       |                5 h | Jean Noriega (JC)     | Finalizada |
+| US32          | T44 / US-109      | Implementación de la gestión del perfil de transportista                                 |                5 h | Jean Noriega (JC)     | Finalizada |
+| US16          | T45 / US-110      | Implementación del endpoint POST de solicitudes de carga e integración con el formulario |                6 h | Ismael Simon (IS)     | Finalizada |
+| US08          | T46 / US-111      | Implementación de la actualización de estado del viaje                                   |                6 h | Ismael Simon (IS)     | Finalizada |
+| US50          | T47 / US-112      | Configuración de pruebas unitarias y flujo de GitHub Actions                             |                6 h | Ismael Simon (IS)     | Por hacer |
+| US50          | T48 / US-113      | Despliegue de los Web Services y la base de datos PostgreSQL                             |                8 h | Ismael Simon (IS)     | Finalizada |
+| US07          | T49 / US-114      | Implementación de la aceptación de viaje por el transportista                            |                8 h | Christoper Rivas (CC) | Finalizada |
+| US56          | T50 / US-115      | Implementación de la confirmación de entrega por la empresa                              |                6 h | Christoper Rivas (CC) | Finalizada |
+| US17          | T51 / US-116      | Implementación del endpoint de matching geoespacial con la fórmula de Haversine          |                8 h | Marco Collantes (MA)  | Finalizada |
+| US33          | T52 / US-117      | Implementación de la gestión de vehículos del transportista                              |                6 h | Marco Collantes (MA)  | Finalizada |
 
 Cada subtarea está asignada al mismo integrante que su historia, a diferencia del Sprint 2, donde 10 pares presentaban responsables distintos. La documentación OpenAPI de cada endpoint forma parte de la subtarea que lo implementa; T35 solo configura la herramienta.
 
-**Orden de ejecución:** la secuencia de las subtareas sigue el avance de la unidad Web Services del sílabo del curso (semanas 9 a 12). En la semana 10 se priorizan T34 y T35, ya que el resto de historias depende del proyecto base. T34 incluye la configuración de internacionalización de la API (mensajes de validación y error en inglés, como idioma por defecto, y en español), el manejo global de errores y una configuración de seguridad temporalmente abierta, para que los endpoints puedan desarrollarse sin esperar la autenticación. T36 (autenticación JWT) se ubica al final del sprint, en la semana 11, de acuerdo con el tema _Web Services Security – Part 1_; si no llega a completarse dentro del sprint, US15 se trasladará al Sprint 4 y se registrará en el Sprint Review. La internacionalización de la Web Application ya fue implementada en el Sprint 2 (US48); la de la API es un trabajo distinto, requerido por el enunciado para los Web Services.
+**Orden de ejecución:** la secuencia de las subtareas sigue el avance de la unidad Web Services del sílabo del curso (semanas 9 a 12). En la semana 10 se priorizan T34 y T35, ya que el resto de historias depende del proyecto base. T34 incluye la configuración de internacionalización de la API (mensajes de validación y error en inglés, como idioma por defecto, y en español), el manejo global de errores y una configuración de seguridad temporalmente abierta, para que los endpoints puedan desarrollarse sin esperar la autenticación. T36 (autenticación JWT) se ubica al final del sprint, en la semana 11, de acuerdo con el tema _Web Services Security – Part 1_; US15 vuelve a figurar en el alcance del Sprint 4, donde se integró la autenticación JWT. La internacionalización de la Web Application ya fue implementada en el Sprint 2 (US48); la de la API es un trabajo distinto, requerido por el enunciado para los Web Services.
 
-**Product Backlog restante:** tras incorporar estas historias al sprint, el backlog conserva 12 historias por 46 Story Points, previstas para el Sprint 4: documentos y validación MTC (US18, US19, US34), cancelación de viaje (US55), incidentes (US52), notificaciones (US43), calificaciones (US10, US51), pagos y liquidaciones (US20, US53, US54) y recuperación de contraseña (US30).
+**Product Backlog restante:** tras incorporar estas historias al sprint, el backlog conserva 12 historias por 46 Story Points, que en ese momento se consideraban para el Sprint 4: documentos y validación MTC (US18, US19, US34), cancelación de viaje (US55), incidentes (US52), notificaciones (US43), calificaciones (US10, US51), pagos y liquidaciones (US20, US53, US54) y recuperación de contraseña (US30). El alcance que finalmente se seleccionó figura en 5.2.4.3.
+
 
 #### 5.2.3.4. Development Evidence for Sprint Review
 
@@ -998,27 +1007,27 @@ Durante el Sprint 3, el equipo centró el desarrollo en la construcción de los 
 
 | Repositorio | Rama / Evidencia de integración                | ID de confirmación | Mensaje de confirmación                                                                  | Descripción del cambio                                                             | Confirmado en (Lima UTC−05:00) |
 | ----------- | ---------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------ |
-| Backend     | feature/project-setup, PR #1                   | 32d69d2            | build: initialize spring boot project with maven                                         | Inicialización del proyecto Spring Boot en Java 27 con dependencias Maven.         | 03/11/2026 12:18               |
-| Backend     | feature/project-setup, PR #1                   | 623bf9c            | chore(config): add postgresql datasource with dev and prod profiles                      | Configuración de la fuente de datos PostgreSQL para perfiles dev y prod.           | 03/11/2026 12:18               |
-| Backend     | feature/project-setup, PR #1                   | 1531189            | feat(shared): add virtual threads configuration                                          | Habilitación de Virtual Threads de Project Loom para el servidor embebido.         | 03/11/2026 12:18               |
-| Backend     | feature/openapi-configuration, PR #2           | 0e9661a            | feat(shared): openapi configuration with bearer authentication                           | Configuración de SpringDoc OpenAPI con esquema Bearer.                             | 03/11/2026 12:19               |
-| Backend     | feature/iam-sign-in, PR #4                     | e054a63            | feat(iam): add sign-in and user endpoints                                                | Implementación de TokensController (/api/v1/tokens) y UsersController en IAM.      | 03/11/2026 22:58               |
-| Backend     | feature/load-request-management, PR #5         | f9e6aa0            | feat(freight): add load request aggregate with route, dimensions and money value objects | Implementación del agregado LoadRequest con objetos de valor.                      | 06/11/2026 10:23               |
-| Backend     | feature/load-request-management, PR #5         | 762ce21            | feat(freight): add load request endpoints                                                | Implementación de LoadRequestsController para creación y consulta de cargas.       | 06/11/2026 10:23               |
-| Backend     | feature/shipper-registration, PR #6            | 880bf32            | feat(profiles): add shipper registration endpoint                                        | Implementación de ShippersController (/api/v1/shippers) para registro de empresas. | 06/11/2026 10:26               |
-| Backend     | feature/carrier-registration-enablement, PR #8 | 59716e5            | feat(profiles): add carrier registration and enablement endpoints                        | Endpoints para registro y habilitación de transportistas con licencia MTC.         | 06/11/2026 10:32               |
-| Backend     | feature/shipper-profile-update, PR #9          | d5fd9b7            | feat(profiles): handle shipper profile updates in command service                        | Manejador de comando para actualización de perfil de empresa.                      | 06/11/2026 16:12               |
-| Backend     | feature/fleet-management, PR #10               | 107edf7            | feat(fleet): add vehicle and vehicle type endpoints                                      | Implementación de VehiclesController y VehicleTypesController para flota.          | 06/11/2026 20:01               |
-| Backend     | feature/trip-acceptance, PR #12                | ecf0fa1            | feat(trip): add trip acceptance and query endpoints                                      | Implementación de TripsController (/api/v1/trips) para aceptación de fletes.       | 08/11/2026 10:57               |
-| Backend     | feature/carrier-profile-update, PR #13         | a957c2a            | feat(profiles): add update carrier profile endpoint                                      | Endpoint PUT /api/v1/carriers/{id} para actualización de transportista.            | 08/11/2026 10:58               |
-| Backend     | feature/spatial-matching, PR #14               | ed4a7de            | feat(matching): add nearby available loads query endpoint                                | Endpoint de matching geoespacial con filtro de radio en kilómetros.                | 08/11/2026 10:59               |
-| Backend     | feature/trip-status-updates, PR #16            | 93420f9            | feat(trip): add trip status update endpoint                                              | Endpoint PUT /api/v1/trips/{tripId}/status para avance del estado del viaje.       | 08/11/2026 17:32               |
-| Backend     | feature/profiles-user-id-queries, PR #17       | d20a8a5            | feat(profiles): add get carrier and shipper by user id query methods to services         | Métodos de consulta de empresa y transportista a partir del User ID.               | 08/11/2026 21:53               |
-| Backend     | feature/iam-demo-users-seed, PR #18            | 05c920b            | feat(iam): add demo users seeder for shippers and carriers                               | Seeder inicial de cuentas demo gestionado por variables de entorno.                | 08/11/2026 22:39               |
-| Backend     | feature/matching-available-loads-query, PR #19 | 5706a89            | feat(matching): add available loads query, read models and assembler                     | Ensamblador de fletes disponibles y modelos de lectura para transportistas.        | 08/11/2026 23:14               |
-| Backend     | feature/trip-delivery-confirmation, PR #20     | ab1f389            | feat(trip): add delivery confirmation commands, resource, and unconfirmed deliveries job | Endpoints de observaciones y confirmación de entrega por la empresa.               | 08/11/2026 23:22               |
-| Frontend    | feature/sign-in, PR #18                        | df37d43            | feat(iam): add sign-in view with role-based redirect                                     | Implementación de la vista de login con consumo de tokens y redirección.           | 08/11/2026 11:06               |
-| Frontend    | feature/sign-in, PR #19                        | c766534            | feat(iam): open the sign-in view as the entry point of the web application               | Configuración de la vista de login como ruta de acceso inicial de la Web App.      | 08/11/2026 22:29               |
+| Backend | feature/project-setup, PR #1 | 32d69d2 | build: initialize spring boot project with maven | Inicialización del proyecto Spring Boot en Java 27 con dependencias Maven. | 03/11/2026 01:15 |
+| Backend | feature/project-setup, PR #1 | 623bf9c | chore(config): add postgresql datasource with dev and prod profiles | Configuración de la fuente de datos PostgreSQL para perfiles dev y prod. | 03/11/2026 01:32 |
+| Backend | feature/project-setup, PR #1 | 1531189 | feat(shared): add virtual threads configuration | Habilitación de Virtual Threads de Project Loom para el servidor embebido. | 03/11/2026 02:37 |
+| Backend | feature/openapi-configuration, PR #2 | 0e9661a | feat(shared): openapi configuration with bearer authentication | Configuración de SpringDoc OpenAPI con esquema Bearer. | 03/11/2026 15:15 |
+| Backend | feature/iam-sign-in, PR #4 | e054a63 | feat(iam): add sign-in and user endpoints | Implementación de TokensController (/api/v1/tokens) y UsersController en IAM. | 03/11/2026 22:54 |
+| Backend | feature/load-request-management, PR #5 | f9e6aa0 | feat(freight): add load request aggregate with route, dimensions and money value objects | Implementación del agregado LoadRequest con objetos de valor. | 06/11/2026 09:15 |
+| Backend | feature/load-request-management, PR #5 | 762ce21 | feat(freight): add load request endpoints | Implementación de LoadRequestsController para creación y consulta de cargas. | 06/11/2026 10:45 |
+| Backend | feature/shipper-registration, PR #6 | 880bf32 | feat(profiles): add shipper registration endpoint | Implementación de ShippersController (/api/v1/shippers) para registro de empresas. | 06/11/2026 12:45 |
+| Backend | feature/carrier-registration-enablement, PR #8 | 59716e5 | feat(profiles): add carrier registration and enablement endpoints | Endpoints para registro y habilitación de transportistas con licencia MTC. | 06/11/2026 14:55 |
+| Backend | feature/shipper-profile-update, PR #9 | d5fd9b7 | feat(profiles): handle shipper profile updates in command service | Manejador de comando para actualización de perfil de empresa. | 06/11/2026 15:15 |
+| Backend | feature/fleet-management, PR #10 | 107edf7 | feat(fleet): add vehicle and vehicle type endpoints | Implementación de VehiclesController y VehicleTypesController para flota. | 06/11/2026 19:28 |
+| Backend | feature/trip-acceptance, PR #12 | ecf0fa1 | feat(trip): add trip acceptance and query endpoints | Implementación de TripsController (/api/v1/trips) para aceptación de fletes. | 07/11/2026 11:28 |
+| Backend | feature/carrier-profile-update, PR #13 | a957c2a | feat(profiles): add update carrier profile endpoint | Endpoint PUT /api/v1/carriers/{id} para actualización de transportista. | 07/11/2026 16:28 |
+| Backend | feature/spatial-matching, PR #14 | ed4a7de | feat(matching): add nearby available loads query endpoint | Endpoint de matching geoespacial con filtro de radio en kilómetros. | 07/11/2026 20:28 |
+| Backend | feature/trip-status-updates, PR #16 | 93420f9 | feat(trip): add trip status update endpoint | Endpoint POST /api/v1/trips/{tripId}/status-updates para registrar el avance del viaje. | 08/11/2026 16:25 |
+| Backend | feature/profiles-user-id-queries, PR #17 | d20a8a5 | feat(profiles): add get carrier and shipper by user id query methods to services | Métodos de consulta de empresa y transportista a partir del User ID. | 08/11/2026 21:39 |
+| Backend | feature/iam-demo-users-seed, PR #18 | 05c920b | feat(iam): add demo users seeder for shippers and carriers | Seeder inicial de cuentas demo gestionado por variables de entorno. | 08/11/2026 17:41 |
+| Backend | feature/matching-available-loads-query, PR #19 | 5706a89 | feat(matching): add available loads query, read models and assembler | Ensamblador de fletes disponibles y modelos de lectura para transportistas. | 08/11/2026 22:58 |
+| Backend | feature/trip-delivery-confirmation, PR #20 | ab1f389 | feat(trip): add delivery confirmation commands, resource, and unconfirmed deliveries job | Endpoints de observaciones y confirmación de entrega por la empresa. | 08/11/2026 23:16 |
+| Frontend | feature/sign-in, PR #18 | df37d43 | feat(iam): add sign-in view with role-based redirect | Implementación de la vista de login con consumo de tokens y redirección. | 07/11/2026 16:34 |
+| Frontend | feature/sign-in, PR #19 | c766534 | feat(iam): open the sign-in view as the entry point of the web application | Configuración de la vista de login como ruta de acceso inicial de la Web App. | 08/11/2026 19:43 |
 | Frontend    | develop, commit directo                        | 47b3316            | fix(config): connect production frontend to Render backend                               | Conexión del frontend en producción con el backend Spring Boot en Render.          | 10/11/2026 03:15               |
 
 Repositorios:
@@ -1026,100 +1035,70 @@ Repositorios:
 - Web Services (Backend): https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application
 - Web Application (Frontend): https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application
 
+Los commits de esta tabla contienen únicamente el asunto en Git. La descripción en español identifica el aporte de cada cambio.
+
+**Actividad diaria del backend durante AV2.** La siguiente tabla cuenta los commits de trabajo que quedaron integrados en `develop` antes del cierre del Sprint 3. Se tomó el historial hasta `3262786`, se excluyeron los commits de merge y se agrupó cada commit por su fecha de confirmación en Lima. Git cuenta las líneas modificadas en archivos de texto. Una línea que se edita en dos commits se cuenta en ambos. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/commits/3262786e8f069a8a09f82d4db090f3dd2683897f/>
+
+| Día (Lima) | Commits de trabajo | Líneas añadidas | Líneas eliminadas |
+| --- | ---: | ---: | ---: |
+| 03/11/2026 | 28 | 3 301 | 169 |
+| 06/11/2026 | 21 | 4 191 | 1 |
+| 07/11/2026 | 11 | 1 512 | 0 |
+| 08/11/2026 | 8 | 474 | 0 |
+| **Total** | **68** | **9 478** | **170** |
+
+Los commits fechados el 3, 6 y 7 de noviembre suman **9 004 adiciones y 170 eliminaciones**, las mismas cifras mencionadas en la observación de AV2. Esos cambios corresponden a 60 commits distribuidos en tres fechas de confirmación. El día de mayor volumen fue el 6 de noviembre, con 4 191 adiciones. El 8 de noviembre se añadieron otras 474 líneas en ocho commits. Una comparación entre dos versiones en GitHub puede dar un total distinto porque muestra la diferencia entre los archivos iniciales y finales.
+
 #### 5.2.3.5. Execution Evidence for Sprint Review
 
-Durante el Sprint 3 se ejecutó la validación interactiva de las funcionalidades clave del ciclo de vida de LoadMatch, conectando la Web Application desarrollada en Angular con los Web Services desplegados en Spring Boot y respaldados por PostgreSQL. La evidencia de ejecución cubre el flujo de autenticación, la publicación y consulta de solicitudes de carga, el matching geoespacial con filtrado en tiempo real, la aceptación y trazabilidad de viajes, y la confirmación final de entrega.
+Las capturas de AV2 recorren tres tareas de LoadMatch desde las vistas de empresa y de transportista. Los ejemplos de publicación y búsqueda usan distintas cargas. En el último paso, el identificador LR-0002 permite seguir una misma solicitud desde la lista de la empresa hasta el historial del viaje.
 
-**Evidencia visual de ejecución:**
+**1. La empresa entra a su perfil y prepara una solicitud de carga.** En la pantalla de bienvenida se elige un perfil. Desde «Publicar carga», la empresa indica la ruta, las características de la carga, el vehículo requerido, la tarifa y el recojo.
 
-**1. Inicio de sesión y autenticación de usuarios**
-
-La vista de autenticación permite que empresas y transportistas ingresen con sus credenciales, validando la identidad contra el endpoint de tokens y redirigiendo al dashboard correspondiente según el rol del usuario.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Inicio de sesión en la Web Application.png"
-       alt="Inicio sesion"
-       width="800">
-  <br>
-  <em>Figura. Formulario de inicio de sesión de LoadMatch con validación de credenciales y redirección por rol.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Inicio de sesión en la Web Application.png" alt="Selector de perfiles de empresa y transportista de LoadMatch" width="800"><br>
+  <em>La pantalla de entrada ofrece las opciones «Enter as Shipper» y «Enter as Carrier».</em>
 </p>
 
-**2. Publicación de solicitud de carga sobre la API real**
-
-La pantalla permite que la empresa registre los datos del flete (origen, destino, dimensiones, peso y presupuesto ofrecido), enviando la petición POST al endpoint de solicitudes de carga con persistencia en PostgreSQL.g
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Publicacion solicitud de carga conectada a la API.png"
-       alt="Fotmpubli"
-       width="800">
-  <br>
-  <em>Figura. Formulario de publicación de solicitud de flete con validación de objetos de valor en backend.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Publicacion solicitud de carga conectada a la API.png" alt="Formulario de publicación con origen Lurín y destino Ate" width="800"><br>
+  <em>El formulario muestra la ruta Lurín → Ate y señala las direcciones de recojo y entrega que faltan para publicar.</em>
 </p>
 
-**3. Búsqueda geoespacial de fletes disponibles**
+**2. El transportista busca un flete y revisa sus requisitos.** Desde «Buscar fletes» puede elegir la ubicación, ajustar el radio de búsqueda y abrir «Ver detalles». En la ficha puede consultar el peso, el tipo de vehículo requerido y la tarifa antes de aceptar.
 
-La vista del transportista presenta los fletes publicados en Lima, calculando la distancia en kilómetros entre las coordenadas de la unidad y el punto de recojo mediante el servicio de matching con fórmula de Haversine.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Listado de fletes.png"
-       alt="Fleteslista"
-       width="800">
-  <br>
-  <em>Figura. Listado de fletes disponibles ordenados por proximidad geográfica con el cálculo del radio de cobertura.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Listado de fletes.png" alt="Resultados de búsqueda del transportista con origen de búsqueda en Callao" width="800"><br>
+  <em>La búsqueda desde Callao muestra las cargas en tarjetas, con la ruta, el peso y la tarifa de cada opción.</em>
 </p>
 
-**4. Aceptación de viaje por el transportista**
-
-El transportista visualiza el detalle técnico del flete, los requisitos de carga y procede a aceptar el servicio, generando la entidad Trip en el backend y asignando su unidad de transporte.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Aceptacion viaje tranportista.png"
-       alt="Aceptacioncarga"
-       width="800">
-  <br>
-  <em>Figura. Vista de confirmación y aceptación de viaje, actualizando el estado de la carga a asignada.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Aceptacion viaje tranportista.png" alt="Detalle del flete LR-0011 de Callao a Arequipa" width="800"><br>
+  <em>La ficha de LR-0011 indica que se requiere un tráiler para 28 000 kg. En esta captura el botón «Aceptar viaje» aparece deshabilitado.</em>
 </p>
 
-**5. Seguimiento del viaje y actualización de estados**
+**3. La empresa consulta el seguimiento.** En «Mis solicitudes de carga», Ferretería Industrial Sur selecciona LR-0002, de Arequipa a Cusco. Puede abrir el detalle para consultar el transportista asignado o ir a «Ver seguimiento» para revisar las etapas del viaje.
 
-La interfaz de trazabilidad permite que el transportista avance las etapas operativas del servicio (rumbo al recojo, en punto de recojo, en tránsito y entregado), actualizando la línea de tiempo en el dashboard de la empresa.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Actualizacion pedido recojo2.png"
-       alt="Actualización del pedido de recojo - Vista 2"
-       width="800">
-  <br>
-  <img src="../assets/images/sprint-review/Actualizacion pedido recojo1.png"
-       alt="Actualización del pedido de recojo - Vista 1"
-       width="800">
-  <br>
-  <em>Figura. Línea de tiempo de seguimiento de viaje con actualización del historial de estados.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Confirmación de entrega y gestión de vehículos.png" alt="Lista de cargas de la empresa con LR-0002 entregada" width="800"><br>
+  <em>La fila de LR-0002 figura como «Entregada» y ofrece «Ver detalle» y «Ver seguimiento».</em>
 </p>
 
-**6. Confirmación de entrega por la empresa y gestión de flota**
-
-La empresa valida la llegada de la carga en destino mediante el endpoint de confirmación de entrega. Asimismo, se verifica la gestión del catálogo de unidades vehiculares del transportista.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Confirmación de entrega y gestión de vehículos.png"
-       alt="Aceptacioncarga"
-       width="800">
-  <br>
-  <em>Figura. Pantalla de confirmación de entrega exitosa y resumen de unidades de transporte habilitadas.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Actualizacion pedido recojo2.png" alt="Detalle de LR-0002 con los datos de la ruta y del transportista" width="800"><br>
+  <em>El detalle reúne los datos de la carga y del vehículo asignado a la ruta Arequipa → Cusco.</em>
 </p>
 
-**Video de navegación del Sprint 3:**
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Actualizacion pedido recojo1.png" alt="Historial de LR-0002 con el viaje completado" width="800"><br>
+  <em>La línea de tiempo de la misma solicitud muestra las etapas desde la asignación hasta «Completado».</em>
+</p>
 
-- Título: LoadMatch — Sprint 3 Execution Demo | Web Services & Integration
-- Enlace: https://youtu.be/kLmN98xOpQ2
-- Duración: 4 minutos y 45 segundos, cumpliendo con el intervalo recomendado de 3 a 5 minutos para la sustentación del sprint review.
-- Disponibilidad: Video configurado como No listado en YouTube para acceso directo del docente y evaluadores.
-
-_Figura. Reproductor del video de demostración del Sprint 3 con la ejecución del flujo integrado de servicios web._
+El [Anexo G](anexos.md#anexo-g-video-de-sprint-review) referencia este recorrido por capturas.
 
 #### 5.2.3.6. Services Documentation Evidence for Sprint Review
 
-A diferencia del Sprint 2, donde se utilizó un mock con JSON Server, en el Sprint 3 los Servicios Web se implementaron con Java 27 y Spring Boot 4.1.2, documentados íntegramente mediante SpringDoc OpenAPI 3.0 (Swagger UI). La interfaz interactiva permite consultar los esquemas de petición, las estructuras de respuesta, los códigos de estado HTTP y ejecutar pruebas directas sobre la base de datos PostgreSQL.
+A diferencia del Sprint 2, donde se utilizó un mock con JSON Server, en el Sprint 3 los Servicios Web se implementaron con Java 27 y Spring Boot 4.1.2, con documentación generada por springdoc y una interfaz Swagger UI. El contrato público consultado el 29/11 declara OpenAPI 3.1.0. La interfaz interactiva permite consultar los esquemas de petición, las estructuras de respuesta, los códigos de estado HTTP y ejecutar pruebas directas sobre la base de datos PostgreSQL.
 
 **Acceso a la documentación interactiva:**
 
@@ -1136,72 +1115,56 @@ _Figura. Endpoints interactivos documentados con Swagger UI para la ejecución d
 
 _Figura. Endpoints interactivos para registro de empresas, transportistas y publicación de cargas._
 
-A continuación se detallan los endpoints desarrollados y documentados para el Sprint 3:
+El contrato público disponible al corte contiene **27 operaciones en 19 rutas** para el alcance de AV2. La tabla conserva los nombres de parámetros y los códigos que Swagger declara. En algunos casos el esquema publicado describe la respuesta solo como un objeto. Para esos casos, la explicación funcional se contrastó con los controladores de la última integración del sprint (`3262786`). La URL de cada fila abre su operación en Swagger.
 
-| Contexto delimitado | Verbo | Ruta del endpoint                            | Parámetros / Cuerpo de petición                                                       | Descripción funcional                                                         | Códigos de respuesta |
-| ------------------- | ----- | -------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------- |
-| IAM                 | POST  | /api/v1/tokens                               | SignInResource (email, password)                                                      | Autentica a un usuario y genera la información de sesión.                     | 200, 400             |
-| IAM                 | GET   | /api/v1/users/{userId}                       | Path: userId (UUID)                                                                   | Obtiene los datos de cuenta y rol de un usuario registrado.                   | 200, 404             |
-| Profiles            | POST  | /api/v1/shippers                             | RegisterShipperResource (companyName, ruc, email, phone, address)                     | Registra una nueva empresa generadora de carga.                               | 201, 400             |
-| Profiles            | GET   | /api/v1/shippers/{shipperId}                 | Path: shipperId (UUID)                                                                | Consulta la información del perfil de una empresa por su identificador.       | 200, 404             |
-| Profiles            | PUT   | /api/v1/shippers/{shipperId}                 | Path: shipperId, Body: UpdateShipperProfileResource                                   | Actualiza datos de contacto y dirección fiscal de la empresa.                 | 200, 400, 404        |
-| Profiles            | GET   | /api/v1/shippers                             | Query: userId (UUID)                                                                  | Obtiene el perfil de empresa asociado al usuario autenticado.                 | 200, 404             |
-| Profiles            | POST  | /api/v1/carriers                             | RegisterCarrierResource (firstName, lastName, dni, licenseNumber, email, phone)       | Registra un nuevo transportista independiente.                                | 201, 400             |
-| Profiles            | GET   | /api/v1/carriers/{carrierId}                 | Path: carrierId (UUID)                                                                | Consulta el perfil del transportista y su calificación promedio.              | 200, 404             |
-| Profiles            | PUT   | /api/v1/carriers/{carrierId}                 | Path: carrierId, Body: UpdateCarrierProfileResource                                   | Actualiza el teléfono y la información operativa del transportista.           | 200, 400, 404        |
-| Profiles            | GET   | /api/v1/carriers                             | Query: userId (UUID)                                                                  | Obtiene el perfil de transportista asociado al usuario autenticado.           | 200, 404             |
-| Profiles            | POST  | /api/v1/carriers/{carrierId}/enablement      | Path: carrierId (UUID)                                                                | Habilita operativamente a un transportista para tomar fletes.                 | 200, 404             |
-| Freight             | POST  | /api/v1/load-requests                        | CreateLoadRequestResource (shipperId, origin, destination, dimensions, weight, price) | Publica una nueva solicitud de carga con objetos de valor.                    | 201, 400             |
-| Freight             | GET   | /api/v1/load-requests                        | Query: shipperId (UUID)                                                               | Lista las solicitudes de carga publicadas por una empresa.                    | 200                  |
-| Freight             | GET   | /api/v1/load-requests/{loadRequestId}        | Path: loadRequestId (UUID)                                                            | Obtiene el detalle completo y especificaciones técnicas de un flete.          | 200, 404             |
-| Matching            | GET   | /api/v1/available-loads                      | Query: latitude, longitude, radiusKm, vehicleTypeId                                   | Retorna fletes disponibles aplicando filtrado geoespacial por Haversine.      | 200, 400             |
-| Trips               | POST  | /api/v1/trips                                | AcceptLoadRequestResource (loadRequestId, carrierId, vehicleId)                       | Acepta una carga e inicializa la máquina de estados del viaje.                | 201, 400             |
-| Trips               | GET   | /api/v1/trips                                | Query: carrierId o shipperId (UUID)                                                   | Consulta los viajes asignados a un transportista o empresa.                   | 200                  |
-| Trips               | GET   | /api/v1/trips/{tripId}                       | Path: tripId (UUID)                                                                   | Obtiene el detalle operativo, estado actual e historial del viaje.            | 200, 404             |
-| Trips               | POST  | /api/v1/trips/{tripId}/status-updates        | Path: tripId, Body: UpdateTripStatusResource                                          | Transiciona el estado del viaje (En ruta, En origen, En tránsito, Entregado). | 200, 400, 404        |
-| Trips               | POST  | /api/v1/trips/{tripId}/delivery-confirmation | Path: tripId, Body: ConfirmDeliveryResource                                           | Registra la conformidad de entrega por parte de la empresa.                   | 200, 400, 404        |
-| Fleet               | GET   | /api/v1/vehicles                             | Query: carrierId (UUID)                                                               | Lista los vehículos registrados por un transportista.                         | 200                  |
-| Fleet               | POST  | /api/v1/vehicles                             | RegisterVehicleResource (carrierId, plate, vehicleTypeId, capacityKg)                 | Registra una nueva unidad vehicular en la flota del transportista.            | 201, 400             |
-| Fleet               | GET   | /api/v1/vehicles/{vehicleId}                 | Path: vehicleId (UUID)                                                                | Consulta los datos técnicos y capacidad de una unidad vehicular.              | 200, 404             |
-| Fleet               | PUT   | /api/v1/vehicles/{vehicleId}                 | Path: vehicleId, Body: UpdateVehicleResource                                          | Modifica la capacidad de carga o características del vehículo.                | 200, 400, 404        |
-| Fleet               | POST  | /api/v1/vehicles/{vehicleId}/deactivation    | Path: vehicleId (UUID)                                                                | Da de baja una unidad de la flota activa del transportista.                   | 200, 404             |
-| Fleet               | GET   | /api/v1/vehicle-types                        | Sin parámetros                                                                        | Retorna el catálogo oficial de tipos de vehículo admitidos.                   | 200                  |
+| Operación | Parámetros y cuerpo | HTTP y resultado | Documentación |
+| --- | --- | --- | --- |
+| `POST /api/v1/tokens` | JSON `SignInResource` | `200, 400`. Identifica al usuario por `id`, `email` y `role` en AV2. El Sprint 4 añade el token de acceso. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Tokens/generateToken> |
+| `GET /api/v1/users/{userId}` | Ruta `userId` | `200`. Cuenta con identificador, correo, rol y estado activo. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Users/getUserById> |
+| `POST /api/v1/shippers` | JSON `RegisterShipperResource` | `201, 400, 409`. Crea la empresa y devuelve su perfil con el identificador de la cuenta y el RUC. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Shippers/registerShipper> |
+| `GET /api/v1/shippers/{shipperId}` | Ruta `shipperId` | `200`. Datos de la empresa, incluidos `businessName` y `district`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Shippers/getShipperById> |
+| `PUT /api/v1/shippers/{shipperId}` | Ruta `shipperId`, JSON `UpdateShipperProfileResource` | `200, 400, 404`. Perfil de empresa con el contacto y la dirección actualizados. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Shippers/updateShipperProfile> |
+| `GET /api/v1/shippers` | Consulta `userId` | `200`. Perfil empresarial asociado a la cuenta consultada. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Shippers/getShipperByUserId> |
+| `POST /api/v1/carriers` | JSON `RegisterCarrierResource` | `201, 400, 409`. Crea el transportista y devuelve el perfil con sus datos de licencia. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/registerCarrier> |
+| `GET /api/v1/carriers/{carrierId}` | Ruta `carrierId` | `200`. Perfil con `enablementStatus` y `canAcceptTrips`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/getCarrierById> |
+| `PUT /api/v1/carriers/{carrierId}` | Ruta `carrierId`, JSON `UpdateCarrierProfileResource` | `200, 400, 404`. Refleja los datos actualizados de contacto y de operación. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/updateCarrierProfile> |
+| `GET /api/v1/carriers` | Consulta `userId` | `200`. Perfil del transportista asociado al identificador de cuenta. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/getCarrierByUserId> |
+| `POST /api/v1/carriers/{carrierId}/enablement` | Ruta `carrierId` | `200`. En AV2 se solicitaba la habilitación por esta ruta. En TB2 se actualiza al validar los documentos. | [Controlador de AV2, v1.3.0](https://raw.githubusercontent.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/b39a3745607268d93987e2e5801707f06a8148ef/src/main/java/com/cargolinklabs/loadmatch/platform/profiles/interfaces/rest/CarriersController.java) |
+| `POST /api/v1/load-requests` | JSON `CreateLoadRequestResource` | `201, 400`. Publica la solicitud con origen, destino, peso, dimensiones, tipo de carga y tarifa. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Load%20Requests/createLoadRequest> |
+| `GET /api/v1/load-requests` | Consulta `shipperId` | `200`. Lista las solicitudes de la empresa y el estado de cada carga. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Load%20Requests/getLoadRequestsByShipperId> |
+| `GET /api/v1/load-requests/{loadRequestId}` | Ruta `loadRequestId` | `200`. Devuelve el detalle de una solicitud, incluidos `weightKg`, `currency` y `status`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Load%20Requests/getLoadRequestById> |
+| `GET /api/v1/available-loads` | Consulta `latitude`, Consulta `longitude`, Consulta `radiusKm` (opcional) | `200, 400`. Lista los fletes del radio consultado e informa `distanceToCarrierKm`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Available%20Loads/getAvailableLoadsNearby> |
+| `POST /api/v1/trips` | JSON `AcceptLoadRequestResource` | `201, 409, 422`. Crea el viaje y vincula carga, transportista y vehículo. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/acceptLoadRequest> |
+| `GET /api/v1/trips` | Consulta `carrierId` (opcional), Consulta `shipperId` (opcional) | `200`. Lista los viajes correspondientes al transportista o a la empresa indicados. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/getTrips> |
+| `GET /api/v1/trips/{tripId}` | Ruta `tripId` | `200`. Recupera el estado y el historial de un viaje. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/getTripById> |
+| `POST /api/v1/trips/{tripId}/status-updates` | Ruta `tripId`, JSON `UpdateTripStatusResource` | `200, 400, 404, 422`. Devuelve el viaje tras el cambio de estado e incorpora el movimiento a `history`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/updateTripStatus> |
+| `POST /api/v1/trips/{tripId}/delivery-confirmation` | Ruta `tripId` | `200, 404, 422`. Registra la conformidad de la empresa sobre la entrega. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/confirmDelivery> |
+| `POST /api/v1/trips/{tripId}/delivery-observations` | Ruta `tripId`, JSON `ObserveDeliveryResource` | `200, 404, 422`. Guarda la observación de la empresa sobre la entrega del viaje. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/observeDelivery> |
+| `GET /api/v1/vehicles` | Consulta `carrierId` | `200`. Lista las unidades del transportista y su estado activo. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Vehicles/getVehiclesByCarrierId> |
+| `POST /api/v1/vehicles` | JSON `RegisterVehicleResource` | `201, 400, 404, 409`. Devuelve la unidad con placa, tipo de vehículo y capacidad. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Vehicles/registerVehicle> |
+| `GET /api/v1/vehicles/{vehicleId}` | Ruta `vehicleId` | `200`. Consulta los datos de la unidad, incluidos `licensePlate` y `payloadKg`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Vehicles/getVehicleById> |
+| `PUT /api/v1/vehicles/{vehicleId}` | Ruta `vehicleId`, JSON `UpdateVehicleResource` | `200`. Actualiza las características técnicas de la unidad. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Vehicles/updateVehicle> |
+| `POST /api/v1/vehicles/{vehicleId}/deactivation` | Ruta `vehicleId` | `200`. Registra la baja y devuelve el vehículo con su nuevo estado. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Vehicles/deactivateVehicle> |
+| `GET /api/v1/vehicle-types` | Sin parámetros ni cuerpo. | `200`. Lista `name`, `description` y `maxWeightKg` para cada tipo de vehículo. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Vehicle%20Types/getAllVehicleTypes> |
+
+**Lectura de ejemplos.** En el catálogo público, `{"name":"Camioneta","maxWeightKg":1000}` resume dos campos de un elemento recibido. En la búsqueda, `distanceToCarrierKm` expresa la distancia del punto de consulta al origen de la carga. En el viaje, cada elemento de `history` describe el estado anterior, el nuevo estado y el momento en que se registró. Para confirmar una entrega se envía el identificador en la ruta y la solicitud carece de cuerpo. Para observarla, el cuerpo incluye `observation`. La captura de interacción pública está en 5.2.4.6.
 
 #### 5.2.3.7. Software Deployment Evidence for Sprint Review
 
-Para el cierre del Sprint 3 se consolidó una arquitectura de despliegue compuesta por tres productos en la nube, sustituyendo el mock de desarrollo por los servicios web reales en un entorno de ejecución continuo:
+Para el cierre del Sprint 3 se consolidó una arquitectura de despliegue compuesta por tres productos en la nube, con una primera API propia de Spring Boot. El entorno del frontend depende de la versión publicada en Vercel:
 
 | Producto                 | Entorno de despliegue | URL de acceso público                                                    | Estado de publicación |
 | ------------------------ | --------------------- | ------------------------------------------------------------------------ | --------------------- |
 | Landing Page             | GitHub Pages          | https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/ | Activo (Live)         |
 | Web Application          | Vercel                | https://loadmatch-frontend-application.vercel.app/                       | Activo (Live)         |
-| Web Services (API)       | Render                | https://loadmatch-backend-application.onrender.com/                      | Activo (Live)         |
+| Web Services (API)       | Render                | [Documentación pública](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html) | Activo (Live)         |
 | Base de Datos Relacional | Render PostgreSQL     | Host interno gestionado / Puerto 5432 / DB: loadmatch                    | Activo (Live)         |
 
 **1. Despliegue de los Web Services y PostgreSQL en Render**
 
 El backend se encuentra empaquetado en una imagen de contenedor Docker utilizando una compilación multi-etapa basada en Eclipse Temurin con Java 27. El servicio web se despliega en Render conectado a una instancia administrada de PostgreSQL 16.
 
-Configuración técnica de producción:
-
-```text
-Runtime: Docker
-Build Strategy: Multi-stage Dockerfile (Maven 3.9 + OpenJDK 27)
-Port: 8080
-Database Engine: PostgreSQL 16
-Active Profile: prod
-Virtual Threads: spring.threads.virtual.enabled=true
-```
-
-Variables de entorno configuradas en Render:
-
-- DATABASE_URL: Host privado del servidor PostgreSQL provisto por Render.
-- DATABASE_PORT: 5432
-- DATABASE_NAME: loadmatch
-- DATABASE_USER: loadmatch_user
-- DATABASE_PASSWORD: [Almacenado de forma segura en las variables de entorno del servicio]
-- SPRING_PROFILES_ACTIVE: prod
-- LOADMATCH_SEED_ENABLED: true (habilita usuarios de prueba iniciales para la corrección y sustentación)
+El Dockerfile versionado compila con Maven 3.10.0 y Temurin 27 y ejecuta el JAR con Temurin 27 JRE. El perfil `prod` usa `PORT`, con 8080 por defecto. La aplicación obtiene los datos de conexión a PostgreSQL del entorno y exige SSL para esa conexión. La captura acredita el estado del proveedor en la fecha de AV2.
 
 ![Servicio de Web Services de LoadMatch activo en Render](../assets/images/sprint3/RenderBackendLive.png)
 
@@ -1213,7 +1176,7 @@ _Figura. Panel de la base de datos PostgreSQL en Render con conexiones y almacen
 
 **2. Despliegue de la Web Application en Vercel**
 
-La Web Application se mantiene desplegada en Vercel sobre la rama develop y main, actualizada mediante el commit 47b3316 para redirigir todas las peticiones HTTP desde el mock hacia la URL pública del backend en Render.
+El panel histórico de Vercel identifica `main` en `9756bac` como origen de producción y presenta `develop` como vista previa. El commit `47b3316` agregó la conexión del frontend de desarrollo al backend de Render. El SHA de la captura permite distinguir los dos entornos.
 
 Configuración reproducible del frontend:
 
@@ -1221,13 +1184,13 @@ Configuración reproducible del frontend:
 Framework Preset: Angular
 Build Command: npm run build
 Output Directory: dist/loadmatch-frontend-application/browser
-Environment Variables: API_BASE_URL=https://loadmatch-backend-application.onrender.com/api/v1
+Configuración de develop: platformApiBaseUrl=https://loadmatch-backend-application.onrender.com/api/v1
 SPA Rewrite: /(.*) -> /index.html
 ```
 
 ![Despliegue del Frontend en Vercel conectado a la API de Render](../assets/images/sprint3/VercelFrontendLive.png)
 
-_Figura. Panel de producción de Vercel confirmando el despliegue exitoso y enlace con la API real._
+_Figura. Panel de Vercel. Producción muestra `main` en `9756bac`. La rama `develop` aparece en la lista de vistas previas._
 
 **3. Despliegue de la Landing Page en GitHub Pages**
 
@@ -1239,7 +1202,7 @@ _Figura. Configuración y ejecución exitosa del flujo de despliegue de GitHub P
 
 #### 5.2.3.8. Team Collaboration Insights during Sprint
 
-Durante el Sprint 3, los cinco integrantes del equipo colaboraron activamente en el diseño y codificación de los bounded contexts del backend y en su integración con el frontend. La distribución de responsabilidades se organizó conforme a la arquitectura DDD/CQRS, asegurando que cada integrante lidere agregados, entidades, comandos, consultas y controladores específicos.
+La tabla relaciona las responsabilidades de los cinco integrantes con commits de los dos productos. El historial muestra cuándo se integró un cambio. El volumen de líneas de una confirmación o de un merge, por sí solo, no permite estimar cuántos días se dedicaron a programarlo.
 
 | Integrante                       | Usuario GitHub   | Rol y bounded contexts liderados                                                                                                                                                     | Confirmaciones representativas              |
 | -------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
@@ -1257,7 +1220,7 @@ Historial de confirmaciones de los repositorios:
 
 **Analíticas de colaboración del repositorio Web Services:**
 
-Las siguientes capturas registran las métricas de participación de los cinco integrantes en el repositorio del backend a lo largo del Sprint 3, acreditando la actividad técnica y la integración de ramas feature a través de Pull Requests.
+Las capturas muestran las contribuciones acumuladas y la red de ramas del backend. Para atribuir un cambio al Sprint 3 se puede consultar el commit y su fecha en la tabla de desarrollo.
 
 ![Gráfico de contribuidores del repositorio de Web Services](../assets/images/sprint3/BackendContributors.png)
 
@@ -1267,9 +1230,355 @@ _Figura. Registro de contribuidores de GitHub en el repositorio Loadmatch-backen
 
 _Figura. Gráfico de red de Git en GitHub mostrando el flujo de trabajo GitFlow con las ramas feature integradas en develop._
 
+### 5.2.4. Sprint 4
+
+El Sprint 4, «Release», reúne el trabajo necesario para que una empresa contrate a un transportista, compruebe los incidentes de su viaje, pague el servicio entregado y valore a su contraparte. El corte del 29 de noviembre de 2026 distingue tres momentos que producen evidencia distinta: el cierre de una tarea en Jira, su integración en `develop` y la publicación de esa versión para los usuarios.
+
+#### 5.2.4.1. Sprint Planning 4
+
+| Campo | Registro |
+| --- | --- |
+| Sprint | 4 · Release. Proyecto US, tablero 2 de Jira. |
+| Inicio y fin previsto | 26/11/2026, 01:29 a. m. a 29/11/2026, 07:00 p. m., hora de Lima. El sprint seguía activo al consultar Jira. |
+| Reunión de planificación | Jueves 26/11/2026 a las 01:29 a. m. (hora de Lima), 45 min, coincidiendo con la apertura del sprint en Jira. |
+| Revisión del Sprint 3 | Se completaron ocho historias por 26 de los 49 puntos comprometidos. La aplicación ya podía consultar los primeros servicios de cargas, vehículos y viajes en Render. Seguían abiertos el acceso por rol y la prueba del ciclo completo con las dos cuentas en el entorno público. |
+| Retrospectiva del Sprint 3 | AV2 señalaba que la actividad del backend parecía concentrada en un día y que algunas imágenes no coincidían con los repositorios. Para esta revisión se identifica la rama y el commit, se indica el entorno de cada captura y se contrasta lo integrado con el contrato publicado. El acta de retrospectiva podrá precisar qué acuerdos tomó el equipo en esa reunión. |
+| Sprint Goal | **Resultado:** completar un viaje entre una empresa y un transportista verificado, con acceso según su rol, reporte de incidencias, avisos, pago y calificación mutua. **Beneficio:** la empresa puede comprobar con quién contrata y el transportista puede cobrar y construir su reputación. **Comprobación:** en la versión desplegada, un transportista se registra, valida sus documentos y completa el viaje. La empresa paga y ambas partes se califican desde sus respectivas cuentas. Las operaciones privadas exigen la sesión y el rol correspondientes. |
+| Velocidad prevista (capacidad) | Jira conserva el alcance y el progreso. El formulario del curso pide también la capacidad que el equipo acordó antes de empezar. |
+| Suma de Story Points | **43 puntos** en 14 historias. Las 10 tareas técnicas independientes carecen de puntos de historia y sus estimaciones se expresan en horas. |
+
+| Reunión | Fecha | Hora de realización | Duración | Evidencia |
+| --- | --- | --- | --- | --- |
+| Sprint Planning 4 | Jue 26/11 | 01:29 a. m. (apertura en Jira) | 45 min | Sprint abierto en Jira a la 01:29 |
+| Sincronización de mitad de sprint | Vie 27/11 | 8:00 p. m. a 8:30 p. m. | 30 min | PR de pago fusionado a las 22:35 |
+| Revisión técnica de integración | Sáb 28/11 | 10:30 a. m. a 11:00 a. m. | 30 min | PR #37 fusionado a las 11:51, commits de pruebas a las 11:07 |
+| Corte interno | Sáb 28/11 | 12:00 p. m. | 15 min | Último commit de T68 a las 12:01 |
+| Sprint Review 4 | Dom 29/11 | 4:30 p. m. a 5:15 p. m. | 45 min | PR #38 del informe a las 15:31 |
+| Retrospectiva | Dom 29/11 | 5:15 p. m. a 5:30 p. m. | 15 min | Cubierta en parte por el video About-the-Team |
+
+El registro del sprint, las asignaciones y los estados se pueden contrastar en el tablero del equipo. <https://upc-team-m57tll9j.atlassian.net/jira/software/projects/US/boards/2>
+
+#### 5.2.4.2. Aspect Leaders and Collaborators
+
+La matriz refleja las responsabilidades asignadas para la entrega. **L** identifica a quien coordina el aspecto y **C** a quien aporta una parte de la integración. Por ejemplo, las calificaciones usan el estado del viaje y del pago, y la campana recibe eventos del viaje. La autoría efectiva de cada cambio se consulta en el historial de la sección 5.2.4.4.
+
+| Integrante y GitHub | Identidad y roles | Perfiles y reputación | Documentos y habilitación | Viaje y pago | Incidentes, avisos y release |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| Harold Benigno · Harold-11 | L | C | C | — | — |
+| Jean Noriega · dumbaskidd | C | L | C | C | — |
+| Marco Collantes · Markollantes2307 | — | C | L | C | — |
+| Christoper Rivas · CODERT0PH | C | C | — | L | C |
+| Ismael Simon · Mayel-dev | C | — | C | C | L |
+
+#### 5.2.4.3. Sprint Backlog 4
+
+Jira agrupa **24 actividades de primer nivel**: 14 historias y 10 tareas técnicas. Las historias tienen **28 subtareas**. En las tablas, el número corto identifica el ítem funcional del curso y la clave `US-…` identifica el registro concreto de Jira. Esto permite distinguir, por ejemplo, la tarea T51 del Sprint 4 del ítem con el mismo número corto en el Sprint 3.
+
+![Tablero del Sprint 4 con sus estados de trabajo](../assets/images/sprint4/01-jira-tablero-29nov.jpg)
+
+*Tablero del 29/11. La distribución corresponde a ese momento del sprint.* <https://upc-team-m57tll9j.atlassian.net/jira/software/projects/US/boards/2>
+
+| Historia / Jira | Resultado esperado | SP | Responsable | Estado |
+| --- | --- | --- | --- | --- |
+| US01 · US-2 | Registro de Empresa | 3 | Jean | Finalizada |
+| US02 · US-4 | Registro de Transportista | 3 | Jean | Finalizada |
+| US03 · US-17 | Inicio de sesión | 2 | Harold | Finalizada |
+| US10 · US-15 | Calificación del transportista | 2 | Jean | Finalizada |
+| US15 · US-3 | Autenticación basada en JWT | 3 | Harold | Finalizada |
+| US18 · US-6 | Regla de validación de documentos | 5 | Marco | Finalizada |
+| US20 · US-21 | Pago al transportista por servicio completado | 5 | Christoper | Finalizada |
+| US29 · US-49 | Cierre de sesión | 1 | Christoper | Finalizada |
+| US34 · US-54 | Carga de documentos del transportista | 3 | Marco | Finalizada |
+| US43 · US-63 | Notificaciones dentro de la aplicación | 5 | Ismael | Finalizada |
+| US46 · US-66 | Rutas protegidas por rol | 3 | Harold | Finalizada |
+| US47 · US-67 | Interceptor HTTP de autenticación y errores | 3 | Harold | Finalizada |
+| US51 · US-71 | Calificación de la empresa por el transportista | 2 | Jean | Finalizada |
+| US52 · US-72 | Reporte de incidentes durante el viaje | 3 | Ismael | Finalizada |
+
+**Descomposición de las historias.** Las 28 subtareas siguientes están asociadas a sus respectivas historias. Algunas se arrastraron de sprints anteriores. Se conservan las claves originales.
+
+| Historia | Tarea / Jira | Trabajo de ingeniería | Estimación | Responsable | Estado |
+| --- | --- | --- | --- | --- | --- |
+| US01 | T15 · US-80 | **Implementación del formulario de registro de empresa.** Recoger datos de la empresa y enviarlos al registro. | 4 h | Jean | Finalizada |
+| US01 | T41 · US-106 | **Implementación del endpoint de registro de empresa.** Persistir los datos de alta de la empresa. | 6 h | Jean | Finalizada |
+| US02 | T16 · US-81 | **Implementación del formulario de registro de transportista y su vehículo.** Registrar los datos del conductor y su unidad. | 4 h | Jean | Finalizada |
+| US02 | T42 · US-107 | **Implementación del endpoint de registro de transportista.** Registrar al transportista y vincular su vehículo. | 6 h | Jean | Finalizada |
+| US03 | T17 · US-82 | **Implementación del inicio de sesión y redirección por rol.** Redirigir a la vista del rol autenticado. | 4 h | Harold | Finalizada |
+| US03 | T37 · US-102 | **Implementación del endpoint de inicio de sesión.** Validar las credenciales y devolver el token. | 5 h | Harold | Finalizada |
+| US10 | T62 · US-131 | **Implementación de la calificación del transportista y su reputación.** Registrar la valoración y actualizar la reputación del transportista. | 4 h | Jean | Finalizada |
+| US10 | T63 · US-132 | **Implementación de la pantalla de calificación del transportista.** Recoger puntuación y comentario de la empresa. | 3 h | Jean | Finalizada |
+| US15 | T34 · US-99 | **Inicialización del proyecto Spring Boot con PostgreSQL y estructura por bounded context.** Crear el proyecto Spring Boot con PostgreSQL y organizar los contextos. | 8 h | Harold | Finalizada |
+| US15 | T35 · US-100 | **Configuración de springdoc-openapi (Swagger UI) para la documentación de la API.** Habilitar el contrato OpenAPI y su consulta en Swagger. | 4 h | Harold | Finalizada |
+| US15 | T36 · US-101 | **Implementación de la autenticación JWT con Spring Security.** Emitir y validar el JWT para las operaciones privadas. | 8 h | Harold | Finalizada |
+| US18 | T68 · US-137 | **Implementación de la habilitación automática del transportista y el bloqueo 403.** Habilitar al transportista tras la aprobación documental y controlar la aceptación del viaje. | 4 h | Marco | Finalizada |
+| US18 | T69 · US-138 | **Implementación del aviso al transportista no validado.** Explicar el 403 y dirigir al usuario a sus documentos. | 1 h | Marco | Finalizada |
+| US20 | T49 · US-118 | **Implementación del pago con pasarela en modo de prueba.** Registrar el pago de un viaje terminado con la pasarela de prueba. | 8 h | Christoper | Finalizada |
+| US20 | T50 · US-119 | **Implementación de la pantalla de pago en la Web Application.** Permitir a la empresa pagar y consultar el resultado. | 4 h | Christoper | Finalizada |
+| US29 | T19 · US-84 | **Implementación del cierre de sesión.** Cerrar la sesión del usuario. | 4 h | Christoper | Finalizada |
+| US29 | T38 · US-103 | **Implementación del cierre de sesión en la Web Application.** Limpiar la sesión de la Web Application y salir de la vista privada. | 4 h | Sin asignar | Finalizada |
+| US34 | T66 · US-135 | **Implementación de la carga y validación automática de documentos.** Validar tipo de archivo, vencimiento y placa cuando corresponda. | 5 h | Marco | Finalizada |
+| US34 | T67 · US-136 | **Implementación del formulario de carga de documentos.** Cargar y descargar archivos y mostrar el resultado. | 3 h | Marco | Finalizada |
+| US43 | T70 · US-139 | **Implementación de las notificaciones dentro de la aplicación.** Crear y consultar notificaciones por eventos del viaje. | 4 h | Ismael | Finalizada |
+| US43 | T71 · US-140 | **Implementación de la campana de notificaciones en la Web Application.** Mostrar las no leídas y permitir marcarlas como leídas. | 3 h | Ismael | Finalizada |
+| US46 | T18 · US-83 | **Implementación de guards de rutas por rol.** Restringir la navegación al rol de la sesión. | 4 h | Sin asignar | Finalizada |
+| US46 | T39 · US-104 | **Implementación de guards de rutas por rol.** Comprobar el rol antes de abrir las rutas privadas. | 4 h | Harold | Finalizada |
+| US47 | T40 · US-105 | **Implementación del interceptor HTTP de token y manejo de errores.** Adjuntar el token y gestionar los errores de autenticación. | 4 h | Harold | Finalizada |
+| US51 | T64 · US-133 | **Implementación de la calificación de la empresa por el transportista.** Comprobar el pago antes de admitir la calificación de la empresa. | 2 h | Jean | Finalizada |
+| US51 | T65 · US-134 | **Implementación de la calificación de la empresa en la Web Application.** Permitir al transportista calificar a la empresa. | 2 h | Jean | Finalizada |
+| US52 | T51 · US-120 | **Implementación del registro y consulta de incidentes del viaje.** Registrar el incidente y su evidencia con el viaje. | 5 h | Ismael | Finalizada |
+| US52 | T52 · US-121 | **Implementación del reporte y la vista de incidentes en la Web Application.** Permitir el reporte y la consulta desde la aplicación. | 4 h | Ismael | Finalizada |
+
+**Tareas técnicas independientes.** Jira las vincula con la épica técnica del proyecto. Figuran una sola vez en el cómputo de actividades.
+
+| Tarea / Jira | Trabajo de ingeniería | Estimación | Responsable | Estado |
+| --- | --- | --- | --- | --- |
+| T53 · US-122 | **Pruebas unitarias del bounded context iam.** Comprobar objetos y reglas del contexto IAM. | 2 h | Harold | Finalizada |
+| T54 · US-123 | **Soporte de idiomas en_US y es_419 en los Web Services.** Servir mensajes en inglés y español latinoamericano. | 2 h | Harold | Finalizada |
+| T55 · US-124 | **Corrección del README y del ADR-006 de los Web Services.** Actualizar las instrucciones de despliegue y la decisión de seguridad JWT. | 1 h | Harold | Finalizada |
+| T56 · US-125 | **Pruebas unitarias del bounded context trip.** Probar la creación del viaje y los cambios de estado. | 2 h | Christoper | Finalizada |
+| T57 · US-126 | **Pruebas unitarias del bounded context profiles.** Probar reglas y objetos del contexto Profiles. | 2 h | Jean | Finalizada |
+| T58 · US-127 | **Pruebas unitarias de los bounded contexts fleet y matching.** Probar placa vehicular y criterios de búsqueda. | 3 h | Marco | Finalizada |
+| T59 · US-128 | **Pruebas unitarias del bounded context freight.** Comprobar las reglas de dimensiones de carga. | 2 h | Ismael | Finalizada |
+| T60 · US-129 | **Prueba de integración de los Web Services con MockMvc.** Probar la respuesta del endpoint de tokens ante un correo desconocido. | 2 h | Ismael | Finalizada |
+| T61 · US-130 | **Release 1.4.0 a main y despliegue final de los Web Services.** Publicar v1.4.0 en main y vincular el commit con Render. | 3 h | Ismael | Por hacer |
+| T72 · US-141 | **Ajuste del capítulo 4 y ADR de la validación de documentos.** Actualizar el diseño del capítulo IV y registrar la decisión de validación documental. | 2 h | Marco | Por hacer |
+
+**Lectura de las estimaciones.** Las 38 tareas de ingeniería suman 142 horas estimadas. 22 caen dentro del intervalo de 4 a 8 horas indicado en la rúbrica y 16 duran de 1 a 3 horas. Las cifras proceden del campo de estimación original o, cuando estaba vacío, de la descripción de la tarea. En el tablero figuraban 22 de 24 actividades y 28 de 28 subtareas finalizadas. Quedaban la publicación de la release (T61) y la documentación de la decisión técnica (T72).
+
+![Progreso en puntos del Sprint 4](../assets/images/sprint4/02-jira-progreso-puntos-29nov.jpg)
+
+*Las historias suman 43 puntos. T61 y T72 seguían por hacer y carecían de puntos asignados.*
+
+![Alcance del Sprint 4 en el backlog de Jira](../assets/images/sprint4/03-jira-backlog-29nov.jpg)
+
+![Detalle de estimación e historial de T51 en Jira](../assets/images/sprint4/07-jira-t51-estimacion-e-historial.jpg)
+
+*T51 permite seguir el recorrido de una tarea de incidentes desde la estimación hasta la revisión y el cierre.* <https://upc-team-m57tll9j.atlassian.net/browse/US-120>
+
+**Backlog no incluido en el sprint.** Al corte del 29/11, Jira conserva seis historias del Product Backlog que no formaron parte del alcance seleccionado para el Sprint 4, o que quedaron abiertas desde el Sprint 3. Se registran aquí para que el alcance entregado se distinga de lo que continúa pendiente en el roadmap.
+
+| Historia / Jira | Resultado esperado | SP | Estado en Jira | Situación al corte |
+| --- | --- | --- | --- | --- |
+| US19 · US-20 | Validación automática del transportista | 5 | Tareas por hacer, sin sprint | La historia propone validar la placa contra el padrón del MTC. La implementación valida formato, coincidencia y vigencia de los documentos (T66 · US-135), porque no se dispone de una API pública del padrón. La decisión se registra en T72 · US-141. |
+| US30 · US-50 | Recuperación de contraseña | 3 | Tareas por hacer, sin sprint | No se seleccionó para el Sprint 4. Permanece en el backlog. |
+| US53 · US-73 | Descarga de comprobante de pago | 5 | Tareas por hacer, sin sprint | No se seleccionó para el Sprint 4. Permanece en el backlog. |
+| US54 · US-74 | Consulta de liquidaciones y pagos recibidos | 3 | Tareas por hacer, sin sprint | No se seleccionó para el Sprint 4. Permanece en el backlog. |
+| US55 · US-75 | Cancelación de viaje aceptado por el transportista | 5 | Tareas por hacer, sin sprint | No se seleccionó para el Sprint 4. Permanece en el backlog. |
+| US50 · US-70, con T47 · US-112 | Pruebas unitarias y flujo de GitHub Actions | 5 | Tareas por hacer, en el Sprint 3 (cerrado) | Vienen del Sprint 3 y no se trasladaron al Sprint 4. Las pruebas unitarias de los contextos se registran en T53 a T60. |
+
+Estas historias suman 26 Story Points y no están incluidas en los 43 puntos del Sprint 4.
+
+#### 5.2.4.4. Development Evidence for Sprint Review
+
+En el backend se integraron el JWT, incidentes, avisos, pagos, calificaciones y carga documental. En la Web se integraron los recorridos de registro, incidentes, avisos, pago y calificación. El último commit en `main` de la landing seguía siendo `245b3b9`, del 5 de octubre. El historial del repositorio no registra commits entre el inicio del Sprint 4 y el corte del informe. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-landing-page/commits/main/>
+
+La siguiente selección relaciona trabajo funcional, pruebas y documentación con el historial del repositorio correspondiente. La fecha y la hora son las del commit en Lima. La columna «Cuerpo» reproduce la descripción registrada cuando existe. Los asuntos se conservan en su idioma original. **API** identifica `Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application` y **Web** identifica `Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application`. Para consultar el historial de la rama se incluyen las dos direcciones al final de la sección 5.2.4.8.
+
+| Repo | Rama de origen | Commit | Asunto | Cuerpo | Fecha (2026) |
+| --- | --- | --- | --- | --- | --- |
+| API | feature/iam-jwt-authentication | `d748a9d` | feat(iam): return jwt token on sign in | — | 26/11 10:54 |
+| API | feature/freight-unit-tests | `2226311` | test(freight): add unit tests for load dimensions | — | 26/11 12:27 |
+| API | feature/token-endpoint-integration-test | `e5da168` | test(iam): verify sign-in rejects invalid credentials | — | 26/11 12:33 |
+| API | feature/trip-incident-reporting | `1098433` | feat(trip): add incident reporting and evidence downloads | — | 26/11 12:45 |
+| API | feature/in-app-notifications | `dd127ec` | feat(notification): create in-app notifications from trip events | — | 26/11 15:05 |
+| API | docs/readme-adr-update | `eeff3a9` | docs: align adr-006 with jwt implementation | — | 26/11 15:43 |
+| Web | feature/trip-incident-reporting | `a6ccd07` | feat(trip): add incident reporting and history | — | 26/11 16:20 |
+| Web | feature/role-guards | `c28816c` | feat(iam): protect shipper and carrier routes by role | — | 26/11 18:13 |
+| Web | feature/notification-bell | `cdb96b3` | test(notification): cover polling and read state | — | 26/11 23:47 |
+| Web | feature/sign-out | `59a825c` | feat(iam): add sign out button in toolbar | — | 27/11 14:23 |
+| API | feature/paypal-payments | `acdba5f` | feat(payment): expose payments endpoints | — | 27/11 16:53 |
+| Web | feature/payment-screen | `c24a35e` | feat(payment): handle payment submission and rating redirect | — | 27/11 21:16 |
+| Web | feature/carrier-ratings | `f5661e2` | feat(rating): register carrier rating routes | — | 27/11 23:49 |
+| API | feature/company-rating | `4867a98` | feat(rating): require paid trip for carrier company ratings | — | 28/11 01:21 |
+| API | feature/document-validation | `0e779d3` | feat(documents): implement carrier document validation | Complete T66 (US-135) from the starter files provided by Marco. Add document catalog, upload and download endpoints, PostgreSQL persistence, and automatic validation.  Verify the authenticated flow and the document validation event with mvnw test (37 tests passed). | 28/11 10:55 |
+| API | feature/fleet-matching-unit-tests | `f0d18e4` | test(matching): add search criteria unit tests | Add coverage for T58 (US-127) using the test cases provided by Marco. | 28/11 11:07 |
+| Web | feature/document-upload | `fe4fa7e` | feat(documents): add carrier document upload | Complete T67 (US-136) with an authenticated document upload and download flow, file and metadata validation, and checklist refresh after upload.  Verify with the Angular document tests and the browser flow against the local Spring Boot backend. | 28/11 11:36 |
+| Web | feature/document-upload | `2ee7e6d` | feat(matching): prompt carriers to validate documents | Complete T69 (US-138). Connect load acceptance to the platform and link carriers to My Documents when the backend returns HTTP 403.  Verify with three Angular tests and browser coverage of the 403 and 201 flows against the local backend. | 28/11 11:47 |
+| API | feature/automatic-carrier-enablement | `b77043c` | feat(profiles): enable carriers after document validation | Complete T68 (US-137) by enabling carriers when all mandatory documents are approved. Remove manual enablement and return HTTP 403 for ineligible trip acceptance requests.  Verify enablement and trip authorization with mvnw test (37 tests passed). | 28/11 12:01 |
+
+El PR 37 del backend incorporó la carga de documentos y el PR 38 las pruebas de flota y búsqueda. En la consulta del 29/11, el backend aún tenía abierto el PR 39 (habilitación tras validar documentos) y el frontend el PR 34 (formulario de carga y aviso de habilitación). Las tareas T67, T68 y T69 figuraban finalizadas en Jira. Para comprobar su integración hay que seguir los PR hasta su fusión y después contrastar el despliegue. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/pull/39> · <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/34>
+
+#### 5.2.4.5. Execution Evidence for Sprint Review
+
+El 30 de noviembre, Ismael Simon y Pepo Store recorrieron el mismo viaje desde sus cuentas de transportista y empresa en la aplicación publicada en Vercel. La solicitud **LR-ffd42ab3-dabf-4075-98ff-d7f217eee430**, de Lima a Ate, corresponde al traslado de 800 kg de escritorios en un furgón por S/ 2 000. El identificador vincula las pantallas de ambos roles.
+
+**1. El transportista intenta aceptar el viaje con los documentos pendientes.** En «My documents» se muestra el estado de la licencia, el SOAT y la tarjeta de propiedad. Al intentar aceptar la carga, Ismael recibe un aviso con acceso directo a esa pantalla.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/14-transportista-documentos-sin-cargar.png" alt="Cuenta de Ismael con cero de tres documentos aprobados" width="800"><br>
+  <em>En la cuenta del transportista, los tres documentos figuran como «Not uploaded» y el contador marca 0 de 3 aprobados.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/15-transportista-aceptacion-bloqueada.png" alt="Aviso de validación al intentar aceptar el viaje Lima → Ate" width="800"><br>
+  <em>En el detalle del viaje, LoadMatch solicita completar la validación y ofrece «Go to My Documents».</em>
+</p>
+
+**2. El transportista verifica la aprobación y consulta el viaje en curso.** Tras la carga de los documentos, el contador muestra 3 de 3 aprobados. La misma solicitud aparece en «My Trips» con el furgón T5U-316.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/16-transportista-documentos-aprobados.png" alt="Licencia, SOAT y tarjeta de propiedad aprobados en la cuenta de Ismael" width="800"><br>
+  <em>Los tres documentos figuran como «Approved» y muestran el 30/11/2026 como fecha de carga.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/17-transportista-viaje-en-curso.png" alt="Viaje de escritorios en curso con el furgón T5U-316 y estado en camino al recojo" width="800"><br>
+  <em>En «My Trips» el estado actual es «On the way to the pickup point». «At pickup point» aparece como siguiente estado disponible.</em>
+</p>
+
+**3. La empresa comprueba el avance del mismo viaje.** Pepo Store localiza la solicitud de escritorios en «My Loads» y abre «View tracking». La lista muestra la asignación de la carga y el seguimiento detalla en qué etapa se encuentra el transportista.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/18-empresa-cargas-asignadas.png" alt="Lista de Pepo Store con la carga de escritorios Lima → Ate asignada" width="800"><br>
+  <em>La fila de los 800 kg de escritorios muestra «Assigned» y ofrece «View tracking».</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/19-empresa-seguimiento-del-viaje.png" alt="Seguimiento de Pepo Store con Ismael y el furgón T5U-316 en camino al recojo" width="800"><br>
+  <em>El seguimiento identifica a Ismael Simon y al furgón T5U-316. La línea de tiempo marca «On the way to the pickup point», el mismo estado que ve el transportista.</em>
+</p>
+
+**4. El transportista reporta un accidente y la empresa recibe el aviso.** Ismael adjuntó evidencia al incidente del viaje Lima → Ate. En «My Trips», el viaje pasó a «Delayed». La campana de Pepo Store mostró un nuevo aviso urgente y conservó las notificaciones anteriores de aceptación de carga.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/20-incidente-transportista.png" alt="Viaje retrasado con incidente y evidencia descargable" width="300"><br>
+  <em>En la cuenta del transportista aparecen el motivo del retraso y la opción para descargar la evidencia.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/21-aviso-incidente-empresa.png" alt="Aviso urgente de retraso en la campana de Pepo Store" width="410"><br>
+  <em>En la cuenta de la empresa, «Trip delayed by an incident» distingue el aviso urgente de los avisos de aceptación.</em>
+</p>
+
+**5. La empresa confirma la recepción y el transportista consulta su historial.** Una vez reportada la entrega, Pepo Store pudo revisar la evidencia y confirmar la recepción. El seguimiento registró «Completed». La empresa encontró la carga como entregada en su lista y el transportista encontró ese mismo servicio en su historial.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/22-confirmar-recepcion.png" alt="Entrega reportada con el botón para confirmar la recepción" width="790"><br>
+  <em>En «Delivered», Pepo Store tiene acceso a la evidencia de entrega y a «Confirm receipt».</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/23-seguimiento-completado.png" alt="Línea de tiempo completada del viaje de escritorios" width="790"><br>
+  <em>El seguimiento conserva el incidente y los estados posteriores hasta la confirmación de recepción.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/24-carga-entregada.png" alt="Carga entregada en la lista de la empresa" width="790"><br>
+  <em>La solicitud de escritorios de Lima a Ate figura como «Delivered» en «My load requests».</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/25-historial-completado.png" alt="Servicio completado en el historial del transportista" width="790"><br>
+  <em>El historial conserva el mismo identificador de solicitud, la empresa y la tarifa acordada de S/ 2 000.</em>
+</p>
+
+**Pago y calificaciones en el entorno de pruebas.** En un viaje de prueba separado, el backend registró un pago con proveedor simulado (HTTP 201, estado `COMPLETED`) y una calificación de cada participante (HTTP 201). La consulta de calificaciones devolvió HTTP 200. La [sección 5.2.4.6](#5246-services-documentation-evidence-for-sprint-review) incluye las respuestas del pago y la calificación para el mismo identificador de viaje de prueba. En el viaje público de Pepo Store, el importe del historial corresponde a la tarifa del servicio. El cobro y las calificaciones de ese viaje quedan sin evidencia pública.
+
+![Ejecución local de la campana de notificaciones de LoadMatch](../assets/images/sprint4/08-ejecucion-local-campana-T71.png)
+
+*Vista móvil de la campana de T71 en la aplicación local. El panel muestra los avisos disponibles para esa cuenta.*
+
+**Prueba con ambos roles.** El PR 27 del frontend registra ocho pruebas de perfiles e incidentes y una comprobación local de extremo a extremo. El transportista inició sesión, adjuntó un PNG y vio el viaje con estado `Delayed`. La empresa abrió el seguimiento y descargó el archivo original. En esa prueba la pantalla «Mis cargas» todavía consultaba JSON Server, por lo que se accedió al seguimiento mediante su URL directa. El PR 34 registra, por separado, carga local de PDF y PNG, descarga de PDF y rechazo de formatos o tamaños inválidos. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/27> · <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/34>
+
+La vista móvil de la campana corresponde a la ejecución local. Las capturas de los pasos 4 y 5 corresponden al recorrido de las dos cuentas en la aplicación desplegada.
+
+El [Anexo G](anexos.md#anexo-g-video-de-sprint-review) referencia el recorrido por capturas. La exposición de TB2 está en el [Anexo I](anexos.md#anexo-i-videos-de-exposiciones).
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+La API utiliza el prefijo `/api/v1`. Las operaciones privadas requieren una sesión. El contrato publicado en Render al cierre incluye los grupos de incidentes, notificaciones, pagos, calificaciones y documentos que se describen a continuación.
+
+| Operación | Datos de entrada | Resultado documentado en el código |
+| --- | --- | --- |
+| `POST /tokens` | Correo y contraseña de la cuenta de prueba. | `200` con el token de sesión. Un intento con credenciales inválidas devuelve `400` según el contrato del controlador. |
+| `POST /shippers` y `POST /carriers` | Datos del registro de empresa o del transportista. | `201` al registrar. El controlador devuelve `409` ante un identificador o correo ya registrado. |
+| `GET /document-types` y `GET /documents?carrierId={id}` | Sesión del transportista y, para los documentos, su identificador. | Catálogo de tipos y lista con estado de validación, fecha y motivo de rechazo cuando corresponde. |
+| `POST /documents` y `GET /documents/{documentId}/file` | `carrierId`, `documentTypeId`, `documentNumber`, nombre, tipo y contenido del archivo en Base64, placa o vencimiento según el tipo. | `201` devuelve el documento y su estado. La descarga recupera su archivo. |
+| `POST /trips/{tripId}/incidents` | Tipo, descripción y archivo de evidencia (nombre, tipo de contenido y Base64). | `201` registra el incidente y marca el retraso. `422` si el viaje no admite esa transición. |
+| `GET /trips/{tripId}/incidents` y `GET /trips/{tripId}/incidents/{incidentId}/evidence` | Identificadores del viaje y, para la descarga, del incidente. | `200` devuelve el historial o los bytes de la evidencia para el participante autorizado. |
+| `GET /notifications` y `GET /notifications/unread-count` | Ambas reciben `userId` como parámetro de consulta. | `200` con el listado o el contador. Una consulta a notificaciones ajenas tiene respuesta `403`. |
+| `POST /notifications/read?userId={id}` | Identificador del destinatario en su sesión. | `204` al marcar las notificaciones como leídas. |
+| `POST /payments` y `GET /payments?tripId={id}` | Para crear: `tripId`, `totalAmount`, `method` y `paymentToken` de prueba. | `201` con el estado que devuelve la pasarela. `409` ante cobro duplicado o en curso y `422` si el viaje aún no se completó. |
+| `POST /ratings` y `GET /ratings?rateeId={id}` | Al crear: `tripId`, `raterId`, `raterType`, `score` de 1 a 5 y comentario opcional. | `201` al registrar y `409` en un segundo intento del mismo participante para el viaje. La consulta lista las calificaciones del destinatario. |
+
+**Ejemplos de lectura del contrato.** Una consulta del contador devuelve un objeto como `{"unreadCount":2}`. Después de marcar los avisos, la escritura responde `204` sin cuerpo y se puede repetir la consulta para observar el nuevo conteo. Un incidente admite `MECHANICAL_FAILURE`, `ROAD_BLOCKAGE` o `ACCIDENT`. La respuesta identifica el incidente con `id` y expone `evidenceUrl` para que un participante autorizado consulte la evidencia. Otros fragmentos de respuesta ilustran cómo leer cada operación. Un tipo de documento puede incluir `"code":"DRIVER_LICENSE"` y `"requiresExpiration":true`. Al subir un archivo, `validationStatus` y `rejectionReasonCode` permiten saber si el documento se aprobó o por qué fue rechazado. Un pago distingue el importe cobrado (`totalAmount`), la comisión (`platformFee`), el abono al transportista (`payoutAmount`) y el estado (`status`). Una calificación devuelve `score`, `raterType` y el identificador de la contraparte (`rateeId`). Estos campos pueden consultarse en el contrato OpenAPI.
+
+Swagger permite abrir directamente el [registro de incidentes](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/reportIncident), el [contador de notificaciones](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Notifications/getUnreadCount), la [consulta de pagos](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Payments/getPaymentsByTripId) y las [calificaciones recibidas](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Ratings/getRatingsByRatee).
+
+**Consulta pública reproducida el 29/11.** Una llamada `GET /api/v1/vehicle-types` devolvió el tipo `Camioneta` con `maxWeightKg: 1000` y la descripción «Camioneta para cargas ligeras». Este catálogo se puede consultar directamente. <https://loadmatch-backend-application.onrender.com/api/v1/vehicle-types>
+
+El 29 de noviembre, el documento OpenAPI de Render contenía 19 rutas. El 30 de noviembre, después del despliegue de `1252abd`, el mismo documento contenía **28 rutas distintas** y conservaba `0.1.0` en el campo `info.version`. Entre las rutas publicadas se encuentran las de incidentes, notificaciones, pagos y calificaciones. [Contrato OpenAPI de Render](https://loadmatch-backend-application.onrender.com/v3/api-docs).
+
+![Ejecución en Swagger de GET vehicle-types en Render con respuesta HTTP 200](../assets/images/sprint4/13-swagger-catalogo.jpg)
+
+*Interacción capturada el 29 de noviembre. Swagger muestra la URL consultada, el HTTP 200 y la capacidad máxima en kilogramos de cada tipo de vehículo.*
+
+El historial del backend vincula las operaciones de incidentes con `1098433`, las notificaciones con `dd127ec`, los pagos con `acdba5f` y las calificaciones con `b3f03c0`. [Repositorio del backend](https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application).
+
+En Swagger se ejecutó una consulta autenticada del contador con una cuenta de prueba del backend local. La captura conserva la URL de la petición, el código HTTP y el cuerpo de la respuesta.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/28-swagger-contador-local.png" alt="Respuesta local de Swagger a la consulta del contador de no leídas" width="790"><br>
+  <em>El contador de notificaciones respondió HTTP 200 para la empresa de prueba. La versión desplegada expone la misma operación en Render.</em>
+</p>
+
+**Pago y calificación del mismo servicio de prueba.** En el entorno local, la consulta de pagos recuperó un pago simulado de S/ 650. La empresa otorgó al transportista cinco puntos. El campo <code>tripId</code> de ambas respuestas permite comprobar que se trata del mismo viaje.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/29-swagger-pago-local.png" alt="Consulta local del pago completado de 650 soles" width="780"><br>
+  <em>Swagger devuelve HTTP 200, un total de S/ 650, una comisión de S/ 65 y un abono calculado de S/ 585 con el proveedor simulado.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/30-swagger-calificacion-local.png" alt="Calificación de la empresa sobre el mismo viaje de prueba" width="780"><br>
+  <em>La consulta de calificaciones devuelve HTTP 200. La reseña identifica al evaluador como SHIPPER y registra cinco puntos.</em>
+</p>
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+El 30 de noviembre se comprobó la publicación de los tres productos y se contrastaron los identificadores de despliegue de Vercel y Render con el recorrido de la sección 5.2.4.5.
+
+| Producto | Versión o resultado observado | Enlace |
+| --- | --- | --- |
+| Landing Page | GitHub Pages muestra los reproductores del producto y del equipo en «Conoce LoadMatch». El Anexo E conserva la captura. | [Landing pública](https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/) |
+| Web Application | Vercel muestra un despliegue de producción de `main` en estado `Ready`, commit `f577283`. | [Aplicación pública](https://loadmatch-frontend-application.vercel.app/) |
+| Web Services | Render muestra `Deploy succeeded · Live` para el commit `1252abd`. El contrato incluye los servicios del Sprint 4. | [Swagger público](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html) |
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/26-render-produccion.png" alt="Render muestra la versión activa del backend" width="790"><br>
+  <em>Render registra el despliegue manual de 1252abd el 30/11/2026 a las 20:33, hora de Lima. Duración del despliegue: 3 min 34 s.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/27-vercel-produccion.png" alt="Vercel muestra el despliegue de producción del frontend" width="790"><br>
+  <em>Vercel identifica la rama main, el commit f577283 y el dominio público de la aplicación.</em>
+</p>
+
+GitHub conserva las etiquetas del [backend v1.4.0](https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/releases/tag/v1.4.0) y del [frontend v0.2.0](https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/releases/tag/v0.2.0). Los registros de los proveedores corresponden a los parches posteriores a esas etiquetas.
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+
+El historial permite seguir una dependencia completa. Ismael implementó los incidentes y la campana. Harold incorporó las guardas de acceso del cliente. Christoper conectó los pagos con el estado del viaje y Jean incorporó la comprobación del pago en la calificación de la empresa. En documentos, Jira asignaba el aspecto a Marco y los PR 37 y 38 del backend registran commits de Mayel-dev. Estas dos fuentes permiten distinguir la responsabilidad planificada de la contribución que dejó registrada GitHub.
+
+![Pull request 26 del frontend con los cambios de la campana](../assets/images/sprint4/04-github-frontend-pr26-campana.jpg)
+
+*Revisión de la campana. El historial permite abrir por separado la implementación y sus pruebas.* <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/26>
+
+![Historial de integración del backend en develop](../assets/images/sprint4/06-github-backend-commits-develop.jpg)
+
+![Historial de integración del frontend en develop](../assets/images/sprint4/05-github-frontend-commits-develop.jpg)
+
+*Los dos historiales muestran qué cambios llegaron a cada producto. La marca temporal de un merge puede reunir varios commits anteriores.* <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/commits/develop/> · <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/commits/develop/>
+
+![GitHub Pulse del backend, semana del 22 al 29 de noviembre](../assets/images/sprint4/11-github-pulse-backend-22a29nov.jpg)
+
+![GitHub Pulse del frontend, semana del 22 al 29 de noviembre](../assets/images/sprint4/12-github-pulse-frontend-22a29nov.jpg)
+
+*GitHub Pulse muestra 16 PR fusionados en el backend y 13 en el frontend entre el 22 y el 29 de noviembre. La ventana semanal empieza cuatro días antes del sprint. Para verificar un cambio del Sprint 4 se puede seguir su PR y su fecha individual en 5.2.4.4. La colaboración específica del informe se documenta en Project Report Collaboration Insights.*
+
 ## 5.3. Validation Interviews
 
-Con el propósito de evaluar la experiencia de usuario de LoadMatch, el equipo Cargo Link Labs llevó a cabo sesiones de entrevistas de validación con representantes de los segmentos objetivo de la plataforma: Shippers (personas y empresas que requieren servicios de transporte de carga) y Carriers (transportistas que ofrecen estos servicios).
+Con el propósito de evaluar la experiencia de usuario de LoadMatch, el equipo CargoLink Labs llevó a cabo sesiones de entrevistas de validación con representantes de los segmentos objetivo de la plataforma: Shippers (personas y empresas que requieren servicios de transporte de carga) y Carriers (transportistas que ofrecen estos servicios).
 
 Las entrevistas tuvieron como finalidad conocer las primeras impresiones sobre el producto, evaluar la comprensión de las funcionalidades, identificar dificultades de navegación y recopilar sugerencias de mejora relacionadas con la usabilidad, la seguridad, la confianza y la gestión de operaciones logísticas.
 
@@ -1391,7 +1700,7 @@ Estos flujos constituyen el diseño de validación del segmento. Su ejecución e
 
 ### 5.3.2. Registro de Entrevistas
 
-A continuación, se presenta el registro de las cuatro entrevistas realizadas, organizado según el segmento objetivo correspondiente. Cada registro incluye los datos disponibles del participante, evidencia visual, enlace de grabación, tiempo de inicio, duración y resumen de los principales hallazgos.
+Se registraron cuatro entrevistas de validación: tres con usuarios del segmento de empresas y una con una transportista. Los resultados del segmento de transportistas describen la experiencia de la participante entrevistada. Cada registro incluye los datos disponibles del participante, evidencia visual, enlace de grabación, tiempo de inicio, duración y resumen de los principales hallazgos.
 
 #### Segmento 1: Shippers
 
@@ -1402,10 +1711,10 @@ A continuación, se presenta el registro de las cuatro entrevistas realizadas, o
 | Nombre              | Ronald                                                                                                                                                                                                                                                                                                                                                      |
 | Apellidos           | Cortez                                                                                                                                                                                                                                                                                                                                                      |
 | Edad                | 26 años                                                                                                                                                                                                                                                                                                                                                     |
-| Distrito            | Pendiente de confirmar                                                                                                                                                                                                                                                                                                                                      |
+| Distrito            | Sin dato registrado                                                                                                                                                                                                                                                                                                                                      |
 | Segmento objetivo   | Shippers                                                                                                                                                                                                                                                                                                                                                    |
 | Evidencia           | <img src="../assets/images/sprint3/validation/entrevista_ronald.png" alt="Evidencia de entrevista de validación de Ronald Cortez" width="600">                                                                                                                                                                                                              |
-| Enlace del video    | [Entrevista de Ronald Cortez](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQA6RafZoub6QoU_Xk0nyzvaAf8H7tHmj80k_ZUXtpzwg0c?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=DBcMuw) |
+| Enlace del video    | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQA6RafZoub6QoU_Xk0nyzvaAf8H7tHmj80k_ZUXtpzwg0c?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=DBcMuw> |
 | Timing donde inicia | 00:01                                                                                                                                                                                                                                                                                                                                                       |
 | Duración            | 12:32 min                                                                                                                                                                                                                                                                                                                                                   |
 
@@ -1426,10 +1735,10 @@ Como oportunidades de mejora, propuso incorporar una guía interactiva para usua
 | Nombre              | Víctor                                                                                                                                                                                                                                                                                                             |
 | Apellidos           | Miñope                                                                                                                                                                                                                                                                                                             |
 | Edad                | 26 años                                                                                                                                                                                                                                                                                                            |
-| Distrito            | Pendiente de confirmar                                                                                                                                                                                                                                                                                             |
+| Distrito            | Sin dato registrado                                                                                                                                                                                                                                                                                             |
 | Segmento objetivo   | Shippers                                                                                                                                                                                                                                                                                                           |
 | Evidencia           | <img src="../assets/images/sprint3/validation/entrevista_victor.png" alt="Evidencia de entrevista de validación de Víctor Miñope" width="600">                                                                                                                                                                     |
-| Enlace del video    | [Entrevista de Víctor Miñope](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDE2m_jYOlUTa72ZcIaFthRAaj_zb7DpDFhMMs7NJuur_0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvXNpbmVzcyIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=IQvh8v) |
+| Enlace del video    | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDE2m_jYOlUTa72ZcIaFthRAaj_zb7DpDFhMMs7NJuur_0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvXNpbmVzcyIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=IQvh8v> |
 | Timing donde inicia | 00:01                                                                                                                                                                                                                                                                                                              |
 | Duración            | 20:30 min                                                                                                                                                                                                                                                                                                          |
 
@@ -1443,17 +1752,17 @@ Entre sus recomendaciones, planteó diferenciar visualmente algunos botones, inc
 
 ---
 
-**Entrevista de Validación N.º 3 — Jeanette (identidad por confirmar)**
+**Entrevista de Validación N.º 3 — Participante del negocio de repostería**
 
 | Campo               | Información                                                                                                                                                                                                                                                                                                                                                          |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nombre              | Jeanette (por confirmar)                                                                                                                                                                                                                                                                                                                                             |
-| Apellidos           | Pendiente de confirmar                                                                                                                                                                                                                                                                                                                                               |
-| Edad                | Pendiente de confirmar                                                                                                                                                                                                                                                                                                                                               |
-| Distrito            | Breña (ubicación del negocio; residencia por confirmar)                                                                                                                                                                                                                                                                                                              |
+| Nombre              | Pilar, nombre usado en la grabación                                                                                                                                                                                                                                                                                                                                             |
+| Apellidos           | Sin dato registrado                                                                                                                                                                                                                                                                                                                                               |
+| Edad                | Sin dato registrado                                                                                                                                                                                                                                                                                                                                               |
+| Distrito            | Negocio en Breña. Distrito de residencia sin registrar                                                                                                                                                                                                                                                                                                              |
 | Segmento objetivo   | Shippers                                                                                                                                                                                                                                                                                                                                                             |
 | Evidencia           | <img src="../assets/images/sprint3/validation/entrevista_jeanette.png" alt="Evidencia de entrevista de validación del segmento Shippers" width="600">                                                                                                                                                                                                                |
-| Enlace del video    | [Entrevista de validación de Jeanette](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDoVyjVhOO6Rr3q3doOJRh8AT0PGcCfC2_MUgE4ed8wX4Y?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FiSSsQ) |
+| Enlace del video    | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDoVyjVhOO6Rr3q3doOJRh8AT0PGcCfC2_MUgE4ed8wX4Y?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FiSSsQ> |
 | Timing donde inicia | 00:02                                                                                                                                                                                                                                                                                                                                                                |
 | Duración            | 19:36 min                                                                                                                                                                                                                                                                                                                                                            |
 
@@ -1469,7 +1778,7 @@ También señaló la importancia de mostrar confirmaciones claras después de pu
 
 La sesión fue conducida mediante navegación del entrevistador, por lo que sus observaciones reflejan principalmente la evaluación de una demostración guiada y no la ejecución autónoma de todos los flujos.
 
-**Observación de identificación:** en la grabación el entrevistador se dirige a la participante como Pilar. Debe confirmarse si Jeanette es el nombre correcto antes de la entrega final.
+La ficha conserva el nombre con el que el entrevistador se dirige a la participante en la grabación.
 
 ---
 
@@ -1485,7 +1794,7 @@ La sesión fue conducida mediante navegación del entrevistador, por lo que sus 
 | Distrito            | Los Olivos                                                                                                                                                                                                                                                                                                                                                      |
 | Segmento objetivo   | Carriers                                                                                                                                                                                                                                                                                                                                                        |
 | Evidencia           | <img src="../assets/images/sprint3/validation/entrevista_carmen.png" alt="Evidencia de entrevista de validación de Carmen Rosa Rojas" width="600">                                                                                                                                                                                                              |
-| Enlace del video    | [Entrevista de Carmen Rosa Rojas](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQD_pJLqt-S4SL3uPx38c7xDAehr8WKa1HjhBhzkeqslM4k?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=2C4bcQ) |
+| Enlace del video    | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQD_pJLqt-S4SL3uPx38c7xDAehr8WKa1HjhBhzkeqslM4k?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=2C4bcQ> |
 | Timing donde inicia | 00:00                                                                                                                                                                                                                                                                                                                                                           |
 | Duración            | 16:01 min                                                                                                                                                                                                                                                                                                                                                       |
 
@@ -1501,327 +1810,537 @@ La confianza fue uno de los principales factores identificados. Carmen señaló 
 
 La participante mostró interés en utilizar LoadMatch, aunque consideró necesario probar previamente una operación completa y conocer las condiciones del servicio. Como primera experiencia, preferiría realizar un viaje corto antes de incorporar la plataforma de manera habitual a su trabajo.
 
-**Observación:** este resumen se basa en la síntesis proporcionada para la entrevista. La puntuación de disposición de uso de 4/5 aparece como propuesta del guion y debe confirmarse en la grabación antes de registrarse como respuesta efectiva.
+**Observación:** este resumen se basa en la síntesis proporcionada para la entrevista. El guion proponía 4/5. La síntesis registra la valoración de Carmen en sus propios términos y excluye ese puntaje del análisis.
 
 ---
 
 ### 5.3.3. Evaluaciones según heurísticas
 
-Con el propósito de analizar la experiencia de usuario de LoadMatch, el equipo Cargo Link Labs realizó una evaluación de los principales hallazgos obtenidos durante las entrevistas de validación. Esta evaluación tomó como referencia los principios de **Usability, Information Architecture e Inclusive Design**, de acuerdo con el formato establecido en el Anexo D del enunciado del Trabajo Final.
+La evaluación del 28 de noviembre de 2026 examinó la Landing Page de GitHub Pages y la Web Application siguiendo el Anexo D del enunciado. El equipo usó también una ejecución con datos de muestra. Los problemas 2, 5 y 10 se comprobaron en la versión pública de Vercel. Al contrastar las referencias el 29/11, `7ead7d8` correspondía a `develop` del frontend y `9756bac` a `main`. Las dieciséis fichas conservan las observaciones de aquella evaluación. Para dar una mejora por validada con usuarios se necesita volver a observar la tarea en la nueva versión.
 
-Se analizaron las observaciones de los participantes de los segmentos **Shippers** y **Carriers**, prestando especial atención a la claridad de los formularios, la organización de la información, la visibilidad de los estados de las operaciones, la confianza y las condiciones de uso de la plataforma.
+Los problemas se identificaron a partir de dos fuentes: lo que los participantes manifestaron durante las entrevistas de validación registradas en la sección 5.3.2 y la inspección del equipo al recorrer las mismas tareas de los flujos definidos en la sección 5.3.1. Cada problema indica el producto y la pantalla donde ocurre, lo que observa el usuario y, cuando corresponde, la entrevista que lo respalda. Las capturas se tomaron con la interfaz en español; el recuadro rojo señala el elemento observado.
 
-Los problemas identificados fueron clasificados según su impacto potencial sobre la experiencia de usuario. Las severidades representan una valoración preliminar del equipo basada en los testimonios y deben contrastarse con la revisión de la interfaz.
+| Campo | Detalle |
+| :--- | :--- |
+| **CARRERA** | Ingeniería de Software |
+| **CURSO** | Desarrollo de Aplicaciones Open Source (1ASI0729) |
+| **SECCIÓN** | 7729 |
+| **PROFESOR** | Mori Paiva, Hugo Allan |
+| **AUDITOR** | CargoLink Labs |
+| **CLIENTE(S)** | Ronald Cortez, Víctor Miñope, participante del negocio de repostería y Carmen Rosa Rojas |
+| **SITE O APP A EVALUAR** | LoadMatch: Landing Page (<https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/>) y Frontend Web Application (<https://loadmatch-frontend-application.vercel.app/>) |
 
-#### Datos generales de la evaluación
+<p align="center">
+  <em>Tabla: Datos generales de la evaluación</em>
+</p>
 
-| Campo                   | Descripción                                                                              |
-| ----------------------- | ---------------------------------------------------------------------------------------- |
-| Producto evaluado       | LoadMatch                                                                                |
-| Startup                 | Cargo Link Labs                                                                          |
-| Curso                   | Desarrollo de Aplicaciones Open Source                                                   |
-| Periodo académico       | 2026-2                                                                                   |
-| Equipo evaluador        | Cargo Link Labs                                                                          |
-| Segmentos evaluados     | Shippers y Carriers                                                                      |
-| Técnica empleada        | Análisis heurístico de los hallazgos de entrevistas de validación                        |
-| Participantes           | Ronald Cortez, Víctor Miñope, participante del negocio de repostería y Carmen Rosa Rojas |
-| Cantidad de entrevistas | 4                                                                                        |
+**Tareas a evaluar.** El alcance de esta evaluación incluye la revisión de las siguientes tareas:
 
-#### Tareas y escenarios considerados
+1. Comprender la propuesta de valor de LoadMatch en la Landing Page según el segmento (empresas o transportistas).
+2. Encontrar desde la Landing Page el acceso a la Web Application y crear una cuenta o iniciar sesión.
+3. Como empresa, iniciar sesión, revisar el dashboard y cambiar el idioma.
+4. Como empresa, publicar una solicitud de carga y consultarla en *Mis Cargas* y en su detalle.
+5. Como empresa, revisar el seguimiento de una carga y confirmar su recepción.
+6. Como transportista, buscar fletes disponibles, aplicar filtros, revisar el detalle de un flete y aceptarlo.
+7. Como transportista, consultar sus viajes y el estado de validación de sus documentos.
+8. Usar la Web Application desde una pantalla móvil.
 
-La evaluación tomó como referencia los siguientes escenarios de interacción con LoadMatch.
+**Tareas no incluidas.** No están incluidas en esta versión de la evaluación las siguientes tareas, porque aún no forman parte del producto o dependen de integraciones no disponibles:
 
-| N.º | Tarea o escenario                                               | Segmento | Aspecto evaluado                                   |
-| --- | --------------------------------------------------------------- | -------- | -------------------------------------------------- |
-| 1   | Iniciar sesión y explorar el dashboard                          | Shippers | Comprensión y navegación                           |
-| 2   | Consultar el historial y los detalles de las cargas             | Shippers | Arquitectura de información                        |
-| 3   | Completar y publicar una solicitud de transporte                | Shippers | Usabilidad de formularios                          |
-| 4   | Revisar la confirmación y el estado de una solicitud            | Shippers | Visibilidad del estado del sistema                 |
-| 5   | Consultar información del transportista y seguimiento del envío | Shippers | Información para tomar decisiones                  |
-| 6   | Utilizar la plataforma desde una pantalla móvil                 | Shippers | Diseño adaptable y accesibilidad                   |
-| 7   | Consultar oportunidades de carga y condiciones de contratación  | Carriers | Claridad de la información y facilidad de búsqueda |
+1. Recuperación de contraseña (US30).
+2. Pago real del servicio mediante PayPal o tarjeta.
+3. Validación automática de documentos con el MTC.
+4. Registro de incidencias y notificaciones, que solo operan con viajes creados en los Web Services.
+5. Gestión de vehículos del transportista desde la Web Application.
 
-Las primeras seis tareas fueron abordadas en las entrevistas del segmento Shippers mediante interacción directa o demostraciones guiadas. El último escenario fue considerado a partir de las necesidades descritas por Carmen Rosa Rojas, sin asumir que completó todas las tareas de forma autónoma.
+**Escala de severidad.** Los problemas se puntúan con la siguiente escala:
 
-#### Escala de severidad
+| Nivel | Descripción |
+| :---: | :--- |
+| 1 | Problema superficial: puede ser fácilmente superado por el usuario u ocurre con muy poca frecuencia. No necesita ser arreglado a no ser que exista disponibilidad de tiempo. |
+| 2 | Problema menor: puede ocurrir con mayor frecuencia o es un poco más difícil de superar para el usuario. Se le debe asignar una prioridad baja de cara al siguiente release. |
+| 3 | Problema mayor: ocurre frecuentemente o los usuarios no son capaces de resolverlo. Es importante corregirlo y se le debe asignar una prioridad alta. |
+| 4 | Problema muy grave: impide al usuario continuar con el uso de la herramienta. Es imperativo corregirlo antes del lanzamiento. |
 
-Para clasificar los problemas se utilizó la escala de severidad de cuatro niveles indicada en el Anexo D.
+<p align="center">
+  <em>Tabla: Escala de severidad</em>
+</p>
 
-| Severidad | Nivel                | Descripción                                                                                      |
-| --------- | -------------------- | ------------------------------------------------------------------------------------------------ |
-| 1         | Problema superficial | Inconveniente de bajo impacto que puede ser superado fácilmente.                                 |
-| 2         | Problema menor       | Dificultad que afecta parcialmente la experiencia y cuya corrección no resulta urgente.          |
-| 3         | Problema mayor       | Dificultad importante que puede comprometer tareas relevantes o generar confusión significativa. |
-| 4         | Problema muy grave   | Inconveniente crítico que impide continuar con una tarea esencial.                               |
 
-#### Tabla resumen de problemas identificados
+**Tabla resumen.** Cada fila describe qué observa el usuario y en qué pantalla.
 
-| N.º | Problema identificado                                                                         | Principio evaluado                                                          | Severidad |
-| --- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------- |
-| 1   | Clasificación insuficiente para comunicar las condiciones de transporte de mercancía delicada | Usability — Correspondencia entre el sistema y el mundo real                | 3         |
-| 2   | Información de seguimiento insuficiente para visualizar el recorrido de una carga             | Information Architecture — Visibilidad y claridad de la información         | 2         |
-| 3   | Ausencia de orientación inicial y acceso poco evidente a canales de ayuda                     | Usability — Ayuda y documentación                                           | 2         |
-| 4   | Falta de mecanismos evidentes para conservar formularios ante interrupciones de conexión      | Usability — Prevención de errores y recuperación                            | 3         |
-| 5   | Necesidad de ampliar la información de verificación y confianza entre Shippers y Carriers     | Information Architecture — Información relevante para la toma de decisiones | 3         |
-| 6   | Presencia de etiquetas en inglés durante flujos utilizados por usuarios hispanohablantes      | Inclusive Design — Claridad y comprensión del lenguaje                      | 2         |
+| # | Producto | Problema | Sev. | Heurística o principio violado |
+| :---: | :--- | :--- | :---: | :--- |
+| 1 | Landing Page y Web App | No existe un camino visible para crear una cuenta: los botones de la Landing Page llevan a la pantalla de perfiles de demostración y la pantalla de inicio de sesión no enlaza con el registro de empresa ni de transportista. | 4 | Information Architecture: Is it findable? |
+| 2 | Web App | En el detalle de un flete, el botón “Aceptar viaje · S/ 1,500.00” aparece deshabilitado y no explica por qué; el transportista no puede tomar ninguna carga. | 4 | Information Architecture: Is it usable? |
+| 3 | Web App | En el seguimiento de una carga entregada, el mensaje pide “Confirma la recepción para cerrar el servicio”, pero el botón “Confirmar recepción” está deshabilitado; las pantallas de pago y calificación no tienen acceso desde la interfaz. | 3 | Usability: Visibilidad del estado del sistema |
+| 4 | Web App | Los mensajes de error se dirigen al equipo de desarrollo (“Verifica que la API simulada esté en ejecución (npm run api)”) y, en *Mis Cargas*, el error aparece junto al mensaje “Aún no has publicado solicitudes de carga”. | 3 | Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores |
+| 5 | Web App | La pantalla de inicio muestra empresas y transportistas de demostración con su RUC y permite que un usuario que ya inició sesión entre como otra empresa; “Cambiar perfil” lleva a la pantalla de inicio de sesión sin cerrar la sesión. | 3 | Information Architecture: Is it credible? |
+| 6 | Web App | El formulario de publicación solo tiene un campo libre “Tipo de carga”; no permite indicar carga frágil o alimentos ni instrucciones de manipulación. | 3 | Usability: Coincidencia entre el sistema y el mundo real |
+| 7 | Web App | Si la página se recarga o se pierde la conexión, el formulario de publicación se vacía; no se guarda un borrador. | 3 | Usability: Prevención de errores |
+| 8 | Web App | El transportista solo ve el nombre y la calificación de la empresa antes de aceptar; no ve su RUC, si está verificada ni las condiciones de pago. La empresa tampoco ve si los documentos del transportista asignado están validados. | 3 | Information Architecture: Is it credible? |
+| 9 | Web App | En *Mis documentos*, la indicación “Qué hacer: sube el documento renovado” aparece junto a un botón “Subir archivo” deshabilitado. | 3 | Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores |
+| 10 | Web App y Landing Page | La Web Application siempre se abre en inglés y vuelve al inglés al recargar la página, aunque el usuario haya elegido español; la Landing Page también se abre en inglés. | 2 | Inclusive Design: Considera la situación |
+| 11 | Web App | Con la interfaz en español, los tipos de vehículo y de carga se muestran en inglés (“Van”, “Light truck”, “Medium truck”, “Pharmaceutical supplies”). | 2 | Usability: Consistencia y estándares |
+| 12 | Web App | El seguimiento muestra solo una línea de tiempo de estados; no hay mapa, ubicación de la unidad ni hora estimada de llegada. | 2 | Usability: Visibilidad del estado del sistema |
+| 13 | Web App y Landing Page | La Web Application no ofrece ayuda, guía inicial ni canal de soporte; en la Landing Page el formulario de contacto es de demostración y los datos de contacto se declaran ilustrativos. | 2 | Usability: Ayuda y documentación |
+| 14 | Web App | En pantallas móviles, “Cambiar perfil”, “Cerrar sesión” y “Acerca de” se muestran como íconos contiguos sin texto. | 2 | Usability: Reconocer antes que recordar |
+| 15 | Landing Page | La página promete funciones que la Web Application no ofrece: comparar transportistas, trazabilidad en tiempo real, foto del conductor, historial de incidencias y reseñas verificadas. | 2 | Information Architecture: Is it credible? |
+| 16 | Landing Page | La sección “Conoce LoadMatch” muestra “Video disponible próximamente” en lugar de los videos About-the-Product y About-the-Team. | 1 | Information Architecture: Is it usable? |
 
-Las severidades se asignaron considerando la importancia de cada problema para los procesos logísticos. No se identificó evidencia suficiente para clasificar alguno de los hallazgos como problema crítico de nivel 4.
+<p align="center">
+  <em>Tabla: Resumen de problemas identificados en la evaluación heurística</em>
+</p>
 
----
 
-#### Problema N.º 1: Clasificación insuficiente para mercancía delicada
-
-**Principio evaluado:** Usability — Correspondencia entre el sistema y el mundo real.
-
-**Severidad:** 3 — Problema mayor.
-
-**Descripción del problema:**
-
-Durante la tercera entrevista del segmento Shippers, la participante dedicada a la repostería explicó que necesita transportar tortas y productos que requieren condiciones especiales de manipulación.
-
-Al revisar el formulario de publicación de cargas, manifestó que las categorías generales no expresaban adecuadamente las particularidades de su mercancía. Por ejemplo, necesitaba indicar que determinados productos son frágiles, no deben apilarse y deben mantenerse en posición horizontal durante el transporte.
-
-Esta limitación podría generar que un transportista acepte una solicitud sin conocer todas las condiciones necesarias para preservar la mercancía.
-
-**Evidencia de validación:**
-
-En la grabación de la tercera entrevista, aproximadamente entre los minutos **06:30 y 08:42**, la participante propone incluir categorías como carga frágil y alimentos delicados, junto con instrucciones específicas de manipulación.
-
-**Recomendación:**
-
-Ampliar las opciones del formulario de publicación de cargas para incorporar categorías específicas, como "Carga frágil" y "Alimentos". Asimismo, incluir un campo de instrucciones especiales que permita comunicar las restricciones de manipulación y transporte.
-
-**Resultado esperado:**
-
-Reducir la ambigüedad en las solicitudes y permitir que los transportistas evalúen si cuentan con las condiciones necesarias para trasladar la mercancía de forma adecuada.
+**Descripción de problemas.**
 
 ---
 
-#### Problema N.º 2: Información limitada sobre el recorrido de las cargas
+#### PROBLEMA #1: No existe un camino visible para crear una cuenta
 
-**Principio evaluado:** Information Architecture — Visibilidad y claridad de la información.
+**Severidad:** 4
 
-**Severidad:** 2 — Problema menor.
+**Heurística violada:** Information Architecture: Is it findable?
 
-**Descripción del problema:**
+**Producto y pantalla:** Landing Page (encabezado, sección principal y cierre) y Web Application (pantalla de inicio de sesión).
 
-Los participantes Ronald Cortez y Víctor Miñope valoraron positivamente los estados y detalles de las operaciones presentados por LoadMatch. Sin embargo, ambos expresaron interés en conocer con mayor precisión el recorrido de sus mercancías.
+**Problema:** los ocho botones de acción de la Landing Page (“Iniciar sesión”, “Necesito transportar carga” y “Soy transportista”) llevan a `/home`, que es la selección de perfiles de demostración. En la Web Application, la pantalla de inicio de sesión solo muestra el correo, la contraseña y el botón “Iniciar sesión”. Las vistas de registro de empresa y de transportista existen (`/register/shipper` y `/register/carrier`), pero ninguna pantalla enlaza con ellas, por lo que una empresa o un transportista que llega desde la Landing Page no puede crear su cuenta. En las entrevistas, los participantes usaron cuentas preparadas por el equipo, por lo que no llegaron a enfrentar este paso.
 
-Ronald destacó que sería útil visualizar una ruta interactiva, mientras que Víctor manifestó que conocer la ubicación y el tiempo estimado de llegada le proporcionaría mayor tranquilidad durante el traslado.
 
-Aunque la plataforma ofrece información sobre los estados de los envíos, la incorporación de una representación geográfica permitiría complementar la información disponible.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p03_landing.png" alt="Botones de acción de la Landing Page señalados" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p03_signin.png" alt="Pantalla de inicio de sesión sin enlace de registro" width="800">
+  <p>
+    <strong>Recomendación:</strong> dirigir “Iniciar sesión” a <code>/sign-in</code>, “Necesito transportar carga” a <code>/register/shipper</code> y “Soy transportista” a <code>/register/carrier</code>, y agregar en la pantalla de inicio de sesión los enlaces “Registrar mi empresa” y “Registrarme como transportista”.
+  </p>
+</div>
 
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **10:55–11:13**: recomienda representar la ruta mediante un mapa interactivo.
-- Víctor Miñope, aproximadamente **18:52–19:14**: solicita información sobre la ubicación de la carga y su tiempo estimado de llegada.
-
-**Recomendación:**
-
-Evaluar la incorporación de un mapa interactivo que permita representar el recorrido de las cargas y, cuando los datos estén disponibles, mostrar su ubicación y tiempo estimado de llegada.
-
-**Resultado esperado:**
-
-Mejorar la comprensión del progreso de las operaciones y facilitar que los Shippers consulten la información de sus envíos desde una única interfaz.
 
 ---
 
-#### Problema N.º 3: Orientación inicial y canales de ayuda poco evidentes
+#### PROBLEMA #2: El transportista no puede aceptar un flete
 
-**Principio evaluado:** Usability — Ayuda y documentación.
+**Severidad:** 4
 
-**Severidad:** 2 — Problema menor.
+**Heurística violada:** Information Architecture: Is it usable?
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, detalle de un flete disponible (rol transportista).
 
-Durante la primera entrevista, Ronald Cortez consideró que la interfaz de LoadMatch era intuitiva y que las principales opciones resultaban fáciles de identificar. No obstante, recomendó incorporar un recorrido introductorio que explique las funciones disponibles.
+**Problema:** el detalle del flete presenta el botón principal “Aceptar viaje · S/ 1,500.00”, pero está deshabilitado y no hay ningún texto que explique el motivo ni qué debe hacer el transportista. Aceptar una carga es la tarea central del segmento Carriers (flujo 5 de la sección 5.3.1); Carmen Rosa Rojas (entrevista 4) indicó que esperaría recibir una confirmación clara al aceptar un servicio. En la versión publicada en Vercel, el detalle del flete ni siquiera muestra el botón.
 
-También mencionó que no identificó un apartado de contacto o soporte mediante el cual pudiera solicitar asistencia ante dificultades durante una operación.
-
-Estas observaciones muestran una oportunidad para mejorar el acompañamiento de nuevos usuarios y hacer más accesibles los canales de atención.
-
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **03:21–03:49**: propone un recorrido de primeros pasos con ventanas informativas.
-- Ronald Cortez, aproximadamente **11:23–11:36**: indica que no encontró una sección de contacto o ayuda al cliente.
-
-**Recomendación:**
-
-Implementar una guía introductoria opcional para los usuarios nuevos, que explique las funciones principales del dashboard, la publicación de cargas y la consulta de operaciones.
-
-Además, incorporar un acceso visible a soporte o ayuda, con información sobre los canales de comunicación disponibles.
-
-**Resultado esperado:**
-
-Facilitar la adaptación de nuevos usuarios y reducir las dificultades para encontrar asistencia cuando se presente una consulta o un inconveniente.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p01_accept.png" alt="Botón Aceptar viaje deshabilitado" width="800">
+  <p>
+    <strong>Recomendación:</strong> habilitar la aceptación conectando el botón con el endpoint <code>POST /api/v1/trips</code> y, cuando el transportista no pueda aceptar (por ejemplo, por un documento vencido o un vehículo incompatible), mostrar el motivo junto al botón.
+  </p>
+</div>
 
 ---
 
-#### Problema N.º 4: Recuperación de datos ante interrupciones de conexión
+#### PROBLEMA #3: La empresa no puede cerrar el servicio
 
-**Principio evaluado:** Usability — Prevención de errores y recuperación.
+**Severidad:** 3
 
-**Severidad:** 3 — Problema mayor.
+**Heurística violada:** Usability: Visibilidad del estado del sistema
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, seguimiento de una carga entregada (rol empresa).
 
-Durante las entrevistas del segmento Shippers, los participantes manifestaron su preocupación por la posibilidad de perder la información ingresada en el formulario de publicación de cargas si se interrumpe la conexión a internet.
+**Problema:** cuando el transportista reporta la entrega, el seguimiento muestra “El transportista reportó la entrega. Confirma la recepción para cerrar el servicio”, pero el botón “Confirmar recepción” está deshabilitado. La carga queda en estado *Entregado* y el paso *Completado* permanece pendiente. Las pantallas de pago (`/shipper/payments/:tripId`) y de calificación existen, pero ningún enlace lleva a ellas; además, el pago pide escribir a mano el monto y un “Token de orden de pago”, un dato que el usuario no conoce.
 
-Ronald y Víctor señalaron que esperan recuperar los datos cuando vuelva la conexión. La participante dedicada a la repostería también consideró importante conservar los formularios y mostrar mensajes comprensibles ante errores de comunicación.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p02_confirm.png" alt="Mensaje de entrega con botón Confirmar recepción deshabilitado" width="800">
+  <p>
+    <strong>Recomendación:</strong> habilitar la confirmación con el endpoint <code>POST /api/v1/trips/{tripId}/delivery-confirmation</code> y, tras confirmar, llevar al pago con el monto precargado y luego a la calificación del transportista. El token de PayPal debe obtenerse del flujo de la pasarela, no pedirse al usuario.
+  </p>
+</div>
 
-La falta de mecanismos de recuperación, en caso de confirmarse mediante pruebas técnicas, podría obligar a los usuarios a repetir el ingreso de información y generar frustración durante el registro de solicitudes.
-
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **08:08–08:32**: recomienda conservar la información como borrador.
-- Víctor Miñope, aproximadamente **15:08–15:32**: espera recuperar los datos ingresados tras una interrupción.
-- Tercera entrevista Shippers, aproximadamente **18:32–19:02**: propone guardar borradores automáticamente.
-
-**Recomendación:**
-
-Implementar un mecanismo de guardado temporal o recuperación de borradores durante el registro de solicitudes.
-
-Cuando ocurra una interrupción, mostrar un mensaje claro sobre el estado de la conexión y ofrecer la posibilidad de reintentar la operación sin perder la información disponible.
-
-**Resultado esperado:**
-
-Disminuir la pérdida de datos, evitar tareas repetitivas y mejorar la continuidad de las operaciones ante problemas de conectividad.
-
-**Nota de validación:** las entrevistas muestran una necesidad de recuperación de datos; no documentan una prueba técnica en la que se haya comprobado que LoadMatch pierde información.
 
 ---
 
-#### Problema N.º 5: Información de verificación y confianza entre usuarios
+#### PROBLEMA #4: Los mensajes de error no están escritos para el usuario
 
-**Principio evaluado:** Information Architecture — Información relevante para la toma de decisiones.
+**Severidad:** 3
 
-**Severidad:** 3 — Problema mayor.
+**Heurística violada:** Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, inicio de sesión y *Mis Cargas*.
 
-Los participantes de ambos segmentos consideraron que la confianza es un factor determinante para contratar servicios de transporte mediante una plataforma digital.
+**Problema:** cuando los servicios no responden (por ejemplo, mientras el plan gratuito de Render reactiva la API), el inicio de sesión muestra “La plataforma LoadMatch no está disponible. Verifica que el backend esté en ejecución e inténtalo de nuevo” y las listas muestran “Verifica que la API simulada esté en ejecución (npm run api)”. Son instrucciones para el equipo de desarrollo, no para una empresa o un transportista. En *Mis Cargas*, además, el error aparece junto a “0 solicitudes” y al mensaje “Aún no has publicado solicitudes de carga”, por lo que el usuario puede creer que perdió sus publicaciones. Víctor Miñope (entrevista 2) y la participante de repostería (entrevista 3) pidieron mensajes de error comprensibles.
 
-Ronald Cortez señaló que sería importante disponer de indicadores que permitan reconocer a transportistas verificados y consultar sus calificaciones. Víctor Miñope mostró interés en acceder al historial y los antecedentes de los conductores.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p05_list_error.png" alt="Mis Cargas con mensaje técnico y estado vacío a la vez" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p05_signin_error.png" alt="Mensaje técnico al iniciar sesión" width="800">
+  <p>
+    <strong>Recomendación:</strong> reemplazar los textos por mensajes en lenguaje sencillo, por ejemplo “No pudimos conectarnos con LoadMatch. Tus datos están guardados; vuelve a intentarlo en unos segundos”, ofrecer un botón “Reintentar” y ocultar el estado vacío y los contadores en cero mientras exista un error de carga.
+  </p>
+</div>
 
-Por su parte, Carmen Rosa Rojas explicó que necesita comprobar que las empresas contratantes son confiables, conocer las condiciones de pago y disponer de mecanismos de atención ante posibles incumplimientos.
-
-Estas observaciones indican que la información de reputación y verificación debe ser clara, accesible y suficiente para respaldar la toma de decisiones.
-
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **09:24–09:59**: solicita indicadores de verificación y calificación de transportistas.
-- Víctor Miñope, aproximadamente **17:01–17:45**: recomienda ampliar la información disponible en los perfiles de conductores.
-- Carmen Rosa Rojas: destaca la verificación de empresas, la transparencia de las condiciones comerciales y el soporte ante conflictos.
-
-**Recomendación:**
-
-Fortalecer la presentación de la información de verificación de los usuarios, distinguiendo claramente los datos comprobados de los proporcionados por cada participante.
-
-Facilitar el acceso al historial de servicios, calificaciones y condiciones comerciales relevantes. Asimismo, presentar de forma comprensible las políticas de privacidad y los canales de soporte disponibles.
-
-**Resultado esperado:**
-
-Incrementar la transparencia de las operaciones y ayudar a Shippers y Carriers a evaluar mejor las condiciones y riesgos antes de concretar un servicio.
 
 ---
 
-#### Problema N.º 6: Consistencia del idioma en la interfaz
+#### PROBLEMA #5: La pantalla de perfiles de demostración permite entrar como otra empresa
 
-**Principio evaluado:** Inclusive Design — Claridad y comprensión del lenguaje.
+**Severidad:** 3
 
-**Severidad:** 2 — Problema menor.
+**Heurística violada:** Information Architecture: Is it credible?
 
-**Descripción del problema:**
+**Producto y pantalla:** Web Application, pantalla de inicio (`/home`) y botón “Cambiar perfil”.
 
-Durante algunas sesiones se observaron etiquetas de navegación y acciones en inglés, como "My Loads", "View Details" y "Publish Load", utilizadas por participantes hispanohablantes.
+**Problema:** la pantalla de inicio, heredada del Sprint 2, sigue disponible y lista cuatro empresas con su RUC y tres transportistas. En la prueba, con la sesión iniciada como *Distribuidora Andina S.A.C.*, bastó con pulsar *Ferretería Industrial Sur E.I.R.L.* para ver su dashboard y sus cargas. Además, “Cambiar perfil” lleva a la pantalla de inicio de sesión sin cerrar la sesión. Para usuarios que, como Carmen Rosa Rojas (entrevista 4) y la participante de repostería (entrevista 3), condicionan su confianza a la protección de sus datos comerciales, ver datos de otras empresas resta credibilidad a la plataforma.
 
-En la tercera entrevista del segmento Shippers, el entrevistador también mostró un cambio del idioma de la interfaz al español durante la demostración.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p04_home.png" alt="Pantalla de inicio con empresas de demostración y su RUC" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p04_impersonate.png" alt="Dashboard de otra empresa abierto desde la pantalla de inicio" width="800">
+  <p>
+    <strong>Recomendación:</strong> retirar la selección de perfiles de la versión publicada, redirigir <code>/home</code> al dashboard del rol de la sesión y validar que el perfil activo pertenezca al usuario autenticado. Quitar “Cambiar perfil” mientras cada cuenta tenga un único perfil.
+  </p>
+</div>
 
-Aunque los participantes lograron comprender los flujos presentados, la presencia de etiquetas en inglés puede representar una barrera para usuarios que no dominan ese idioma, especialmente en procesos que requieren interpretar información operativa.
-
-**Evidencia de validación:**
-
-- Ronald Cortez, aproximadamente **03:49–04:26**: navegación mediante etiquetas como "View Details" y "Publish Load".
-- Víctor Miñope, aproximadamente **04:55–06:18**: navegación mediante "My Loads", "View Details" y "Publish Load".
-- Tercera entrevista Shippers, aproximadamente **14:31–14:44**: cambio del idioma de la interfaz al español.
-
-<!-- Pendiente: captura de la interfaz con las etiquetas mencionadas. -->
-
-**Recomendación:**
-
-Verificar la consistencia de las traducciones y ofrecer una experiencia completamente comprensible en español.
-
-También se recomienda conservar la preferencia de idioma del usuario y utilizar etiquetas claras en las acciones principales.
-
-**Resultado esperado:**
-
-Favorecer una experiencia más inclusiva para usuarios hispanohablantes y reducir las dificultades derivadas de la interpretación de términos en otro idioma.
 
 ---
 
-#### Resultados generales de la evaluación
+#### PROBLEMA #6: El formulario no permite describir mercancía delicada
 
-La evaluación de los hallazgos permitió identificar seis oportunidades de mejora relacionadas con la experiencia de usuario de LoadMatch.
+**Severidad:** 3
 
-De acuerdo con las severidades propuestas, tres hallazgos corresponden a problemas mayores y tres a problemas menores.
+**Heurística violada:** Usability: Coincidencia entre el sistema y el mundo real
 
-| Severidad       | Cantidad de hallazgos |
-| --------------- | --------------------: |
-| 1 — Superficial |                     0 |
-| 2 — Menor       |                     3 |
-| 3 — Mayor       |                     3 |
-| 4 — Muy grave   |                     0 |
-| **Total**       |                 **6** |
+**Producto y pantalla:** Web Application, *Publicar Carga*, sección “Carga y vehículo”.
 
-Las oportunidades de mayor prioridad están relacionadas con la comunicación de condiciones especiales de transporte, la recuperación de información ante interrupciones y la transparencia de los datos necesarios para contratar servicios de carga.
+**Problema:** la sección pide tipo de vehículo, un campo libre “Tipo de carga”, peso y dimensiones. No existen categorías como carga frágil o alimentos ni un campo para instrucciones de manipulación. La participante de repostería (entrevista 3, aproximadamente 06:30–08:42) explicó que necesita indicar que sus tortas no deben apilarse y deben mantenerse en posición horizontal; con el formulario actual, el transportista puede aceptar la carga sin conocer esas condiciones.
 
-Asimismo, se identificaron oportunidades de mejora en la visualización del seguimiento, la orientación inicial y la consistencia del idioma de la interfaz.
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p06_cargo.png" alt="Campo libre Tipo de carga en el formulario de publicación" width="800">
+  <p>
+    <strong>Recomendación:</strong> reemplazar el campo libre por una lista de categorías (general, frágil, alimentos, refrigerada, peligrosa) con opciones de manipulación (“No apilar”, “Mantener horizontal”) y un campo de instrucciones especiales que se muestre en el detalle del flete.
+  </p>
+</div>
 
-#### Conclusiones y recomendaciones
 
-Las entrevistas de validación muestran que LoadMatch cuenta con elementos valorados positivamente por los participantes, como la organización de la interfaz, la facilidad para localizar las principales funcionalidades, el proceso de publicación de cargas y la adaptación a pantallas móviles.
 
-Ronald Cortez y Víctor Miñope pudieron completar las actividades de publicación de cargas durante sus respectivas sesiones y expresaron una disposición favorable hacia el uso de la plataforma.
+---
 
-Sin embargo, también se identificaron necesidades que deben considerarse durante futuras iteraciones del producto:
+#### PROBLEMA #7: Los datos del formulario se pierden al recargar
 
-1. Mejorar la descripción de mercancías y condiciones especiales de transporte.
-2. Fortalecer la información de seguimiento disponible para los Shippers.
-3. Facilitar el acceso a orientación y canales de soporte.
-4. Evaluar mecanismos de recuperación de datos ante problemas de conectividad.
-5. Ampliar la información de verificación y confianza entre usuarios.
-6. Mantener una experiencia consistente y accesible en español.
+**Severidad:** 3
 
-En conjunto, estos resultados proporcionan información útil para la planificación de mejoras del producto. Los hallazgos deberán complementarse con capturas de pantalla de las interfaces evaluadas y pruebas específicas cuando corresponda, especialmente en aquellos casos en que los participantes expresaron necesidades sin comprobar directamente un fallo funcional.
+**Heurística violada:** Usability: Prevención de errores
+
+**Producto y pantalla:** Web Application, *Publicar Carga*.
+
+**Problema:** en la prueba se completaron las direcciones, el tipo de carga y el peso, y se recargó la página: el formulario volvió a quedar vacío, sin aviso previo ni opción de recuperar lo ingresado. Ocurre lo mismo si el navegador se cierra o la conexión se interrumpe antes de publicar. Ronald Cortez (entrevista 1, 08:08–08:32), Víctor Miñope (entrevista 2, 15:08–15:32) y la participante de repostería (entrevista 3, 18:32–19:02) pidieron conservar la información como borrador, y Carmen Rosa Rojas (entrevista 4) mencionó lo mismo para el uso desde su teléfono.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p07_combo.png" alt="Formulario completado antes de recargar y vacío después" width="800">
+  <p>
+    <strong>Recomendación:</strong> guardar automáticamente el borrador en el navegador mientras se completa el formulario, ofrecer “Recuperar borrador” al volver y advertir antes de salir de la página con cambios sin publicar.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #8: Falta información para confiar en la otra parte
+
+**Severidad:** 3
+
+**Heurística violada:** Information Architecture: Is it credible?
+
+**Producto y pantalla:** Web Application, detalle de un flete (rol transportista) y detalle de una solicitud (rol empresa).
+
+**Problema:** antes de aceptar, el transportista solo ve el nombre de la empresa, su calificación y el aviso “Los datos de contacto de la empresa se comparten cuando aceptas el viaje”. No ve el RUC, si la empresa fue verificada, la forma o el plazo de pago, la comisión ni los peajes o tiempos de espera. A su vez, la empresa conoce al transportista solo cuando ya fue asignado, y ve su nombre, teléfono y placa, pero no si su licencia y SOAT están validados. Ronald Cortez (entrevista 1, 09:24–09:59) y Víctor Miñope (entrevista 2, 17:01–17:45) pidieron transportistas verificados con historial; Carmen Rosa Rojas (entrevista 4) indicó que necesita comprobar a la empresa y conocer las comisiones y condiciones de pago antes de aceptar.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p08_trust.png" alt="Datos de la empresa visibles para el transportista antes de aceptar" width="800">
+  <p>
+    <strong>Recomendación:</strong> mostrar en el detalle del flete el RUC, una insignia “Empresa verificada”, la forma y el plazo de pago, la comisión y el monto neto que recibirá el transportista. En el detalle de la solicitud, indicar con una insignia que los documentos del transportista asignado están vigentes.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #9: Se pide subir un documento con el botón deshabilitado
+
+**Severidad:** 3
+
+**Heurística violada:** Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores
+
+**Producto y pantalla:** Web Application, *Mis documentos* (rol transportista).
+
+**Problema:** el SOAT del transportista aparece como *Vencido* con la indicación “Qué hacer: sube el documento renovado”, pero el botón “Subir archivo” está deshabilitado y no se explica cuándo estará disponible. El transportista identifica el problema, pero no puede resolverlo, y la propia pantalla indica que esos documentos son necesarios para aceptar viajes.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p09_upload.png" alt="Documento vencido con botón Subir archivo deshabilitado" width="800">
+  <p>
+    <strong>Recomendación:</strong> habilitar la carga del archivo o, mientras no esté disponible, reemplazar el botón por un mensaje con el canal para enviar el documento renovado.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #10: La aplicación no conserva el idioma español
+
+**Severidad:** 2
+
+**Heurística violada:** Inclusive Design: Considera la situación
+
+**Producto y pantalla:** Web Application (todas las pantallas) y Landing Page.
+
+**Problema:** la Web Application usa el inglés como idioma inicial, sin considerar el idioma del navegador ni el elegido en la Landing Page, y al recargar cualquier pantalla vuelve al inglés aunque el usuario haya seleccionado “ES”. La Landing Page también se abre en inglés. Ronald Cortez (entrevista 1, 03:49–04:26) y Víctor Miñope (entrevista 2, 04:55–06:18) navegaron con etiquetas como “My Loads”, “View Details” y “Publish Load”; en la entrevista 3 (14:31–14:44) el entrevistador tuvo que cambiar el idioma, y Carmen Rosa Rojas (entrevista 4) pidió controles en español.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p10_english.png" alt="Dashboard en inglés después de recargar la página" width="800">
+  <p>
+    <strong>Recomendación:</strong> usar el español como idioma inicial (o el del navegador), guardar la elección del usuario en el navegador y enviar el idioma de la Landing Page en el enlace hacia la Web Application.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #11: Datos del catálogo en inglés dentro de la interfaz en español
+
+**Severidad:** 2
+
+**Heurística violada:** Usability: Consistencia y estándares
+
+**Producto y pantalla:** Web Application, formulario de publicación, detalle de flete, seguimiento y *Buscar fletes*.
+
+**Problema:** con la interfaz en español, los tipos de vehículo se muestran como “Van”, “Light truck”, “Medium truck”, “Trailer” y “Refrigerated van”, y los tipos de carga de los datos de muestra como “Pharmaceutical supplies” o “Beverages”. La opción del menú “Dashboard” tampoco se traduce. El usuario encuentra dos idiomas en una misma frase, por ejemplo “Medium truck · ABC-123 · carga útil de 18,000 kg”.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p11b_options.png" alt="Tipos de vehículo en inglés en el formulario en español" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p11_es_data.png" alt="Tipo de carga y de vehículo en inglés en el detalle del flete" width="800">
+  <p>
+    <strong>Recomendación:</strong> traducir los tipos de vehículo mediante su código en los archivos de idioma, como ya se hace con los estados, y usar los nombres comerciales locales (“Furgoneta”, “Camión ligero”, “Camión mediano”).
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #12: El seguimiento no muestra dónde está la carga
+
+**Severidad:** 2
+
+**Heurística violada:** Usability: Visibilidad del estado del sistema
+
+**Producto y pantalla:** Web Application, seguimiento de carga (rol empresa).
+
+**Problema:** el seguimiento presenta la ruta como texto y una línea de tiempo con los estados del viaje y su hora. No muestra un mapa, la ubicación de la unidad ni una hora estimada de llegada, y las direcciones de origen y destino se ingresan como texto sin poder verificarlas en un mapa. Ronald Cortez (entrevista 1, 10:55–11:13) propuso un mapa interactivo de la ruta y Víctor Miñope (entrevista 2, 18:52–19:14) pidió conocer la ubicación y el tiempo estimado de llegada.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p12_tracking.png" alt="Seguimiento limitado a la línea de tiempo de estados" width="800">
+  <p>
+    <strong>Recomendación:</strong> agregar un mapa con el origen, el destino y la última ubicación reportada, mostrar la hora estimada de llegada y permitir confirmar en el mapa las direcciones del formulario (integración con Mapbox prevista en el Capítulo IV).
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #13: No hay ayuda ni un canal de soporte
+
+**Severidad:** 2
+
+**Heurística violada:** Usability: Ayuda y documentación
+
+**Producto y pantalla:** Web Application (barra superior y menú lateral) y Landing Page (sección de contacto y pie de página).
+
+**Problema:** el menú de la Web Application solo contiene *Dashboard*, *Mis Cargas* y *Publicar Carga* (o *Buscar Fletes*, *Mis Viajes*, *Historial* y *Documentos* para el transportista). No hay una guía inicial, una sección de ayuda ni un medio para contactar a soporte durante una operación. En la Landing Page, el formulario de contacto indica que es de demostración y que los mensajes no se almacenan, y el pie de página aclara que los datos de contacto son ilustrativos. Ronald Cortez (entrevista 1) propuso un recorrido de primeros pasos (03:21–03:49) y no encontró un apartado de ayuda (11:23–11:36); Carmen Rosa Rojas (entrevista 4) consideró indispensable un canal de soporte ante incumplimientos.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p13_nohelp.png" alt="Barra y menú de la Web Application sin opción de ayuda" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p13_footer.png" alt="Datos de contacto declarados como ilustrativos" width="800">
+  <p>
+    <strong>Recomendación:</strong> agregar una opción “Ayuda” en la barra superior con preguntas frecuentes y un contacto real (correo o WhatsApp), y una guía opcional de tres pasos la primera vez que el usuario inicia sesión.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #14: Íconos sin texto en la barra móvil
+
+**Severidad:** 2
+
+**Heurística violada:** Usability: Reconocer antes que recordar
+
+**Producto y pantalla:** Web Application, barra superior en pantallas angostas (prueba a 390 px de ancho).
+
+**Problema:** en el teléfono, la barra superior muestra seguidos los íconos de “Cambiar perfil”, “Cerrar sesión” y “Acerca de”, sin texto. Su nombre solo aparece en un tooltip que en pantallas táctiles requiere mantener presionado el ícono, por lo que es fácil cerrar la sesión por error. Carmen Rosa Rojas (entrevista 4) utiliza principalmente su teléfono y pidió una aplicación sencilla.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p14_mobile.png" alt="Íconos sin texto en la barra superior móvil" width="390">
+  <p>
+    <strong>Recomendación:</strong> mover “Cambiar perfil”, “Cerrar sesión” y “Acerca de” al menú lateral con su texto, y dejar en la barra solo el logo, las notificaciones y el idioma.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #15: La Landing Page promete funciones que la aplicación no ofrece
+
+**Severidad:** 2
+
+**Heurística violada:** Information Architecture: Is it credible?
+
+**Producto y pantalla:** Landing Page, secciones “Cómo funciona” y “Sabes quién transporta tu mercadería”.
+
+**Problema:** la Landing Page indica que la empresa puede comparar transportistas compatibles y su documentación, ver la foto del conductor, revisar su historial de servicios e incidencias, leer reseñas verificadas y seguir el envío en tiempo real. En la Web Application la empresa no elige al transportista (es este quien acepta la carga), no hay fotos ni mapa, y solo se muestra una calificación promedio. También anuncia cobertura en Lima Metropolitana, mientras los datos de muestra incluyen rutas como Lima → Chiclayo o Callao → Arequipa, y las capacidades de vehículos (por ejemplo, “Camión mediano: hasta 5 toneladas”) no coinciden con las de la aplicación (hasta 18,000 kg). Un usuario que compara ambas puede desconfiar del producto.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p15_how.png" alt="Paso Compara transportistas en Cómo funciona" width="800">
+  <br><br>
+  <img src="../assets/images/heuristics/p15_trust.png" alt="Promesas de confianza en la Landing Page" width="800">
+  <p>
+    <strong>Recomendación:</strong> ajustar los textos a lo que la aplicación ofrece hoy (por ejemplo, “Transportistas con documentos validados aceptan tu carga”), marcar como “Próximamente” las funciones planificadas y unificar la zona de cobertura y las capacidades de vehículos con el catálogo de la aplicación.
+  </p>
+</div>
+
+
+---
+
+#### PROBLEMA #16: Los videos de la Landing Page siguen como “próximamente”
+
+**Severidad:** 1
+
+**Heurística violada:** Information Architecture: Is it usable?
+
+**Producto y pantalla:** Landing Page, sección “Conoce LoadMatch”.
+
+**Problema:** la sección muestra dos tarjetas con el texto “Video disponible próximamente”, aunque los videos About-the-Product y About-the-Team ya fueron publicados (sección 5.4 y video About-the-Team del informe). Además, el enlace “Sobre CargoLink Labs” del pie de página regresa al inicio de la página.
+
+<div align="center" style="max-width: 800px; margin: 0 auto;">
+  <img src="../assets/images/heuristics/p16_videos.png" alt="Tarjetas de video con texto Video disponible próximamente" width="800">
+  <p>
+    <strong>Recomendación:</strong> insertar los videos publicados y enlazar “Sobre CargoLink Labs” a una sección del equipo.
+  </p>
+</div>
+
+**Aspectos valorados positivamente.** Los participantes del segmento Shippers consideraron la interfaz ordenada, minimalista y sin elementos distractores, identificaron con facilidad las opciones del menú y valoraron la adaptación a pantallas móviles. Ronald Cortez y Víctor Miñope completaron la publicación de una carga y la encontraron en *Mis Cargas*; Víctor comprendió los estados de las operaciones y la confirmación mostrada tras publicar. En la inspección también se observó que el formulario resume los campos pendientes al intentar publicar, valida que el peso no supere la capacidad del vehículo y que la fecha de recojo no esté en el pasado, y que la edición se bloquea con una explicación cuando la carga ya fue aceptada. Ronald calificó su disposición a usar LoadMatch con 5 de 5 y Víctor con 4 de 5.
+
+Las recomendaciones de severidad 4 (problemas 1 y 2) deben resolverse antes del siguiente release, porque impiden registrarse y aceptar un flete. Las de severidad 3 (problemas 3 a 9) se priorizarán en el Sprint 4 junto con la integración de pagos y calificaciones, que resuelve también el cierre del servicio descrito en el problema 3.
+
+
+---
+
+**Resultados generales de la evaluación**
+
+La evaluación heurística de la Landing Page y de la Frontend Web Application identificó dieciséis problemas de usabilidad, arquitectura de información y diseño inclusivo en LoadMatch. Seis provienen de necesidades expresadas en las entrevistas de validación; los diez restantes se detectaron al recorrer las mismas tareas sobre la rama `main` de los repositorios.
+
+De acuerdo con la escala de severidad, dos hallazgos corresponden a problemas muy graves, siete a problemas mayores, seis a problemas menores y uno a un problema superficial.
+
+<div align="center">
+
+| Severidad | Cantidad de hallazgos |
+| :--- | :---: |
+| 1 — Superficial | 1 |
+| 2 — Menor | 6 |
+| 3 — Mayor | 7 |
+| 4 — Muy grave | 2 |
+| **Total** | **16** |
+
+</div>
+
+<p align="center">
+  <em>Tabla: Cantidad de hallazgos por severidad</em>
+</p>
+
+Por producto, trece hallazgos afectan a la Web Application y cinco a la Landing Page; los problemas 1, 10 y 13 se presentan en ambos productos.
+
+<div align="center">
+
+| Heurística o principio | Hallazgos |
+| :--- | :---: |
+| Usability (Nielsen) | 10 |
+| Information Architecture | 5 |
+| Inclusive Design | 1 |
+
+</div>
+
+<p align="center">
+  <em>Tabla: Cantidad de hallazgos por tipo de heurística</em>
+</p>
+
+En la evaluación de AV2 se observaron los siguientes obstáculos para completar el servicio: un nuevo usuario no encuentra cómo crear su cuenta, el transportista no puede aceptar un flete y la empresa no puede confirmar la recepción para pasar al pago y a la calificación. En el mismo nivel de prioridad se encuentran los mensajes de error redactados para el equipo de desarrollo, la pantalla de perfiles de demostración que permite entrar como otra empresa, la falta de opciones para describir mercancía delicada, la pérdida de datos al recargar el formulario, la escasa información de verificación entre empresas y transportistas y el botón deshabilitado para subir documentos renovados.
+
+Asimismo, se identificaron oportunidades de mejora en la consistencia del idioma español, la visualización del seguimiento en un mapa, el acceso a ayuda y soporte, la claridad de la barra superior en pantallas móviles y la coherencia entre lo que promete la Landing Page y lo que ofrece la aplicación.
+
+**Conclusiones y recomendaciones**
+
+Las entrevistas de validación y la inspección muestran que LoadMatch cuenta con elementos valorados positivamente: una interfaz ordenada y minimalista, menús fáciles de identificar, un formulario de publicación que resume los campos pendientes y valida el peso y la fecha de recojo, estados de carga comprensibles y una adaptación correcta a pantallas móviles. Ronald Cortez y Víctor Miñope completaron la publicación de una carga y expresaron una disposición favorable hacia el uso de la plataforma, con calificaciones de 5 y 4 sobre 5, respectivamente.
+
+En la versión evaluada durante AV2, los usuarios encontraron bloqueos al completar el servicio. De esa evaluación surgieron las siguientes prioridades.
+
+1. Habilitar el registro desde la Landing Page y la pantalla de inicio de sesión (problema 1).
+2. Habilitar la aceptación de fletes y la confirmación de recepción, y enlazar el pago y la calificación (problemas 2 y 3).
+3. Retirar la selección de perfiles de demostración y validar que el perfil activo pertenezca al usuario autenticado (problema 5).
+4. Reescribir los mensajes de error en lenguaje sencillo y ofrecer la opción de reintentar (problema 4).
+5. Incorporar categorías de carga, instrucciones de manipulación y guardado automático de borradores (problemas 6 y 7).
+6. Ampliar la información de verificación, pago y comisión entre empresas y transportistas, y habilitar la carga de documentos (problemas 8 y 9).
+7. Mantener la interfaz y los datos en español de forma consistente (problemas 10 y 11).
+8. Agregar el mapa de seguimiento, la ayuda y un canal de soporte real, y ajustar la barra móvil y los textos de la Landing Page (problemas 12 a 16).
+
+Durante la inspección de AV2, Vercel servía la versión del Sprint 2. El [registro de despliegue del Sprint 4](#5247-software-deployment-evidence-for-sprint-review) identifica la versión publicada al cierre de TB2. Una vez corregidos los problemas de severidad 4 y 3, se recomienda repetir las tareas de la sección 5.3.1 con los mismos segmentos, para comprobar con usuarios reales que el ciclo de publicación, aceptación, entrega, pago y calificación se completa sin bloqueos.
+
+
+
+---
+
+En la comprobación posterior del Sprint 4, el transportista aceptó una carga tras la aprobación documental y la empresa confirmó la recepción. La [sección 5.2.4.5](#5245-execution-evidence-for-sprint-review) conserva la evidencia de esas dos tareas, identificadas como dificultades en la evaluación anterior.
 
 ## 5.4. Video About-the-Product
 
-Como parte de las actividades de presentación y difusión del producto, el equipo **Cargo Link Labs** elaboró el video _About-the-Product_ de **LoadMatch**, con el objetivo de presentar la propuesta de valor, las funcionalidades principales y los beneficios de la plataforma para sus segmentos objetivo.
+Como parte de la presentación y difusión del producto, el equipo de **CargoLink Labs** elaboró el video *About-the-Product* de **LoadMatch**. El video presenta la propuesta de valor, las funcionalidades principales y los beneficios de la plataforma para sus dos segmentos objetivo:
 
-LoadMatch es una solución digital que conecta a los **Shippers**, personas y empresas que necesitan transportar mercancías, con los **Carriers**, transportistas que buscan oportunidades para ofrecer sus servicios de transporte de carga.
+- **Shippers:** personas y empresas que necesitan transportar mercancías y buscan un transportista confiable sin contar con flota propia.
+- **Carriers:** transportistas independientes y pequeñas flotas que buscan cargas compatibles con su unidad para reducir los viajes en vacío.
 
-El video promocional presenta la solución y sus principales funcionalidades mediante un recorrido por la aplicación web, incluyendo la publicación de solicitudes de carga, la consulta de operaciones y la gestión del transporte.
+La demostración visual sigue a un transportista en la aplicación web. En el recorrido se distinguen la búsqueda de cargas, el detalle del flete, los viajes, el historial de servicios y el estado de los documentos.
 
-### Video About-the-Product de LoadMatch
+<div align="center">
 
-| Campo            | Información                                                                                                                                                                                                                                                                                                                               |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Título           | LoadMatch — About the Product                                                                                                                                                                                                                                                                                                             |
-| Startup          | Cargo Link Labs                                                                                                                                                                                                                                                                                                                           |
-| Producto         | LoadMatch                                                                                                                                                                                                                                                                                                                                 |
-| Duración         | 3 minutos y 8 segundos                                                                                                                                                                                                                                                                                                                    |
-| Publicación      | YouTube y Microsoft Stream                                                                                                                                                                                                                                                                                                                |
-| YouTube          | [Ver video](https://youtu.be/SqLulXvf-64)                                                                                                                                                                                                                                                                                                 |
-| Microsoft Stream | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQAbXg4pk9VMR7BhMRjlDivvAX8lw_XnXH-JxP_goUCjSF0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=EvrPE2) |
+| Campo | Información |
+| :--- | :--- |
+| **Título** | LoadMatch — About the Product |
+| **Startup** | CargoLink Labs |
+| **Producto** | LoadMatch |
+| **Duración de la versión disponible** | 3 min 8 s (límite TB2: 3 min) |
+| **Plataformas de publicación** | YouTube y Microsoft Stream |
+| **Enlace en YouTube** | <https://youtu.be/SqLulXvf-64> |
+| **Enlace en Microsoft Stream** | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQAbXg4pk9VMR7BhMRjlDivvAX8lw_XnXH-JxP_goUCjSF0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=EvrPE2> |
 
-**Evidencia audiovisual:**
+</div>
 
-[![LoadMatch — About the Product](https://img.youtube.com/vi/SqLulXvf-64/hqdefault.jpg)](https://youtu.be/SqLulXvf-64)
+<p align="center">
+  <em>Tabla: Ficha técnica del video About-the-Product</em>
+</p>
 
-**Descripción del contenido:**
+<div align="center">
+  <a href="https://youtu.be/SqLulXvf-64">
+    <img src="../assets/images/sprint-review/AboutTheProductFrame.jpg" alt="Fotograma del video mostrando la búsqueda de fletes por un transportista" width="560">
+  </a>
+  <p><em>Fotograma del archivo de la entrega, 00:12. El transportista busca fletes por ubicación, radio y compatibilidad.</em></p>
+</div>
 
-El material audiovisual presenta la propuesta de valor de LoadMatch, una plataforma diseñada para facilitar la conexión entre quienes necesitan transportar mercancías y quienes ofrecen servicios de transporte.
+### Descripción del contenido
 
-A través de la demostración de las interfaces, se expone cómo los usuarios pueden acceder a las funcionalidades principales de la aplicación, registrar solicitudes de transporte, consultar cargas y visualizar información relacionada con el estado de las operaciones.
+**Problema y propuesta de valor.** El video parte de la dificultad que enfrentan las empresas y los emprendedores para encontrar transporte de carga confiable y de la capacidad ociosa de los transportistas que viajan sin carga. A partir de ello, presenta a LoadMatch como una plataforma que reúne en un solo lugar la oferta y la demanda de transporte.
 
-El video busca transmitir los beneficios de centralizar estos procesos en una única plataforma digital, facilitando la comunicación, la organización y la gestión de servicios logísticos.
+**Recorrido por la aplicación.** En el recorrido se ve cómo el transportista consulta los fletes disponibles, abre una oferta para la ruta Lurín–Ica y revisa sus viajes. Después aparecen el historial de servicios, la licencia, el SOAT, la tarjeta de propiedad y la pantalla de inicio de sesión.
+
+**Beneficios.** El video destaca las ventajas de centralizar estos procesos en una única plataforma digital: menos tiempo para conseguir un transportista, información ordenada de cada servicio y una comunicación más clara entre empresas y transportistas.
+
+### Relación con el desarrollo del producto
+
+La sección «Conoce LoadMatch» reproduce la misma edición de YouTube documentada en esta sección, junto al video del equipo. El [Anexo E](anexos.md#anexo-e-despliegue-de-la-landing-page) muestra ambos reproductores. La edición de producto dura 3:08, ocho segundos por encima del máximo de tres minutos del enunciado. La evidencia disponible no permite identificar una opinión de cada segmento dentro del video.

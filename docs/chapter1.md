@@ -306,7 +306,7 @@ El Lean UX Canvas de LoadMatch sintetiza los principales problemas del negocio, 
 </p>
 
 
-<p align="center"> Enlace público del Lean UX Canvas elaborado por el equipo: https://canva.link/aoctcnllt1b16e2 </p>
+<p align="center"> <a href="https://canva.link/aoctcnllt1b16e2">Abrir el Lean UX Canvas de LoadMatch en Canva</a> </p>
 
 ## 1.3. Segmentos objetivo
 

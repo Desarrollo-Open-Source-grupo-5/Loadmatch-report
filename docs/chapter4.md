@@ -1166,16 +1166,16 @@ Las pantallas de autenticación y registro mantienen una estructura visual consi
 
 **Registro de empresarios**
 
-<img src="../assets/images/mockups/MockUp1.png" width="450">
+<img src="../assets/images/mockups/MockUp1.png" alt="Diseño de la pantalla «Registro de empresarios»" width="450">
 
 **Registro de transportistas**
 
-<img src="../assets/images/mockups/MockUp2.png" width="450">
+<img src="../assets/images/mockups/MockUp2.png" alt="Diseño de la pantalla «Registro de transportistas»" width="450">
 
 **Inicio de sesión**
 
-<img src="../assets/images/mockups/MockUp3.png" width="450">
-<img src="../assets/images/mockups/MockUp3A.png" width="450">
+<img src="../assets/images/mockups/MockUp3.png" alt="Diseño de la pantalla «Inicio de sesión»" width="450">
+<img src="../assets/images/mockups/MockUp3A.png" alt="Diseño de la pantalla «Inicio de sesión»" width="450">
 
 
 #### Experiencia para empresas
@@ -1184,35 +1184,35 @@ La interfaz empresarial prioriza la publicación, gestión, seguimiento y liquid
 
 **Dashboard empresarial**
 
-<img src="../assets/images/mockups/MockUp4.png" width="450">
+<img src="../assets/images/mockups/MockUp4.png" alt="Diseño de la pantalla «Dashboard empresarial»" width="450">
 
 **Publicar nueva carga**
 
-<img src="../assets/images/mockups/MockUp6.png" width="450">
-<img src="../assets/images/mockups/MockUp6A.png" width="450">
+<img src="../assets/images/mockups/MockUp6.png" alt="Diseño de la pantalla «Publicar nueva carga»" width="450">
+<img src="../assets/images/mockups/MockUp6A.png" alt="Diseño de la pantalla «Publicar nueva carga»" width="450">
 
 **Mis Cargas**
 
-<img src="../assets/images/mockups/MockUp7.png" width="450">
+<img src="../assets/images/mockups/MockUp7.png" alt="Diseño de la pantalla «Mis Cargas»" width="450">
 
 **Cancelación de cargas**
 
-<img src="../assets/images/mockups/MockUp8.png" width="450">
-<img src="../assets/images/mockups/MockUp8A.png" width="450">
+<img src="../assets/images/mockups/MockUp8.png" alt="Diseño de la pantalla «Cancelación de cargas»" width="450">
+<img src="../assets/images/mockups/MockUp8A.png" alt="Diseño de la pantalla «Cancelación de cargas»" width="450">
 
 **Seguimiento de carga**
 
-<img src="../assets/images/mockups/MockUp9.png" width="450">
+<img src="../assets/images/mockups/MockUp9.png" alt="Diseño de la pantalla «Seguimiento de carga»" width="450">
 
 **Pago por servicio**
 
-<img src="../assets/images/mockups/MockUp10.png" width="450">
-<img src="../assets/images/mockups/MockUp11.png" width="450">
+<img src="../assets/images/mockups/MockUp10.png" alt="Diseño de la pantalla «Pago por servicio»" width="450">
+<img src="../assets/images/mockups/MockUp11.png" alt="Diseño de la pantalla «Pago por servicio»" width="450">
 
 **Confirmaciones de pago**
 
-<img src="../assets/images/mockups/MockUp12.png" width="450">
-<img src="../assets/images/mockups/MockUp12A.png" width="450">
+<img src="../assets/images/mockups/MockUp12.png" alt="Diseño de la pantalla «Confirmaciones de pago»" width="450">
+<img src="../assets/images/mockups/MockUp12A.png" alt="Diseño de la pantalla «Confirmaciones de pago»" width="450">
 
 
 #### Experiencia para transportistas
@@ -1221,42 +1221,42 @@ La experiencia del transportista está orientada a la búsqueda y aceptación de
 
 **Dashboard y búsqueda de fletes**
 
-<img src="../assets/images/mockups/MockUp5.png" width="450">
+<img src="../assets/images/mockups/MockUp5.png" alt="Diseño de la pantalla «Dashboard y búsqueda de fletes»" width="450">
 
 **Filtros de búsqueda**
 
-<img src="../assets/images/mockups/MockUp13.png" width="450">
+<img src="../assets/images/mockups/MockUp13.png" alt="Diseño de la pantalla «Filtros de búsqueda»" width="450">
 
 **Detalle del flete**
 
-<img src="../assets/images/mockups/MockUp14.png" width="450">
+<img src="../assets/images/mockups/MockUp14.png" alt="Diseño de la pantalla «Detalle del flete»" width="450">
 
 **Estado de cuenta y validación documental**
 
-<img src="../assets/images/mockups/MockUp15.png" width="450">
-<img src="../assets/images/mockups/MockUp18.png" width="450">
+<img src="../assets/images/mockups/MockUp15.png" alt="Diseño de la pantalla «Estado de cuenta y validación documental»" width="450">
+<img src="../assets/images/mockups/MockUp18.png" alt="Diseño de la pantalla «Estado de cuenta y validación documental»" width="450">
 
 **Perfil del transportista**
 
-<img src="../assets/images/mockups/MockUp16.png" width="450">
-<img src="../assets/images/mockups/MockUp19.png" width="450">
+<img src="../assets/images/mockups/MockUp16.png" alt="Diseño de la pantalla «Perfil del transportista»" width="450">
+<img src="../assets/images/mockups/MockUp19.png" alt="Diseño de la pantalla «Perfil del transportista»" width="450">
 
 **Carga de documentos**
 
-<img src="../assets/images/mockups/MockUp17.png" width="450">
+<img src="../assets/images/mockups/MockUp17.png" alt="Diseño de la pantalla «Carga de documentos»" width="450">
 
 **Mis Viajes**
 
-<img src="../assets/images/mockups/MockUp20.png" width="450">
+<img src="../assets/images/mockups/MockUp20.png" alt="Diseño de la pantalla «Mis Viajes»" width="450">
 
 **Seguimiento y llegada a destino**
 
-<img src="../assets/images/mockups/MockUp21.png" width="450">
-<img src="../assets/images/mockups/MockUp22.png" width="450">
+<img src="../assets/images/mockups/MockUp21.png" alt="Diseño de la pantalla «Seguimiento y llegada a destino»" width="450">
+<img src="../assets/images/mockups/MockUp22.png" alt="Diseño de la pantalla «Seguimiento y llegada a destino»" width="450">
 
 **Historial de viajes**
 
-<img src="../assets/images/mockups/MockUp23.png" width="450">
+<img src="../assets/images/mockups/MockUp23.png" alt="Diseño de la pantalla «Historial de viajes»" width="450">
 
 
 #### Aplicación del Design System y principios de diseño
@@ -1413,7 +1413,7 @@ Este recorrido representa el punto de entrada del transportista hacia la operaci
 
 A continuación veremos el funcionamiento preliminar de la aplicación por medio de un prototipo creado en la plataforma Figma, en donde se buscó reflejar el funcionamiento preliminar de los user flow diagrams mencionados anteriormente así como otras funciones básicas de la aplicación web:
 
-<img src="../assets/images/Graphics/Prototyping.png">
+<img src="../assets/images/Graphics/Prototyping.png" alt="Prototipo navegable de la aplicación web de LoadMatch">
 
 Video de presentación del prototipo actual en funcionamiento: 
 https://upcedupe-my.sharepoint.com/personal/u202310342_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu202310342%5Fupc%5Fedu%5Fpe%2FDocuments%2FDesarrollo%20de%20Open%20Source%20%2D%202026%2D2%2FPrototipo%5FLoadMatch%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ea560a59d%2D3e61%2D41f8%2Dbb60%2D1f2b1f0a5bbc"
@@ -1481,7 +1481,7 @@ El equipo desarrolló una sesión de Design-Level Event Storming con una duraci�
   <i>Nota. Comandos y actores que disparan cada evento de dominio.</i>
 </div>
 
-**Step 6 — Policies.** Se documentaron las reglas de reacción automática del sistema, expresadas con la estructura "cuando ocurre tal evento, entonces el sistema debe ejecutar tal acción". Las más relevantes son: cuando un documento es subido, validarlo automáticamente contra el padrón del MTC; cuando la documentación queda aprobada, habilitar el perfil del transportista; cuando un transportista no validado intenta aceptar un viaje, bloquear la operación; cuando un viaje queda asignado, retirar la solicitud del mercado; cuando la mercadería es entregada en destino, marcar el viaje como completado; y cuando el pago es procesado exitosamente, notificar al transportista.
+**Step 6 — Policies.** Se documentaron las reglas de reacción automática del sistema, expresadas con la estructura "cuando ocurre tal evento, entonces el sistema debe ejecutar tal acción". Las más relevantes son: al recibir un documento, comprobar su vigencia y, para el SOAT y la tarjeta de propiedad, contrastar la placa con la flota activa del titular; al aprobar los tres documentos obligatorios, habilitar el perfil del transportista; cuando un transportista no validado intenta aceptar un viaje, bloquear la operación; cuando un viaje queda asignado, retirar la solicitud del mercado; cuando la mercadería es entregada en destino, marcar el viaje como completado; y cuando el pago es procesado exitosamente, notificar al transportista.
 
 <div align="center">
   <img src="../assets/images/event-storming/es-step06-policies.png" alt="Step 6 Policies" width="800"><br>
@@ -1495,7 +1495,7 @@ El equipo desarrolló una sesión de Design-Level Event Storming con una duraci�
   <i>Nota. Modelos de lectura requeridos por los actores del dominio.</i>
 </div>
 
-**Step 8 — External Systems.** Se identificaron los sistemas fuera del control de LoadMatch de los cuales depende la operación: el Padrón del MTC para validar placas, SOAT y licencias de conducir; Mapbox para geocodificación, rutas y cálculo de distancias; PayPal para procesar el cobro y la liquidación; el Servicio de Correo Electrónico para las notificaciones transaccionales; y el Object Storage para almacenar los documentos que sube el transportista.
+**Step 8 — External Systems.** El taller identificó estas integraciones para el diseño inicial: el Padrón del MTC para validar placas, SOAT y licencias de conducir; Mapbox para geocodificación, rutas y cálculo de distancias; PayPal para procesar el cobro y la liquidación; el Servicio de Correo Electrónico para las notificaciones transaccionales; y el Object Storage para almacenar los documentos que sube el transportista.
 
 <div align="center">
   <img src="../assets/images/event-storming/es-step08-external-systems.png" alt="Step 8 External Systems" width="800"><br>
@@ -1548,7 +1548,7 @@ Estas tres historias **no crean bounded contexts nuevos**: se resuelven dentro d
 
 El Diagrama de Contexto define el alcance del sistema LoadMatch. Ubica a la plataforma en el centro, rodeada por los dos actores principales —la Empresa que necesita transportar mercadería y el Transportista que busca oportunidades de flete— y por los cinco sistemas externos de los cuales depende su operación.
 
-La validación documental se apoya en el **Padrón del MTC**, que permite verificar la vigencia de placas, SOAT y licencias de conducir sin intervención manual. **Mapbox** provee geocodificación, cálculo de rutas y distancias, necesarios tanto para publicar una carga como para encontrar fletes cercanos. **PayPal** procesa el cobro del servicio a la empresa y la liquidación al transportista. El **Object Storage** almacena los documentos que el transportista sube durante su habilitación. Finalmente, el **Servicio de Correo Electrónico** entrega las notificaciones transaccionales, razón por la cual aparece también como origen de comunicaciones hacia ambos actores.
+El diagrama de contexto recoge la propuesta inicial de consultar el **Padrón del MTC**. En TB2, LoadMatch comprueba la fecha declarada del documento y consulta las placas activas registradas en Fleet. La verificación con el padrón oficial queda como trabajo futuro. **Mapbox** provee geocodificación, cálculo de rutas y distancias, necesarios tanto para publicar una carga como para encontrar fletes cercanos. **PayPal** procesa el cobro del servicio a la empresa y la liquidación al transportista. El diseño inicial contemplaba **Object Storage**. La versión de TB2 guarda los archivos en PostgreSQL. Finalmente, el **Servicio de Correo Electrónico** entrega las notificaciones transaccionales, razón por la cual aparece también como origen de comunicaciones hacia ambos actores.
 
 <div align="center">
   <img src="../assets/images/c4/c4-l1-context.png" alt="Diagrama de Contexto C4" width="800"><br>
@@ -1634,7 +1634,7 @@ Este contexto administra dos agregados independientes, `Shipper` y `Carrier`, am
 
 #### Bounded Context: Fleet
 
-El agregado `Vehicle` mantiene los datos técnicos de la unidad y su estado de validación ante el MTC, mientras que `VehicleType` actúa como catálogo que define las capacidades máximas admitidas. La consulta al padrón se realiza a través del puerto `MtcRegistryService`, que devuelve un `MtcLookupResult` traducido al lenguaje del dominio. Un vehículo puede desactivarse (US33), lo que lo retira de la búsqueda de fletes sin borrar su historial.
+El agregado `Vehicle` mantiene los datos técnicos de la unidad y `VehicleType` define las capacidades máximas por tipo de vehículo. El diagrama conserva la consulta al MTC del diseño inicial. En TB2, Documents usa `FleetContextFacade.hasActivePlate` para comprobar que la placa corresponde a un vehículo activo del transportista. Un vehículo puede desactivarse (US33), lo que lo retira de la búsqueda de fletes sin borrar su historial.
 
 <div align="center">
   <img src="../assets/images/class-diagrams/class-03-fleet.png" alt="Diagrama de Clases del bounded context Fleet" width="800"><br>
@@ -1643,11 +1643,15 @@ El agregado `Vehicle` mantiene los datos técnicos de la unidad y su estado de v
 
 #### Bounded Context: Document Validation
 
-El agregado `Document` controla el ciclo de aprobación de licencias, SOAT y tarjetas de propiedad. La validación es automática: el Domain Service `DocumentValidationService` consulta el padrón del MTC y determina el estado resultante. El archivo físico se almacena mediante el puerto `FileStorageService`, que devuelve la URL firmada. La enumeración `ValidationStatus` recorre los cinco estados que consulta el transportista en US35: pendiente, en revisión, aprobado, rechazado y vencido.
+En TB2, `CarrierDocument` representa la licencia de conducir, el SOAT o la tarjeta de propiedad que presenta el transportista. La licencia y el SOAT requieren fecha de vencimiento. Para el SOAT y la tarjeta de propiedad, el servicio también comprueba que la placa esté activa y pertenezca al titular. Si una regla falla, se registra el motivo del rechazo.
+
+El transportista envía el archivo en Base64. `FileStorageService` comprueba el formato (PDF, JPEG o PNG) y el límite de 5 MB sobre los bytes decodificados. PostgreSQL conserva los metadatos en `documents.carrier_documents` y el contenido binario en `documents.document_files`, en una columna `bytea`. El titular puede descargarlo con su sesión mediante `GET /api/v1/documents/{documentId}/file`.
+
+Tras la integración del PR #39, Profiles procesa `DocumentValidatedEvent` y habilita al transportista cuando el documento más reciente de cada uno de los tres tipos obligatorios está aprobado y vigente. Esta decisión sustituyó la habilitación manual mediante `POST /api/v1/carriers/{carrierId}/enablement`. Si el transportista intenta aceptar una carga antes de quedar habilitado, `POST /api/v1/trips` responde `403 Forbidden`.
 
 <div align="center">
   <img src="../assets/images/class-diagrams/class-04-document-validation.png" alt="Diagrama de Clases del bounded context Document Validation" width="800"><br>
-  <i>Nota. Diagrama de Clases del bounded context Document Validation, elaborado en PlantUML.</i>
+  <i>Diagrama de clases del diseño inicial de Document Validation. El texto describe las reglas y el almacenamiento implementados en TB2.</i>
 </div>
 
 #### Bounded Context: Freight Publishing
@@ -1769,7 +1773,7 @@ Las tablas `shippers` y `carriers` se vinculan a `iam.users` mediante una llave 
 
 #### Bounded Context: Fleet
 
-El catálogo `vehicle_types` define las capacidades máximas admitidas y se carga como datos semilla en la migración inicial. La tabla `vehicles` registra las dimensiones completas de la unidad —largo, ancho y alto—, necesarias para el filtro de compatibilidad descrito en la sección 4.2.4. El estado de validación ante el MTC se modela como enumeración de tres valores y no como booleano, de modo que sea posible distinguir una unidad pendiente de validación de una efectivamente rechazada. La columna `active` permite retirar un vehículo de la búsqueda de fletes sin eliminarlo (US33).
+El catálogo `vehicle_types` define las capacidades máximas admitidas y se carga como datos semilla en la migración inicial. La tabla `vehicles` registra las dimensiones completas de la unidad —largo, ancho y alto—, necesarias para el filtro de compatibilidad descrito en la sección 4.2.4. En el diseño inicial, el estado de validación ante el MTC se modela como enumeración de tres valores y no como booleano, de modo que sea posible distinguir una unidad pendiente de validación de una efectivamente rechazada. La columna `active` permite retirar un vehículo de la búsqueda de fletes sin eliminarlo (US33).
 
 <div align="center">
   <img src="../assets/images/database/db-03-fleet.png" alt="Diagrama Entidad-Relación del bounded context Fleet" width="800"><br>
@@ -1778,12 +1782,16 @@ El catálogo `vehicle_types` define las capacidades máximas admitidas y se carg
 
 #### Bounded Context: Document Validation
 
-La tabla `documents` incorpora un **índice único parcial** que permite un solo documento aprobado por tipo y transportista, pero deja abierta la posibilidad de volver a presentarlo tras un rechazo o un vencimiento. Una restricción `CHECK` exige que todo documento rechazado registre su motivo, dando soporte al evento de notificación identificado en el Event Storming. El estado de validación admite los cinco valores de US35: pendiente, en revisión, aprobado, rechazado y vencido.
+En el diseño previsto, la tabla `documents` incorpora un **índice único parcial** que permite un solo documento aprobado por tipo y transportista, pero deja abierta la posibilidad de volver a presentarlo tras un rechazo o un vencimiento. Una restricción `CHECK` exige que todo documento rechazado registre su motivo, dando soporte al evento de notificación identificado en el Event Storming. El estado de validación admite los cinco valores de US35: pendiente, en revisión, aprobado, rechazado y vencido.
 
 <div align="center">
   <img src="../assets/images/database/db-04-document-validation.png" alt="Diagrama Entidad-Relación del bounded context Document Validation" width="800"><br>
   <i>Nota. Diagrama Entidad-Relación del bounded context Document Validation, elaborado en PlantUML.</i>
 </div>
+
+**Implementación de TB2.** El servicio de documentos separa los metadatos de la evidencia binaria. Recibe PDF, JPEG o PNG en Base64, valida el archivo y guarda los bytes en la columna PostgreSQL `bytea` de `documents.document_files`. De este modo se puede consultar el estado de un documento sin descargar el archivo. La descarga se realiza mediante su identificador y con la sesión del transportista. El servicio valida el vencimiento cuando el tipo lo exige y comprueba la placa activa del titular contra Fleet cuando corresponde. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/pull/37>
+
+**Habilitación del transportista.** El cambio T68 propone que Profiles consuma `DocumentValidatedEvent` y habilite al transportista cuando estén aprobados todos los documentos obligatorios. La misma rama retira la operación manual de habilitación y controla la aceptación del viaje. El 29/11 el PR 39 seguía abierto. La tabla de Jira de 5.2.4.3 conserva por separado el estado de T72, que también pide formalizar la decisión en un ADR. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/pull/39>
 
 #### Bounded Context: Freight Publishing
 
