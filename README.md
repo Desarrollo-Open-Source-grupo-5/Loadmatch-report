@@ -1,7 +1,7 @@
 <div class="report-cover">
 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/f/fc/UPC_logo_transparente.png" alt="Logo de la Universidad" width="300">
+  <img src="assets/images/logos/upc.png" alt="Logo de la Universidad" width="300">
 </p>
 
 <div align="center">
@@ -114,10 +114,16 @@ Proyecto
 <td>Ismael Simon</td>
 <td>Se integraron en <code>develop</code> la portada, la exportación a PDF y las evidencias del proyecto. Esta revisión documenta las acciones y conclusiones de Student Outcome 3, los commits del informe por entrega y las evidencias de las exposiciones y los despliegues. Se incorpora el Sprint 4, se concilian los datos históricos de los sprints con Jira y se identifican la versión pública del API y las evidencias que dependen del release.</td>
 </tr>
+<tr>
+<td>4.0 · TB2, cierre</td>
+<td style="white-space: nowrap">30/11/2026</td>
+<td>Ismael Simon</td>
+<td>Se cerraron el registro de entrevistas con cuatro sesiones y la documentación de navegación con las evidencias del Anexo G. Se documentó el recorrido de la carga Lima–Ate desde la validación hasta la recepción, con el incidente, el aviso y el historial de servicio. Se actualizaron los despliegues, la documentación del API, los videos publicados en la landing y la duración de la exposición.</td>
+</tr>
 </tbody>
 </table>
 
-Las fechas corresponden a las revisiones del informe, en hora de Lima. La versión 4.0 identifica la edición documental en preparación para TB2.
+Las fechas corresponden a las revisiones del informe, en hora de Lima. La versión 4.0 identifica la edición del informe de TB2.
 
 <div style="page-break-before: always;"></div>
 
@@ -170,6 +176,8 @@ Harold documentó la planificación y los contratos OpenAPI (`4c91929`). Jean re
 ### TB2 · Evidencias y revisión del informe
 
 Ismael incorporó la portada TB2 y la exportación con Pandoc (`38b39b4`). Marco actualizó su registro individual de comunicación oral y escrita (`33dfe10`). Christoper organizó y añadió las imágenes de los hallazgos de usabilidad. El PR #36 reunió las capturas y quedó integrado el 28 de noviembre. El corte del 29 de noviembre contiene ese trabajo y la exportación. Los cambios de edición posteriores al corte quedan fuera del conteo.
+
+El 30 de noviembre, la revisión documental incorporó los recorridos por capturas de los sprints 3 y 4 en el commit `c8cfd51`. El cierre del capítulo V añade la confirmación de recepción desde la cuenta de la empresa y el historial del mismo viaje desde la cuenta del transportista.
 
 ![Historial del informe al corte de TB2 en 79a0bfb](assets/images/Insights/ReportCommitsTb2.png)
 

@@ -198,6 +198,6 @@ Las siguientes capturas muestran el Product Backlog registrado en Jira Software 
 Actualizaciones recientes en Jira:
 
 <p align="center">
-  <img src="../assets/Chapter3/BacklogTP1.png">
+  <img src="../assets/Chapter3/BacklogTP1.png" alt="Product Backlog de LoadMatch en Jira">
   <br><em>Product Backlog en Jira (01/10/2026)</em></br>
 </P>

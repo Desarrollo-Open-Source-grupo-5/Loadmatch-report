@@ -1166,16 +1166,16 @@ Las pantallas de autenticación y registro mantienen una estructura visual consi
 
 **Registro de empresarios**
 
-<img src="../assets/images/mockups/MockUp1.png" width="450">
+<img src="../assets/images/mockups/MockUp1.png" alt="Diseño de la pantalla «Registro de empresarios»" width="450">
 
 **Registro de transportistas**
 
-<img src="../assets/images/mockups/MockUp2.png" width="450">
+<img src="../assets/images/mockups/MockUp2.png" alt="Diseño de la pantalla «Registro de transportistas»" width="450">
 
 **Inicio de sesión**
 
-<img src="../assets/images/mockups/MockUp3.png" width="450">
-<img src="../assets/images/mockups/MockUp3A.png" width="450">
+<img src="../assets/images/mockups/MockUp3.png" alt="Diseño de la pantalla «Inicio de sesión»" width="450">
+<img src="../assets/images/mockups/MockUp3A.png" alt="Diseño de la pantalla «Inicio de sesión»" width="450">
 
 
 #### Experiencia para empresas
@@ -1184,35 +1184,35 @@ La interfaz empresarial prioriza la publicación, gestión, seguimiento y liquid
 
 **Dashboard empresarial**
 
-<img src="../assets/images/mockups/MockUp4.png" width="450">
+<img src="../assets/images/mockups/MockUp4.png" alt="Diseño de la pantalla «Dashboard empresarial»" width="450">
 
 **Publicar nueva carga**
 
-<img src="../assets/images/mockups/MockUp6.png" width="450">
-<img src="../assets/images/mockups/MockUp6A.png" width="450">
+<img src="../assets/images/mockups/MockUp6.png" alt="Diseño de la pantalla «Publicar nueva carga»" width="450">
+<img src="../assets/images/mockups/MockUp6A.png" alt="Diseño de la pantalla «Publicar nueva carga»" width="450">
 
 **Mis Cargas**
 
-<img src="../assets/images/mockups/MockUp7.png" width="450">
+<img src="../assets/images/mockups/MockUp7.png" alt="Diseño de la pantalla «Mis Cargas»" width="450">
 
 **Cancelación de cargas**
 
-<img src="../assets/images/mockups/MockUp8.png" width="450">
-<img src="../assets/images/mockups/MockUp8A.png" width="450">
+<img src="../assets/images/mockups/MockUp8.png" alt="Diseño de la pantalla «Cancelación de cargas»" width="450">
+<img src="../assets/images/mockups/MockUp8A.png" alt="Diseño de la pantalla «Cancelación de cargas»" width="450">
 
 **Seguimiento de carga**
 
-<img src="../assets/images/mockups/MockUp9.png" width="450">
+<img src="../assets/images/mockups/MockUp9.png" alt="Diseño de la pantalla «Seguimiento de carga»" width="450">
 
 **Pago por servicio**
 
-<img src="../assets/images/mockups/MockUp10.png" width="450">
-<img src="../assets/images/mockups/MockUp11.png" width="450">
+<img src="../assets/images/mockups/MockUp10.png" alt="Diseño de la pantalla «Pago por servicio»" width="450">
+<img src="../assets/images/mockups/MockUp11.png" alt="Diseño de la pantalla «Pago por servicio»" width="450">
 
 **Confirmaciones de pago**
 
-<img src="../assets/images/mockups/MockUp12.png" width="450">
-<img src="../assets/images/mockups/MockUp12A.png" width="450">
+<img src="../assets/images/mockups/MockUp12.png" alt="Diseño de la pantalla «Confirmaciones de pago»" width="450">
+<img src="../assets/images/mockups/MockUp12A.png" alt="Diseño de la pantalla «Confirmaciones de pago»" width="450">
 
 
 #### Experiencia para transportistas
@@ -1221,42 +1221,42 @@ La experiencia del transportista está orientada a la búsqueda y aceptación de
 
 **Dashboard y búsqueda de fletes**
 
-<img src="../assets/images/mockups/MockUp5.png" width="450">
+<img src="../assets/images/mockups/MockUp5.png" alt="Diseño de la pantalla «Dashboard y búsqueda de fletes»" width="450">
 
 **Filtros de búsqueda**
 
-<img src="../assets/images/mockups/MockUp13.png" width="450">
+<img src="../assets/images/mockups/MockUp13.png" alt="Diseño de la pantalla «Filtros de búsqueda»" width="450">
 
 **Detalle del flete**
 
-<img src="../assets/images/mockups/MockUp14.png" width="450">
+<img src="../assets/images/mockups/MockUp14.png" alt="Diseño de la pantalla «Detalle del flete»" width="450">
 
 **Estado de cuenta y validación documental**
 
-<img src="../assets/images/mockups/MockUp15.png" width="450">
-<img src="../assets/images/mockups/MockUp18.png" width="450">
+<img src="../assets/images/mockups/MockUp15.png" alt="Diseño de la pantalla «Estado de cuenta y validación documental»" width="450">
+<img src="../assets/images/mockups/MockUp18.png" alt="Diseño de la pantalla «Estado de cuenta y validación documental»" width="450">
 
 **Perfil del transportista**
 
-<img src="../assets/images/mockups/MockUp16.png" width="450">
-<img src="../assets/images/mockups/MockUp19.png" width="450">
+<img src="../assets/images/mockups/MockUp16.png" alt="Diseño de la pantalla «Perfil del transportista»" width="450">
+<img src="../assets/images/mockups/MockUp19.png" alt="Diseño de la pantalla «Perfil del transportista»" width="450">
 
 **Carga de documentos**
 
-<img src="../assets/images/mockups/MockUp17.png" width="450">
+<img src="../assets/images/mockups/MockUp17.png" alt="Diseño de la pantalla «Carga de documentos»" width="450">
 
 **Mis Viajes**
 
-<img src="../assets/images/mockups/MockUp20.png" width="450">
+<img src="../assets/images/mockups/MockUp20.png" alt="Diseño de la pantalla «Mis Viajes»" width="450">
 
 **Seguimiento y llegada a destino**
 
-<img src="../assets/images/mockups/MockUp21.png" width="450">
-<img src="../assets/images/mockups/MockUp22.png" width="450">
+<img src="../assets/images/mockups/MockUp21.png" alt="Diseño de la pantalla «Seguimiento y llegada a destino»" width="450">
+<img src="../assets/images/mockups/MockUp22.png" alt="Diseño de la pantalla «Seguimiento y llegada a destino»" width="450">
 
 **Historial de viajes**
 
-<img src="../assets/images/mockups/MockUp23.png" width="450">
+<img src="../assets/images/mockups/MockUp23.png" alt="Diseño de la pantalla «Historial de viajes»" width="450">
 
 
 #### Aplicación del Design System y principios de diseño
@@ -1413,7 +1413,7 @@ Este recorrido representa el punto de entrada del transportista hacia la operaci
 
 A continuación veremos el funcionamiento preliminar de la aplicación por medio de un prototipo creado en la plataforma Figma, en donde se buscó reflejar el funcionamiento preliminar de los user flow diagrams mencionados anteriormente así como otras funciones básicas de la aplicación web:
 
-<img src="../assets/images/Graphics/Prototyping.png">
+<img src="../assets/images/Graphics/Prototyping.png" alt="Prototipo navegable de la aplicación web de LoadMatch">
 
 Video de presentación del prototipo actual en funcionamiento: 
 https://upcedupe-my.sharepoint.com/personal/u202310342_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu202310342%5Fupc%5Fedu%5Fpe%2FDocuments%2FDesarrollo%20de%20Open%20Source%20%2D%202026%2D2%2FPrototipo%5FLoadMatch%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ea560a59d%2D3e61%2D41f8%2Dbb60%2D1f2b1f0a5bbc"
