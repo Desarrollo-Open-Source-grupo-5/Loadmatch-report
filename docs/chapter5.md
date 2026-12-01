@@ -14,14 +14,14 @@ Para mantener la consistencia en el entorno de desarrollo y evitar discrepancias
 
 | Dominio                  | Herramienta / Estándar    | Propósito Técnico                                                                                    | Tipo de Acceso / Ruta                      | Imagen                                                                   |
 | ------------------------ | ------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------ |
-| **Project Management**   | Jira Software             | Gestión del Product Backlog, Sprints y estimación en Story Points para el seguimiento ágil.          | https://www.atlassian.com/es/software/jira | <img src="../assets/images/logos/LOGOJIRA.png" width="100" height="50">  |
-| **Product UX/UI Design** | Figma                     | Creación de wireframes, prototipos interactivos y diseño del sistema de componentes visuales.        | https://www.figma.com/es-la/               | <img src="../assets/images/logos/LOGOFIGMA.png" width="100" height="50"> |
-| **Frontend Structure**   | Semantic HTML5            | Estructuración semántica del Document Object Model (DOM) para optimización de accesibilidad y SEO.   | Estándar W3C                               | <img src="../assets/images/logos/LOGOHTML5.png" width="100" height="50"> |
-| **Frontend Styling**     | CSS3 (Grid/Flexbox)       | Diseño responsivo (Mobile-First), animaciones y maquetación sin dependencias de frameworks externos. | Estándar W3C                               | <img src="../assets/images/logos/LOGOCSS3.png" width="100" height="50">  |
-| **Frontend Logic**       | Vanilla JavaScript (ES6+) | Manipulación del DOM, validación de formularios asíncrona y control de eventos interactivos.         | Estándar ECMAScript                        | <img src="../assets/images/logos/LOGOJS.png" width="100" height="50">    |
-| **IDE**                  | Visual Studio Code        | Edición de código con extensiones de formateo (Prettier) y análisis estático de JS (ESLint).         | https://code.visualstudio.com/             | <img src="../assets/images/logos/VSLOGO.png" width="100" height="50">    |
-| **Version Control**      | Git + GitHub              | Gestión distribuida del código fuente, flujos de integración y revisión de pares (Pull Requests).    | https://github.com/                        | <img src="../assets/images/logos/GITLOGO.png" width="100" height="50">   |
-| **Comunicación**         | Google Meet               | Videollamadas para coordinación de equipo, reuniones remotas y presentaciones en tiempo real.        | https://meet.google.com/                   | <img src="../assets/images/logos/GMEETLOGO.png" width="100" height="50"> |
+| **Project Management**   | Jira Software             | Gestión del Product Backlog, Sprints y estimación en Story Points para el seguimiento ágil.          | https://www.atlassian.com/es/software/jira | <img src="../assets/images/logos/LOGOJIRA.png" alt="Jira" width="100" height="50">  |
+| **Product UX/UI Design** | Figma                     | Creación de wireframes, prototipos interactivos y diseño del sistema de componentes visuales.        | https://www.figma.com/es-la/               | <img src="../assets/images/logos/LOGOFIGMA.png" alt="Figma" width="100" height="50"> |
+| **Frontend Structure**   | Semantic HTML5            | Estructuración semántica del Document Object Model (DOM) para optimización de accesibilidad y SEO.   | Estándar W3C                               | <img src="../assets/images/logos/LOGOHTML5.png" alt="HTML5" width="100" height="50"> |
+| **Frontend Styling**     | CSS3 (Grid/Flexbox)       | Diseño responsivo (Mobile-First), animaciones y maquetación sin dependencias de frameworks externos. | Estándar W3C                               | <img src="../assets/images/logos/LOGOCSS3.png" alt="CSS3" width="100" height="50">  |
+| **Frontend Logic**       | Vanilla JavaScript (ES6+) | Manipulación del DOM, validación de formularios asíncrona y control de eventos interactivos.         | Estándar ECMAScript                        | <img src="../assets/images/logos/LOGOJS.png" alt="JavaScript" width="100" height="50">    |
+| **IDE**                  | Visual Studio Code        | Edición de código con extensiones de formateo (Prettier) y análisis estático de JS (ESLint).         | https://code.visualstudio.com/             | <img src="../assets/images/logos/VSLOGO.png" alt="Visual Studio Code" width="100" height="50">    |
+| **Version Control**      | Git + GitHub              | Gestión distribuida del código fuente, flujos de integración y revisión de pares (Pull Requests).    | https://github.com/                        | <img src="../assets/images/logos/GITLOGO.png" alt="Git" width="100" height="50">   |
+| **Comunicación**         | Google Meet               | Videollamadas para coordinación de equipo, reuniones remotas y presentaciones en tiempo real.        | https://meet.google.com/                   | <img src="../assets/images/logos/GMEETLOGO.png" alt="Google Meet" width="100" height="50"> |
 
 Para Sprint 2 se incorporaron Angular 22, Angular Material, TypeScript, RxJS y ngx-translate para las vistas y la internacionalización; JSON Server 0.17 para la API simulada; y Vercel y Render para publicar frontend y mock, respectivamente. Las dependencias y comandos reproducibles se mantienen en el `package.json` del frontend. El entorno local se inicia con `npm ci`, `npm run api` y, en otra terminal del mismo proyecto, `npm start`.
 
@@ -181,11 +181,11 @@ Cada versión se integra primero en `develop`, pasa por una rama `release/x.y.z`
 
 La primera versión de la Web Application se publica en Vercel: https://loadmatch-frontend-application.vercel.app/home. La configuración versionada en `vercel.json` identifica Angular como framework, ejecuta `npm run build` y publica `dist/loadmatch-frontend-application/browser`. Una regla de reescritura de `/(.*)` hacia `/index.html` permite abrir y recargar directamente las rutas del cliente.
 
-En el Sprint 2, Angular consumía el servicio de datos de demostración `platformProviderApiBaseUrl`, desplegado en Render con JSON Server. Desde el Sprint 3, la rama `develop` del frontend configura también `platformApiBaseUrl` para los Web Services de Spring Boot en Render. En una comprobación del flujo conviene identificar cuál de las dos URL recibió la solicitud. <https://loadmatch-api.onrender.com/api/v1> · <https://loadmatch-backend-application.onrender.com/api/v1>
+En el Sprint 2, Angular consumía el servicio de datos de demostración `platformProviderApiBaseUrl`, desplegado en Render con JSON Server. Desde el Sprint 3, la rama `develop` del frontend configura también `platformApiBaseUrl` para los Web Services de Spring Boot en Render. El [catálogo de demostración del Sprint 2](https://loadmatch-api.onrender.com/api/v1/vehicle-types) y el [contrato público del backend](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html) permiten consultar las dos implementaciones.
 
 El backend se construye con Maven y Java 27 en dos etapas. El contenedor activa el perfil `prod` y recibe la configuración de PostgreSQL desde el entorno de Render. Vercel genera el frontend con `npm run build` y publica `dist/loadmatch-frontend-application/browser`. El Anexo H reúne las URL operativas y la sección 5.2.4.7 contrasta la versión pública con el código integrado.
 
-El flujo de carga documental registra el archivo y su resultado de validación en PostgreSQL. El código de pagos integra la pasarela de prueba de PayPal. La demostración del ciclo completo de pago y calificación en la release final se identifica en la sección 5.2.4.5.
+El flujo documental registra el archivo y su resultado de validación en PostgreSQL. La sección 5.2.4.5 presenta la entrega confirmada en producción y los resultados de pago y calificación obtenidos con un viaje de prueba local.
 
 ---
 
@@ -339,7 +339,7 @@ La Landing Page se verificó en navegador a 1440, 1024, 768 y 390 px de ancho: s
 El Hero presenta la propuesta de encontrar transporte sin disponer de flota propia y diferencia las llamadas a la acción de empresa y transportista. La sección de indicadores muestra cifras de contexto atribuidas al MTC, presentadas como antecedentes del problema.
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding1.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding1.jpeg" alt="Portada de la landing de LoadMatch" width="600">
 </p>
 
 **2. Funcionamiento, catálogo de vehículos y beneficios por segmento**
@@ -347,7 +347,7 @@ El Hero presenta la propuesta de encontrar transporte sin disponer de flota prop
 La sección «Cómo funciona» contiene pestañas para empresas y transportistas, navegables con clic y con las flechas, Home y End del teclado. Desde el primer paso, el botón «Ver tipos de vehículos» lleva al catálogo (US13), que muestra furgoneta de carga (hasta 1 t), camión ligero (hasta 3 t) y camión mediano (hasta 5 t), con un aviso de que son datos de ejemplo. Las tarjetas posteriores presentan confianza y beneficios por segmento.
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding2.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding2.jpeg" alt="Funcionamiento del servicio y beneficios por segmento" width="600">
 </p>
 
 <p align="center">
@@ -361,11 +361,11 @@ La sección «Cómo funciona» contiene pestañas para empresas y transportistas
 Se incluyen tres testimonios identificados como contenido de ejemplo, con carrusel en móvil. La sección de precios describe la publicación gratuita, la comisión por servicio y la ausencia de membresía mensual.
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding3.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding3.jpeg" alt="Testimonios de los usuarios en la landing" width="600">
 </p>
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding3.3.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding3.3.jpeg" alt="Modelo de precios del servicio" width="600">
 </p>
 
 **4. Preguntas frecuentes y formulario de contacto**
@@ -375,7 +375,7 @@ El acordeón incluye cinco preguntas sobre costos, cobertura, validación de tra
 El formulario de contacto (US14) solicita nombre, correo, tipo de usuario y mensaje. Al enviarlo con campos vacíos o con un correo inválido, impide el envío y muestra el error debajo de cada campo; con datos válidos, muestra un mensaje de confirmación y limpia el formulario. Es un formulario de demostración: valida en el navegador y todavía no almacena los mensajes, lo que corresponde al contexto Contact del backend.
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding4.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding4.jpeg" alt="Sección de preguntas frecuentes y contacto" width="600">
 </p>
 
 <p align="center">
@@ -395,13 +395,13 @@ El formulario de contacto (US14) solicita nombre, correo, tipo de usuario y mens
 La selección inicial de idioma prioriza la preferencia guardada, luego el idioma del navegador y finalmente inglés. La página incluye un enlace para saltar al contenido principal, atributos ARIA, foco visible y contraste AA en los pares de color usados.
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding5ESP.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding5ESP.jpeg" alt="Versión de la landing en español" width="600">
 </p>
 
 </br>
 
 <p align="center">
-  <img src="../assets/images/landing/CapLanding5ENG.jpeg" width="600">
+  <img src="../assets/images/landing/CapLanding5ENG.jpeg" alt="Versión de la landing en inglés" width="600">
 </p>
 
 **6. Llamadas a la acción y videos**
@@ -710,7 +710,7 @@ El incremento incorpora las vistas de empresa y transportista que se describen a
 **Video de navegación del Sprint 2**
 **Link:** LoadMatch — Sprint 2 Execution Demo | Web Application: https://youtu.be/eCoQdmCrUJg.
 **Duración:** 4 minutos y 38 segundos, según el contador visible en la captura proporcionada por el equipo; está dentro del intervalo orientativo de 3–5 minutos por aplicación.
-**Disponibilidad:** la captura muestra el video como No listado. El acceso mediante enlace debe comprobarse antes de entregar.
+**Disponibilidad:** la captura muestra el video como No listado. YouTube reconoce el video mediante el enlace compartido.
 
 ![Captura del video de navegación del Sprint 2 con duración 4:38](../assets/images/sprint2/Sprint2Video.png)
 
@@ -771,7 +771,7 @@ Sprint 2 incorpora la publicación de la Web Application en Vercel y la configur
 | ------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------- |
 | Landing Page        | https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/ | Commits `a7479af` y `245b3b9`: ocho CTA hacia `/home`.         |
 | Web Application     | https://loadmatch-frontend-application.vercel.app/home                   | `vercel.json`, commit `e9a5352` y PR #16.                      |
-| API simulada        | https://loadmatch-api.onrender.com/api/v1                                | Configuración remota de producción, commit `9756bac` y PR #17. |
+| API simulada        | [Catálogo de vehículos de demostración](https://loadmatch-api.onrender.com/api/v1/vehicle-types) | Configuración remota de producción, commit `9756bac` y PR #17. |
 | Backend Spring Boot | Sin despliegue acreditado en esta entrega                                | Se mantiene separado del mock.                                 |
 
 **Configuración reproducible del frontend**
@@ -1051,87 +1051,50 @@ Los commits fechados el 3, 6 y 7 de noviembre suman **9 004 adiciones y 170 elim
 
 #### 5.2.3.5. Execution Evidence for Sprint Review
 
-Las siguientes capturas conservan las vistas del incremento AV2. Permiten reconocer la tarea de cada usuario. El contrato de los servicios y los registros del proveedor se presentan por separado en 5.2.3.6 y 5.2.3.7. Para acreditar una transacción pública de extremo a extremo se necesita además identificar la petición, su respuesta y la versión del despliegue.
+Las capturas de AV2 recorren tres tareas de LoadMatch desde las vistas de empresa y de transportista. Los ejemplos de publicación y búsqueda usan distintas cargas. En el último paso, el identificador LR-0002 permite seguir una misma solicitud desde la lista de la empresa hasta el historial del viaje.
 
-**Evidencia visual de ejecución:**
+**1. La empresa entra a su perfil y prepara una solicitud de carga.** En la pantalla de bienvenida se elige un perfil. Desde «Publicar carga», la empresa indica la ruta, las características de la carga, el vehículo requerido, la tarifa y el recojo.
 
-**1. Inicio de sesión y autenticación de usuarios**
-
-La vista de autenticación permite que empresas y transportistas ingresen con sus credenciales, validando la identidad contra el endpoint de tokens y redirigiendo al dashboard correspondiente según el rol del usuario.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Inicio de sesión en la Web Application.png"
-       alt="Inicio sesion"
-       width="800">
-  <br>
-  <em>Figura. Formulario de inicio de sesión de LoadMatch con validación de credenciales y redirección por rol.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Inicio de sesión en la Web Application.png" alt="Selector de perfiles de empresa y transportista de LoadMatch" width="800"><br>
+  <em>La pantalla de entrada ofrece las opciones «Enter as Shipper» y «Enter as Carrier».</em>
 </p>
 
-**2. Publicación de solicitud de carga sobre la API real**
-
-La pantalla permite que la empresa registre los datos del flete (origen, destino, dimensiones, peso y presupuesto ofrecido), para enviarlos al servicio de solicitudes de carga.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Publicacion solicitud de carga conectada a la API.png"
-       alt="Formulario de publicación de carga"
-       width="800">
-  <br>
-  <em>Figura. Formulario de publicación de solicitud de flete con validación de objetos de valor en backend.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Publicacion solicitud de carga conectada a la API.png" alt="Formulario de publicación con origen Lurín y destino Ate" width="800"><br>
+  <em>El formulario muestra la ruta Lurín → Ate y señala las direcciones de recojo y entrega que faltan para publicar.</em>
 </p>
 
-**3. Búsqueda geoespacial de fletes disponibles**
+**2. El transportista busca un flete y revisa sus requisitos.** Desde «Buscar fletes» puede elegir la ubicación, ajustar el radio de búsqueda y abrir «Ver detalles». En la ficha puede consultar el peso, el tipo de vehículo requerido y la tarifa antes de aceptar.
 
-La vista del transportista presenta los fletes publicados en Lima, calculando la distancia en kilómetros entre las coordenadas de la unidad y el punto de recojo mediante el servicio de matching con fórmula de Haversine.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Listado de fletes.png"
-       alt="Resultados de búsqueda de fletes"
-       width="800">
-  <br>
-  <em>Figura. Listado de fletes disponibles ordenados por proximidad geográfica con el cálculo del radio de cobertura.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Listado de fletes.png" alt="Resultados de búsqueda del transportista con origen de búsqueda en Callao" width="800"><br>
+  <em>La búsqueda desde Callao muestra las cargas en tarjetas, con la ruta, el peso y la tarifa de cada opción.</em>
 </p>
 
-**4. Aceptación de viaje por el transportista**
-
-El transportista visualiza el detalle técnico del flete, los requisitos de carga y procede a aceptar el servicio, generando la entidad Trip en el backend y asignando su unidad de transporte.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Aceptacion viaje tranportista.png"
-       alt="Vista del flujo de viaje"
-       width="800">
-  <br>
-  <em>Figura. Vista de confirmación y aceptación de viaje, actualizando el estado de la carga a asignada.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Aceptacion viaje tranportista.png" alt="Detalle del flete LR-0011 de Callao a Arequipa" width="800"><br>
+  <em>La ficha de LR-0011 indica que se requiere un tráiler para 28 000 kg. En esta captura el botón «Aceptar viaje» aparece deshabilitado.</em>
 </p>
 
-**5. Seguimiento del viaje y actualización de estados**
+**3. La empresa consulta el seguimiento.** En «Mis solicitudes de carga», Ferretería Industrial Sur selecciona LR-0002, de Arequipa a Cusco. Puede abrir el detalle para consultar el transportista asignado o ir a «Ver seguimiento» para revisar las etapas del viaje.
 
-La interfaz de trazabilidad permite que el transportista avance las etapas operativas del servicio (rumbo al recojo, en punto de recojo, en tránsito y entregado), actualizando la línea de tiempo en el dashboard de la empresa.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Actualizacion pedido recojo2.png"
-       alt="Actualización del pedido de recojo - Vista 2"
-       width="800">
-  <br>
-  <img src="../assets/images/sprint-review/Actualizacion pedido recojo1.png"
-       alt="Actualización del pedido de recojo - Vista 1"
-       width="800">
-  <br>
-  <em>Figura. Línea de tiempo de seguimiento de viaje con actualización del historial de estados.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Confirmación de entrega y gestión de vehículos.png" alt="Lista de cargas de la empresa con LR-0002 entregada" width="800"><br>
+  <em>La fila de LR-0002 figura como «Entregada» y ofrece «Ver detalle» y «Ver seguimiento».</em>
 </p>
 
-**6. Confirmación de entrega por la empresa y gestión de flota**
-
-La empresa valida la llegada de la carga en destino mediante el endpoint de confirmación de entrega. Asimismo, se verifica la gestión del catálogo de unidades vehiculares del transportista.
-
-<p align="center">
-  <img src="../assets/images/sprint-review/Confirmación de entrega y gestión de vehículos.png"
-       alt="Vista del flujo de viaje"
-       width="800">
-  <br>
-  <em>Figura. Pantalla de confirmación de entrega exitosa y resumen de unidades de transporte habilitadas.</em>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Actualizacion pedido recojo2.png" alt="Detalle de LR-0002 con los datos de la ruta y del transportista" width="800"><br>
+  <em>El detalle reúne los datos de la carga y del vehículo asignado a la ruta Arequipa → Cusco.</em>
 </p>
 
-**Material de AV2.** El Anexo I conserva la exposición en Microsoft Stream. La copia de la exposición dura 15:08 y contiene una presentación de IAM hacia el minuto 14. Para cerrar la evidencia de la Sprint Review 3, añadir en el Anexo G el enlace reproducible del recorrido de la aplicación y su duración, o identificar el tramo exacto si existe otra grabación que lo contiene.
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint-review/Actualizacion pedido recojo1.png" alt="Historial de LR-0002 con el viaje completado" width="800"><br>
+  <em>La línea de tiempo de la misma solicitud muestra las etapas desde la asignación hasta «Completado».</em>
+</p>
+
+El [Anexo G](anexos.md#anexo-g-video-de-sprint-review) referencia este recorrido por capturas.
 
 #### 5.2.3.6. Services Documentation Evidence for Sprint Review
 
@@ -1166,7 +1129,7 @@ El contrato público disponible al corte contiene **27 operaciones en 19 rutas**
 | `GET /api/v1/carriers/{carrierId}` | Ruta `carrierId` | `200`. Perfil con `enablementStatus` y `canAcceptTrips`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/getCarrierById> |
 | `PUT /api/v1/carriers/{carrierId}` | Ruta `carrierId`, JSON `UpdateCarrierProfileResource` | `200, 400, 404`. Refleja los datos actualizados de contacto y de operación. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/updateCarrierProfile> |
 | `GET /api/v1/carriers` | Consulta `userId` | `200`. Perfil del transportista asociado al identificador de cuenta. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/getCarrierByUserId> |
-| `POST /api/v1/carriers/{carrierId}/enablement` | Ruta `carrierId` | `200`. Registra la habilitación del transportista en el flujo de AV2. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/enableCarrier> |
+| `POST /api/v1/carriers/{carrierId}/enablement` | Ruta `carrierId` | `200`. En AV2 se solicitaba la habilitación por esta ruta. En TB2 se actualiza al validar los documentos. | [Controlador de AV2, v1.3.0](https://raw.githubusercontent.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/b39a3745607268d93987e2e5801707f06a8148ef/src/main/java/com/cargolinklabs/loadmatch/platform/profiles/interfaces/rest/CarriersController.java) |
 | `POST /api/v1/load-requests` | JSON `CreateLoadRequestResource` | `201, 400`. Publica la solicitud con origen, destino, peso, dimensiones, tipo de carga y tarifa. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Load%20Requests/createLoadRequest> |
 | `GET /api/v1/load-requests` | Consulta `shipperId` | `200`. Lista las solicitudes de la empresa y el estado de cada carga. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Load%20Requests/getLoadRequestsByShipperId> |
 | `GET /api/v1/load-requests/{loadRequestId}` | Ruta `loadRequestId` | `200`. Devuelve el detalle de una solicitud, incluidos `weightKg`, `currency` y `status`. | <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Load%20Requests/getLoadRequestById> |
@@ -1194,7 +1157,7 @@ Para el cierre del Sprint 3 se consolidó una arquitectura de despliegue compues
 | ------------------------ | --------------------- | ------------------------------------------------------------------------ | --------------------- |
 | Landing Page             | GitHub Pages          | https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/ | Activo (Live)         |
 | Web Application          | Vercel                | https://loadmatch-frontend-application.vercel.app/                       | Activo (Live)         |
-| Web Services (API)       | Render                | https://loadmatch-backend-application.onrender.com/                      | Activo (Live)         |
+| Web Services (API)       | Render                | [Documentación pública](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html) | Activo (Live)         |
 | Base de Datos Relacional | Render PostgreSQL     | Host interno gestionado / Puerto 5432 / DB: loadmatch                    | Activo (Live)         |
 
 **1. Despliegue de los Web Services y PostgreSQL en Render**
@@ -1437,15 +1400,79 @@ El PR 37 del backend incorporó la carga de documentos y el PR 38 las pruebas de
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
-El recorrido del Sprint Review comienza con dos cuentas de prueba, una de empresa y otra de transportista. El mismo viaje permite observar qué información puede consultar cada participante y qué cambia después de una acción.
+El 30 de noviembre, Ismael Simon y Pepo Store recorrieron el mismo viaje desde sus cuentas de transportista y empresa en la aplicación publicada en Vercel. La solicitud **LR-ffd42ab3-dabf-4075-98ff-d7f217eee430**, de Lima a Ate, corresponde al traslado de 800 kg de escritorios en un furgón por S/ 2 000. El identificador vincula las pantallas de ambos roles.
 
-| Paso | Qué se debe observar | Evidencia disponible al 29/11 |
-| --- | --- | --- |
-| 1. Registrar e iniciar sesión | La empresa y el transportista llegan a su propia vista. Al salir, una ruta privada vuelve a exigir sesión. | Registro, guardas y cierre integrados en la Web. El Anexo K.8 muestra el punto de entrada público. |
-| 2. Cargar documentos | El transportista sube licencia, SOAT y tarjeta de propiedad. Una carga válida devuelve su estado. Un documento vencido o una placa incompatible impiden completar la validación. | Backend de documentos integrado en PR 37. El frontend PR 34 y la habilitación automática del backend PR 39 estaban en revisión. |
-| 3. Reportar un incidente y consultarlo | El transportista presenta el incidente de un viaje con evidencia. La empresa consulta el historial del mismo viaje desde su propia sesión. | Backend PR 26 y frontend PR 23. El Anexo J.5 identifica ambas tareas. |
-| 4. Consultar la campana | El receptor ve el contador de no leídas, abre la campana y puede marcar los avisos como leídos. | Captura de ejecución local abajo. El PR 26 del frontend incluye pruebas del contador y de la lectura. |
-| 5. Pagar y calificar | Con el viaje entregado, la empresa consulta el resultado del pago de prueba. Cada participante registra su calificación y puede consultar la reputación de su contraparte. | Backend PR 33, 35 y 36. Frontend PR 31 a 33. Falta registrar el recorrido entre las dos cuentas en la versión publicada. |
+**1. El transportista intenta aceptar el viaje con los documentos pendientes.** En «My documents» se muestra el estado de la licencia, el SOAT y la tarjeta de propiedad. Al intentar aceptar la carga, Ismael recibe un aviso con acceso directo a esa pantalla.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/14-transportista-documentos-sin-cargar.png" alt="Cuenta de Ismael con cero de tres documentos aprobados" width="800"><br>
+  <em>En la cuenta del transportista, los tres documentos figuran como «Not uploaded» y el contador marca 0 de 3 aprobados.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/15-transportista-aceptacion-bloqueada.png" alt="Aviso de validación al intentar aceptar el viaje Lima → Ate" width="800"><br>
+  <em>En el detalle del viaje, LoadMatch solicita completar la validación y ofrece «Go to My Documents».</em>
+</p>
+
+**2. El transportista verifica la aprobación y consulta el viaje en curso.** Tras la carga de los documentos, el contador muestra 3 de 3 aprobados. La misma solicitud aparece en «My Trips» con el furgón T5U-316.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/16-transportista-documentos-aprobados.png" alt="Licencia, SOAT y tarjeta de propiedad aprobados en la cuenta de Ismael" width="800"><br>
+  <em>Los tres documentos figuran como «Approved» y muestran el 30/11/2026 como fecha de carga.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/17-transportista-viaje-en-curso.png" alt="Viaje de escritorios en curso con el furgón T5U-316 y estado en camino al recojo" width="800"><br>
+  <em>En «My Trips» el estado actual es «On the way to the pickup point». «At pickup point» aparece como siguiente estado disponible.</em>
+</p>
+
+**3. La empresa comprueba el avance del mismo viaje.** Pepo Store localiza la solicitud de escritorios en «My Loads» y abre «View tracking». La lista muestra la asignación de la carga y el seguimiento detalla en qué etapa se encuentra el transportista.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/18-empresa-cargas-asignadas.png" alt="Lista de Pepo Store con la carga de escritorios Lima → Ate asignada" width="800"><br>
+  <em>La fila de los 800 kg de escritorios muestra «Assigned» y ofrece «View tracking».</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/19-empresa-seguimiento-del-viaje.png" alt="Seguimiento de Pepo Store con Ismael y el furgón T5U-316 en camino al recojo" width="800"><br>
+  <em>El seguimiento identifica a Ismael Simon y al furgón T5U-316. La línea de tiempo marca «On the way to the pickup point», el mismo estado que ve el transportista.</em>
+</p>
+
+**4. El transportista reporta un accidente y la empresa recibe el aviso.** Ismael adjuntó evidencia al incidente del viaje Lima → Ate. En «My Trips», el viaje pasó a «Delayed». La campana de Pepo Store mostró un nuevo aviso urgente y conservó las notificaciones anteriores de aceptación de carga.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/20-incidente-transportista.png" alt="Viaje retrasado con incidente y evidencia descargable" width="300"><br>
+  <em>En la cuenta del transportista aparecen el motivo del retraso y la opción para descargar la evidencia.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/21-aviso-incidente-empresa.png" alt="Aviso urgente de retraso en la campana de Pepo Store" width="410"><br>
+  <em>En la cuenta de la empresa, «Trip delayed by an incident» distingue el aviso urgente de los avisos de aceptación.</em>
+</p>
+
+**5. La empresa confirma la recepción y el transportista consulta su historial.** Una vez reportada la entrega, Pepo Store pudo revisar la evidencia y confirmar la recepción. El seguimiento registró «Completed». La empresa encontró la carga como entregada en su lista y el transportista encontró ese mismo servicio en su historial.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/22-confirmar-recepcion.png" alt="Entrega reportada con el botón para confirmar la recepción" width="790"><br>
+  <em>En «Delivered», Pepo Store tiene acceso a la evidencia de entrega y a «Confirm receipt».</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/23-seguimiento-completado.png" alt="Línea de tiempo completada del viaje de escritorios" width="790"><br>
+  <em>El seguimiento conserva el incidente y los estados posteriores hasta la confirmación de recepción.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/24-carga-entregada.png" alt="Carga entregada en la lista de la empresa" width="790"><br>
+  <em>La solicitud de escritorios de Lima a Ate figura como «Delivered» en «My load requests».</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/25-historial-completado.png" alt="Servicio completado en el historial del transportista" width="790"><br>
+  <em>El historial conserva el mismo identificador de solicitud, la empresa y la tarifa acordada de S/ 2 000.</em>
+</p>
+
+**Pago y calificaciones en el entorno de pruebas.** En un viaje de prueba separado, el backend registró un pago con proveedor simulado (HTTP 201, estado `COMPLETED`) y una calificación de cada participante (HTTP 201). La consulta de calificaciones devolvió HTTP 200. La [sección 5.2.4.6](#5246-services-documentation-evidence-for-sprint-review) incluye las respuestas del pago y la calificación para el mismo identificador de viaje de prueba. En el viaje público de Pepo Store, el importe del historial corresponde a la tarifa del servicio. El cobro y las calificaciones de ese viaje quedan sin evidencia pública.
 
 ![Ejecución local de la campana de notificaciones de LoadMatch](../assets/images/sprint4/08-ejecucion-local-campana-T71.png)
 
@@ -1453,17 +1480,13 @@ El recorrido del Sprint Review comienza con dos cuentas de prueba, una de empres
 
 **Prueba con ambos roles.** El PR 27 del frontend registra ocho pruebas de perfiles e incidentes y una comprobación local de extremo a extremo. El transportista inició sesión, adjuntó un PNG y vio el viaje con estado `Delayed`. La empresa abrió el seguimiento y descargó el archivo original. En esa prueba la pantalla «Mis cargas» todavía consultaba JSON Server, por lo que se accedió al seguimiento mediante su URL directa. El PR 34 registra, por separado, carga local de PDF y PNG, descarga de PDF y rechazo de formatos o tamaños inválidos. <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/27> · <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/pull/34>
 
-**Figuras por incorporar después del despliegue.** Registrar el mismo viaje con dos cuentas de prueba. Cada pie de figura debe indicar el rol, la operación y el entorno que se ve.
+La vista móvil de la campana corresponde a la ejecución local. Las capturas de los pasos 4 y 5 corresponden al recorrido de las dos cuentas en la aplicación desplegada.
 
-- **Transportista, documentos.** Estado antes de subir el archivo y resultado de validación después de la carga.
-- **Empresa, incidente y aviso.** Detalle del viaje tras el reporte y campana de la cuenta destinataria. Incluir la vista móvil para documentar cómo se consulta el aviso.
-- **Empresa y transportista, pago y calificación.** Resultado del pago de prueba y valoración asociada al mismo viaje.
-
-**Video pendiente de la Sprint Review 4.** En el Anexo G se reserva el lugar para el enlace, la duración y los minutos de los cinco pasos. El video de la exposición TB2 se registra por separado en el Anexo I.
+El [Anexo G](anexos.md#anexo-g-video-de-sprint-review) referencia el recorrido por capturas. La exposición de TB2 está en el [Anexo I](anexos.md#anexo-i-videos-de-exposiciones).
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
-La base de rutas del servicio es `/api/v1`. La siguiente selección corresponde a los controladores del backend en `develop`. Las rutas privadas usan la sesión de la aplicación. El documento OpenAPI disponible en Render al corte describe una versión anterior del servicio.
+La API utiliza el prefijo `/api/v1`. Las operaciones privadas requieren una sesión. El contrato publicado en Render al cierre incluye los grupos de incidentes, notificaciones, pagos, calificaciones y documentos que se describen a continuación.
 
 | Operación | Datos de entrada | Resultado documentado en el código |
 | --- | --- | --- |
@@ -1478,35 +1501,60 @@ La base de rutas del servicio es `/api/v1`. La siguiente selección corresponde 
 | `POST /payments` y `GET /payments?tripId={id}` | Para crear: `tripId`, `totalAmount`, `method` y `paymentToken` de prueba. | `201` con el estado que devuelve la pasarela. `409` ante cobro duplicado o en curso y `422` si el viaje aún no se completó. |
 | `POST /ratings` y `GET /ratings?rateeId={id}` | Al crear: `tripId`, `raterId`, `raterType`, `score` de 1 a 5 y comentario opcional. | `201` al registrar y `409` en un segundo intento del mismo participante para el viaje. La consulta lista las calificaciones del destinatario. |
 
-**Ejemplos de lectura del contrato.** Una consulta del contador devuelve un objeto como `{"unreadCount":2}`. Después de marcar los avisos, la escritura responde `204` sin cuerpo y se puede repetir la consulta para observar el nuevo conteo. Un incidente admite `MECHANICAL_FAILURE`, `ROAD_BLOCKAGE` o `ACCIDENT`. La respuesta identifica el incidente con `id` y expone `evidenceUrl` para que un participante autorizado consulte la evidencia. Otros fragmentos de respuesta ilustran cómo leer cada operación. Un tipo de documento puede incluir `"code":"DRIVER_LICENSE"` y `"requiresExpiration":true`. Al subir un archivo, `validationStatus` y `rejectionReasonCode` permiten saber si el documento se aprobó o por qué fue rechazado. Un pago distingue el importe cobrado (`totalAmount`), la comisión (`platformFee`), el abono al transportista (`payoutAmount`) y el estado (`status`). Una calificación devuelve `score`, `raterType` y el identificador de la contraparte (`rateeId`). Son campos del contrato de desarrollo.
+**Ejemplos de lectura del contrato.** Una consulta del contador devuelve un objeto como `{"unreadCount":2}`. Después de marcar los avisos, la escritura responde `204` sin cuerpo y se puede repetir la consulta para observar el nuevo conteo. Un incidente admite `MECHANICAL_FAILURE`, `ROAD_BLOCKAGE` o `ACCIDENT`. La respuesta identifica el incidente con `id` y expone `evidenceUrl` para que un participante autorizado consulte la evidencia. Otros fragmentos de respuesta ilustran cómo leer cada operación. Un tipo de documento puede incluir `"code":"DRIVER_LICENSE"` y `"requiresExpiration":true`. Al subir un archivo, `validationStatus` y `rejectionReasonCode` permiten saber si el documento se aprobó o por qué fue rechazado. Un pago distingue el importe cobrado (`totalAmount`), la comisión (`platformFee`), el abono al transportista (`payoutAmount`) y el estado (`status`). Una calificación devuelve `score`, `raterType` y el identificador de la contraparte (`rateeId`). Estos campos pueden consultarse en el contrato OpenAPI.
 
-**Cómo ubicar las operaciones del Sprint 4.** En Swagger local (`/swagger-ui/index.html`), las acciones de `Trips` se identifican como `reportIncident`, `getIncidents` y `downloadEvidence`. En `Notifications` están `getNotifications`, `getUnreadCount` y `markAllAsRead`. En `Payments`, `createPayment` y `getPaymentsByTripId`. En `Ratings`, `registerRating` y `getRatingsByRatee`. Para documentos, los controladores exponen `getDocumentTypes`, `upload`, `getCarrierDocuments` y `getFile`. La sesión y el registro ya se pueden localizar en la documentación pública. <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Tokens/generateToken> · <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Shippers/registerShipper> · <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Carriers/registerCarrier>
+Swagger permite abrir directamente el [registro de incidentes](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Trips/reportIncident), el [contador de notificaciones](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Notifications/getUnreadCount), la [consulta de pagos](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Payments/getPaymentsByTripId) y las [calificaciones recibidas](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html#/Ratings/getRatingsByRatee).
 
 **Consulta pública reproducida el 29/11.** Una llamada `GET /api/v1/vehicle-types` devolvió el tipo `Camioneta` con `maxWeightKg: 1000` y la descripción «Camioneta para cargas ligeras». Este catálogo se puede consultar directamente. <https://loadmatch-backend-application.onrender.com/api/v1/vehicle-types>
 
-**Comprobación pública.** El documento OpenAPI consultado el 29/11 declaraba la versión 0.1.0 del servicio y contenía 19 rutas. Incluía cargas, vehículos, perfiles y viajes. El listado de esa consulta todavía no incluía las rutas de incidentes, campana, pagos y calificaciones de este sprint. El Anexo K.9 conserva la captura pública. <https://loadmatch-backend-application.onrender.com/v3/api-docs> · <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html>
+El 29 de noviembre, el documento OpenAPI de Render contenía 19 rutas. El 30 de noviembre, después del despliegue de `1252abd`, el mismo documento contenía **28 rutas distintas** y conservaba `0.1.0` en el campo `info.version`. Entre las rutas publicadas se encuentran las de incidentes, notificaciones, pagos y calificaciones. [Contrato OpenAPI de Render](https://loadmatch-backend-application.onrender.com/v3/api-docs).
 
 ![Ejecución en Swagger de GET vehicle-types en Render con respuesta HTTP 200](../assets/images/sprint4/13-swagger-catalogo.jpg)
 
 *Interacción capturada el 29 de noviembre. Swagger muestra la URL consultada, el HTTP 200 y la capacidad máxima en kilogramos de cada tipo de vehículo.*
 
-Los controladores de este incremento pueden contrastarse en el repositorio del API. En particular, `1098433` incorpora la documentación de incidentes, `dd127ec` la de notificaciones, `acdba5f` expone pagos y `b3f03c0` expone calificaciones. Para abrir el contrato de esa rama en un entorno local, la ruta de Swagger es <http://localhost:8080/swagger-ui/index.html>. Repositorio: <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/tree/develop>.
+El historial del backend vincula las operaciones de incidentes con `1098433`, las notificaciones con `dd127ec`, los pagos con `acdba5f` y las calificaciones con `b3f03c0`. [Repositorio del backend](https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application).
 
-**Evidencia posterior al release.** Añadir una captura de Swagger con un ejemplo expandido de solicitud y respuesta de una de las nuevas operaciones, su código HTTP y la versión publicada.
+En Swagger se ejecutó una consulta autenticada del contador con una cuenta de prueba del backend local. La captura conserva la URL de la petición, el código HTTP y el cuerpo de la respuesta.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/28-swagger-contador-local.png" alt="Respuesta local de Swagger a la consulta del contador de no leídas" width="790"><br>
+  <em>El contador de notificaciones respondió HTTP 200 para la empresa de prueba. La versión desplegada expone la misma operación en Render.</em>
+</p>
+
+**Pago y calificación del mismo servicio de prueba.** En el entorno local, la consulta de pagos recuperó un pago simulado de S/ 650. La empresa otorgó al transportista cinco puntos. El campo <code>tripId</code> de ambas respuestas permite comprobar que se trata del mismo viaje.
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/29-swagger-pago-local.png" alt="Consulta local del pago completado de 650 soles" width="780"><br>
+  <em>Swagger devuelve HTTP 200, un total de S/ 650, una comisión de S/ 65 y un abono calculado de S/ 585 con el proveedor simulado.</em>
+</p>
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/30-swagger-calificacion-local.png" alt="Calificación de la empresa sobre el mismo viaje de prueba" width="780"><br>
+  <em>La consulta de calificaciones devuelve HTTP 200. La reseña identifica al evaluador como SHIPPER y registra cinco puntos.</em>
+</p>
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
-El 29 de noviembre se pudo abrir la landing, la aplicación pública y el contrato de Render. La configuración del proveedor y el estado de la release permiten identificar hasta qué incremento llega esa comprobación.
+El 30 de noviembre se comprobó la publicación de los tres productos y se contrastaron los identificadores de despliegue de Vercel y Render con el recorrido de la sección 5.2.4.5.
 
-| Producto | Qué estaba publicado al corte | Evidencia |
+| Producto | Versión o resultado observado | Enlace |
 | --- | --- | --- |
-| Landing Page | GitHub Pages sirve el sitio desde `main`. La referencia de esa rama era `245b3b9`. Los dos espacios de video conservaban el aviso de próxima publicación y los reproductores estaban comentados en el HTML. | Anexo E y URL de la landing. <https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/> |
-| Web Application | Vercel responde en `/home`. El proyecto usa el build de Angular y redirige las rutas del cliente a `index.html`. En GitHub, `main` apuntaba a `9756bac` y `develop` a `7ead7d8`. | Anexo K.8. La pantalla de inicio demuestra acceso al sitio. <https://loadmatch-frontend-application.vercel.app/home> |
-| Web Services | Render sirve Swagger y el documento OpenAPI. En GitHub, `main` apuntaba a `b39a374` y `develop` a `89d431e`. La etiqueta `v1.3.0` estaba publicada. | Anexos H y K.9. La versión de la API se comprueba en el documento que sirve Render. <https://loadmatch-backend-application.onrender.com/v3/api-docs> |
+| Landing Page | GitHub Pages muestra los reproductores del producto y del equipo en «Conoce LoadMatch». El Anexo E conserva la captura. | [Landing pública](https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/) |
+| Web Application | Vercel muestra un despliegue de producción de `main` en estado `Ready`, commit `f577283`. | [Aplicación pública](https://loadmatch-frontend-application.vercel.app/) |
+| Web Services | Render muestra `Deploy succeeded · Live` para el commit `1252abd`. El contrato incluye los servicios del Sprint 4. | [Swagger público](https://loadmatch-backend-application.onrender.com/swagger-ui/index.html) |
 
-T61 prevé integrar la release en `main`, etiquetarla como `v1.4.0`, sincronizar `develop` y desplegar el backend. Al corte, T61 seguía por hacer y GitHub aún no mostraba la etiqueta `v1.4.0`. Los SHA de las ramas identifican código del repositorio. El SHA servido por cada proveedor se acredita con su registro de despliegue. <https://upc-team-m57tll9j.atlassian.net/browse/US-130> · <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/tags>
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/26-render-produccion.png" alt="Render muestra la versión activa del backend" width="790"><br>
+  <em>Render registra el despliegue manual de 1252abd el 30/11/2026 a las 20:33, hora de Lima. Duración del despliegue: 3 min 34 s.</em>
+</p>
 
-**Evidencia de cierre pendiente.** Incorporar los registros de Render y Vercel que identifiquen los commits desplegados y sus fechas, el enlace de la etiqueta final y la captura del resultado de una operación nueva desde la aplicación pública. Los datos de conexión deben quedar fuera de la captura.
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/27-vercel-produccion.png" alt="Vercel muestra el despliegue de producción del frontend" width="790"><br>
+  <em>Vercel identifica la rama main, el commit f577283 y el dominio público de la aplicación.</em>
+</p>
+
+GitHub conserva las etiquetas del [backend v1.4.0](https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-backend-application/releases/tag/v1.4.0) y del [frontend v0.2.0](https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/releases/tag/v0.2.0). Los registros de los proveedores corresponden a los parches posteriores a esas etiquetas.
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
@@ -1652,7 +1700,7 @@ Estos flujos constituyen el diseño de validación del segmento. Su ejecución e
 
 ### 5.3.2. Registro de Entrevistas
 
-A continuación, se presenta el registro de las cuatro entrevistas realizadas, organizado según el segmento objetivo correspondiente. Cada registro incluye los datos disponibles del participante, evidencia visual, enlace de grabación, tiempo de inicio, duración y resumen de los principales hallazgos.
+Se registraron cuatro entrevistas de validación: tres con usuarios del segmento de empresas y una con una transportista. Los resultados del segmento de transportistas describen la experiencia de la participante entrevistada. Cada registro incluye los datos disponibles del participante, evidencia visual, enlace de grabación, tiempo de inicio, duración y resumen de los principales hallazgos.
 
 #### Segmento 1: Shippers
 
@@ -1663,7 +1711,7 @@ A continuación, se presenta el registro de las cuatro entrevistas realizadas, o
 | Nombre              | Ronald                                                                                                                                                                                                                                                                                                                                                      |
 | Apellidos           | Cortez                                                                                                                                                                                                                                                                                                                                                      |
 | Edad                | 26 años                                                                                                                                                                                                                                                                                                                                                     |
-| Distrito            | Pendiente de confirmar                                                                                                                                                                                                                                                                                                                                      |
+| Distrito            | Sin dato registrado                                                                                                                                                                                                                                                                                                                                      |
 | Segmento objetivo   | Shippers                                                                                                                                                                                                                                                                                                                                                    |
 | Evidencia           | <img src="../assets/images/sprint3/validation/entrevista_ronald.png" alt="Evidencia de entrevista de validación de Ronald Cortez" width="600">                                                                                                                                                                                                              |
 | Enlace del video    | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQA6RafZoub6QoU_Xk0nyzvaAf8H7tHmj80k_ZUXtpzwg0c?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=DBcMuw> |
@@ -1687,7 +1735,7 @@ Como oportunidades de mejora, propuso incorporar una guía interactiva para usua
 | Nombre              | Víctor                                                                                                                                                                                                                                                                                                             |
 | Apellidos           | Miñope                                                                                                                                                                                                                                                                                                             |
 | Edad                | 26 años                                                                                                                                                                                                                                                                                                            |
-| Distrito            | Pendiente de confirmar                                                                                                                                                                                                                                                                                             |
+| Distrito            | Sin dato registrado                                                                                                                                                                                                                                                                                             |
 | Segmento objetivo   | Shippers                                                                                                                                                                                                                                                                                                           |
 | Evidencia           | <img src="../assets/images/sprint3/validation/entrevista_victor.png" alt="Evidencia de entrevista de validación de Víctor Miñope" width="600">                                                                                                                                                                     |
 | Enlace del video    | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDE2m_jYOlUTa72ZcIaFthRAaj_zb7DpDFhMMs7NJuur_0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvXNpbmVzcyIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=IQvh8v> |
@@ -1704,14 +1752,14 @@ Entre sus recomendaciones, planteó diferenciar visualmente algunos botones, inc
 
 ---
 
-**Entrevista de Validación N.º 3 — Jeanette (identidad por confirmar)**
+**Entrevista de Validación N.º 3 — Participante del negocio de repostería**
 
 | Campo               | Información                                                                                                                                                                                                                                                                                                                                                          |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nombre              | Jeanette (por confirmar)                                                                                                                                                                                                                                                                                                                                             |
-| Apellidos           | Pendiente de confirmar                                                                                                                                                                                                                                                                                                                                               |
-| Edad                | Pendiente de confirmar                                                                                                                                                                                                                                                                                                                                               |
-| Distrito            | Breña (ubicación del negocio; residencia por confirmar)                                                                                                                                                                                                                                                                                                              |
+| Nombre              | Pilar, nombre usado en la grabación                                                                                                                                                                                                                                                                                                                                             |
+| Apellidos           | Sin dato registrado                                                                                                                                                                                                                                                                                                                                               |
+| Edad                | Sin dato registrado                                                                                                                                                                                                                                                                                                                                               |
+| Distrito            | Negocio en Breña. Distrito de residencia sin registrar                                                                                                                                                                                                                                                                                                              |
 | Segmento objetivo   | Shippers                                                                                                                                                                                                                                                                                                                                                             |
 | Evidencia           | <img src="../assets/images/sprint3/validation/entrevista_jeanette.png" alt="Evidencia de entrevista de validación del segmento Shippers" width="600">                                                                                                                                                                                                                |
 | Enlace del video    | <https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDoVyjVhOO6Rr3q3doOJRh8AT0PGcCfC2_MUgE4ed8wX4Y?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FiSSsQ> |
@@ -1730,7 +1778,7 @@ También señaló la importancia de mostrar confirmaciones claras después de pu
 
 La sesión fue conducida mediante navegación del entrevistador, por lo que sus observaciones reflejan principalmente la evaluación de una demostración guiada y no la ejecución autónoma de todos los flujos.
 
-**Observación de identificación:** en la grabación el entrevistador se dirige a la participante como Pilar. Debe confirmarse si Jeanette es el nombre correcto antes de la entrega final.
+La ficha conserva el nombre con el que el entrevistador se dirige a la participante en la grabación.
 
 ---
 
@@ -1762,7 +1810,7 @@ La confianza fue uno de los principales factores identificados. Carmen señaló 
 
 La participante mostró interés en utilizar LoadMatch, aunque consideró necesario probar previamente una operación completa y conocer las condiciones del servicio. Como primera experiencia, preferiría realizar un viaje corto antes de incorporar la plataforma de manera habitual a su trabajo.
 
-**Observación:** este resumen se basa en la síntesis proporcionada para la entrevista. La puntuación de disposición de uso de 4/5 aparece como propuesta del guion y debe confirmarse en la grabación antes de registrarse como respuesta efectiva.
+**Observación:** este resumen se basa en la síntesis proporcionada para la entrevista. El guion proponía 4/5. La síntesis registra la valoración de Carmen en sus propios términos y excluye ese puntaje del análisis.
 
 ---
 
@@ -1779,7 +1827,7 @@ Los problemas se identificaron a partir de dos fuentes: lo que los participantes
 | **SECCIÓN** | 7729 |
 | **PROFESOR** | Mori Paiva, Hugo Allan |
 | **AUDITOR** | CargoLink Labs |
-| **CLIENTE(S)** | Ronald Cortez, Víctor Miñope, participante del negocio de repostería (Jeanette) y Carmen Rosa Rojas |
+| **CLIENTE(S)** | Ronald Cortez, Víctor Miñope, participante del negocio de repostería y Carmen Rosa Rojas |
 | **SITE O APP A EVALUAR** | LoadMatch: Landing Page (<https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/>) y Frontend Web Application (<https://loadmatch-frontend-application.vercel.app/>) |
 
 <p align="center">
@@ -2224,7 +2272,7 @@ Por producto, trece hallazgos afectan a la Web Application y cinco a la Landing 
   <em>Tabla: Cantidad de hallazgos por tipo de heurística</em>
 </p>
 
-Los hallazgos de mayor prioridad impiden completar el ciclo principal del servicio: un nuevo usuario no encuentra cómo crear su cuenta, el transportista no puede aceptar un flete y la empresa no puede confirmar la recepción para pasar al pago y a la calificación. En el mismo nivel de prioridad se encuentran los mensajes de error redactados para el equipo de desarrollo, la pantalla de perfiles de demostración que permite entrar como otra empresa, la falta de opciones para describir mercancía delicada, la pérdida de datos al recargar el formulario, la escasa información de verificación entre empresas y transportistas y el botón deshabilitado para subir documentos renovados.
+En la evaluación de AV2 se observaron los siguientes obstáculos para completar el servicio: un nuevo usuario no encuentra cómo crear su cuenta, el transportista no puede aceptar un flete y la empresa no puede confirmar la recepción para pasar al pago y a la calificación. En el mismo nivel de prioridad se encuentran los mensajes de error redactados para el equipo de desarrollo, la pantalla de perfiles de demostración que permite entrar como otra empresa, la falta de opciones para describir mercancía delicada, la pérdida de datos al recargar el formulario, la escasa información de verificación entre empresas y transportistas y el botón deshabilitado para subir documentos renovados.
 
 Asimismo, se identificaron oportunidades de mejora en la consistencia del idioma español, la visualización del seguimiento en un mapa, el acceso a ayuda y soporte, la claridad de la barra superior en pantallas móviles y la coherencia entre lo que promete la Landing Page y lo que ofrece la aplicación.
 
@@ -2232,7 +2280,7 @@ Asimismo, se identificaron oportunidades de mejora en la consistencia del idioma
 
 Las entrevistas de validación y la inspección muestran que LoadMatch cuenta con elementos valorados positivamente: una interfaz ordenada y minimalista, menús fáciles de identificar, un formulario de publicación que resume los campos pendientes y valida el peso y la fecha de recojo, estados de carga comprensibles y una adaptación correcta a pantallas móviles. Ronald Cortez y Víctor Miñope completaron la publicación de una carga y expresaron una disposición favorable hacia el uso de la plataforma, con calificaciones de 5 y 4 sobre 5, respectivamente.
 
-Sin embargo, el producto aún no permite completar de principio a fin el servicio que promete. Se recomienda atender las mejoras en el siguiente orden:
+En la versión evaluada durante AV2, los usuarios encontraron bloqueos al completar el servicio. De esa evaluación surgieron las siguientes prioridades.
 
 1. Habilitar el registro desde la Landing Page y la pantalla de inicio de sesión (problema 1).
 2. Habilitar la aceptación de fletes y la confirmación de recepción, y enlazar el pago y la calificación (problemas 2 y 3).
@@ -2243,11 +2291,13 @@ Sin embargo, el producto aún no permite completar de principio a fin el servici
 7. Mantener la interfaz y los datos en español de forma consistente (problemas 10 y 11).
 8. Agregar el mapa de seguimiento, la ayuda y un canal de soporte real, y ajustar la barra móvil y los textos de la Landing Page (problemas 12 a 16).
 
-Además, la versión publicada en Vercel todavía corresponde al Sprint 2, por lo que debe desplegarse nuevamente la rama `main` antes de las próximas sesiones de validación. Una vez corregidos los problemas de severidad 4 y 3, se recomienda repetir las tareas de la sección 5.3.1 con los mismos segmentos, para comprobar con usuarios reales que el ciclo de publicación, aceptación, entrega, pago y calificación se completa sin bloqueos.
+Durante la inspección de AV2, Vercel servía la versión del Sprint 2. El [registro de despliegue del Sprint 4](#5247-software-deployment-evidence-for-sprint-review) identifica la versión publicada al cierre de TB2. Una vez corregidos los problemas de severidad 4 y 3, se recomienda repetir las tareas de la sección 5.3.1 con los mismos segmentos, para comprobar con usuarios reales que el ciclo de publicación, aceptación, entrega, pago y calificación se completa sin bloqueos.
 
 
 
 ---
+
+En la comprobación posterior del Sprint 4, el transportista aceptó una carga tras la aprobación documental y la empresa confirmó la recepción. La [sección 5.2.4.5](#5245-execution-evidence-for-sprint-review) conserva la evidencia de esas dos tareas, identificadas como dificultades en la evaluación anterior.
 
 ## 5.4. Video About-the-Product
 
@@ -2256,7 +2306,7 @@ Como parte de la presentación y difusión del producto, el equipo de **CargoLin
 - **Shippers:** personas y empresas que necesitan transportar mercancías y buscan un transportista confiable sin contar con flota propia.
 - **Carriers:** transportistas independientes y pequeñas flotas que buscan cargas compatibles con su unidad para reducir los viajes en vacío.
 
-El video combina la explicación del problema que resuelve LoadMatch con un recorrido por la aplicación web, en el que se muestran la publicación de solicitudes de carga, la consulta de operaciones y el seguimiento del transporte.
+La demostración visual sigue a un transportista en la aplicación web. En el recorrido se distinguen la búsqueda de cargas, el detalle del flete, los viajes, el historial de servicios y el estado de los documentos.
 
 <div align="center">
 
@@ -2287,10 +2337,10 @@ El video combina la explicación del problema que resuelve LoadMatch con un reco
 
 **Problema y propuesta de valor.** El video parte de la dificultad que enfrentan las empresas y los emprendedores para encontrar transporte de carga confiable y de la capacidad ociosa de los transportistas que viajan sin carga. A partir de ello, presenta a LoadMatch como una plataforma que reúne en un solo lugar la oferta y la demanda de transporte.
 
-**Recorrido por la aplicación.** Mediante la demostración de las interfaces, se muestra cómo los usuarios acceden a las funcionalidades principales: registrar solicitudes de transporte, consultar sus cargas por estado y revisar la información de cada operación.
+**Recorrido por la aplicación.** En el recorrido se ve cómo el transportista consulta los fletes disponibles, abre una oferta para la ruta Lurín–Ica y revisa sus viajes. Después aparecen el historial de servicios, la licencia, el SOAT, la tarjeta de propiedad y la pantalla de inicio de sesión.
 
 **Beneficios.** El video destaca las ventajas de centralizar estos procesos en una única plataforma digital: menos tiempo para conseguir un transportista, información ordenada de cada servicio y una comunicación más clara entre empresas y transportistas.
 
 ### Relación con el desarrollo del producto
 
-El video complementa la Landing Page (sección 5.2) y las entrevistas de validación (sección 5.3), porque permite a un visitante comprender en pocos minutos qué ofrece LoadMatch antes de crear una cuenta. La edición disponible supera por aproximadamente ocho segundos el máximo de tres minutos. Para publicar la edición final, ajustar el metraje, verificar el testimonio de cada segmento en el corte final, actualizar las copias de Stream y YouTube e incorporar el reproductor en «Conoce LoadMatch». El 29/11 los reproductores de producto y equipo seguían comentados en el HTML de la landing. La evidencia de cierre es una captura de cada reproductor activo y, para el video de producto, la duración de la edición final. <https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/>
+La sección «Conoce LoadMatch» reproduce la misma edición de YouTube documentada en esta sección, junto al video del equipo. El [Anexo E](anexos.md#anexo-e-despliegue-de-la-landing-page) muestra ambos reproductores. La edición de producto dura 3:08, ocho segundos por encima del máximo de tres minutos del enunciado. La evidencia disponible no permite identificar una opinión de cada segmento dentro del video.

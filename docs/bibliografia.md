@@ -72,4 +72,4 @@ Trofimchik, J. (2025, 10 de diciembre). *Customer journey map overview*. UXPress
 
 typescript-eslint. (s. f.). *typescript-eslint documentation*. https://typescript-eslint.io/
 
-World Wide Web Consortium. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1*. W3C. https://www.w3.org/TR/WCAG21/
+World Wide Web Consortium. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1*. W3C. https://www.w3.org/TR/2018/REC-WCAG21-20180605/

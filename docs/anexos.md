@@ -124,6 +124,13 @@ https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/
 **Release v1.0.0:**  
 https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-landing-page/releases/tag/v1.0.0
 
+Al cierre de TB2, «Conoce LoadMatch» presenta [About the Product](https://www.youtube.com/watch?v=SqLulXvf-64) y [About the Team](https://www.youtube.com/watch?v=CdHa-KjOC9o).
+
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/landing-page/videos-publicados-tb2.png" alt="Dos reproductores publicados en la landing de LoadMatch" width="400"><br>
+  <em>Los dos reproductores aparecen con sus títulos y controles en la landing de GitHub Pages.</em>
+</p>
+
 ---
 
 ## Anexo F. Evidencias de colaboración
@@ -148,7 +155,7 @@ El equipo muestra la navegación de la landing del primer incremento. <https://u
 
 ### Sprint 2 · TB1
 
-El video muestra la navegación de la aplicación web al cierre del Sprint 2 y dura 4 min 38 s. <https://youtu.be/eCoQdmCrUJg>
+El video muestra la navegación de la aplicación web al cierre del Sprint 2 y dura 4 min 38 s. La copia disponible está en YouTube. <https://youtu.be/eCoQdmCrUJg>
 
 ![Reproductor de la demostración de la Web Application de Sprint 2](../assets/images/sprint2/Sprint2Video.png)
 
@@ -156,11 +163,11 @@ El video muestra la navegación de la aplicación web al cierre del Sprint 2 y d
 
 ### Sprint 3 · AV2
 
-La sección 5.2.3.5 reúne las capturas de ejecución. El Anexo I incluye la exposición AV2 (15:08). **Pendiente:** video de navegación específico de la Sprint Review 3 o tramo identificable de una grabación del recorrido. [Evidencias de ejecución del Sprint 3](chapter5.md#5235-execution-evidence-for-sprint-review)
+La empresa prepara una solicitud de carga, el transportista busca fletes y la empresa consulta el historial de la solicitud LR-0002. Las capturas de cada vista están en el [recorrido del Sprint 3, sección 5.2.3.5](chapter5.md#5235-execution-evidence-for-sprint-review).
 
 ### Sprint 4 · TB2
 
-La sección 5.2.4.5 contiene el recorrido de la revisión y la captura local de la campana. **Pendiente de incorporar:** URL del video de la Sprint Review 4, duración y minutos en que se ven el registro, los documentos, los incidentes, los avisos y el pago con calificación. [Recorrido del Sprint 4](chapter5.md#5245-execution-evidence-for-sprint-review)
+El [recorrido del Sprint 4, sección 5.2.4.5](chapter5.md#5245-execution-evidence-for-sprint-review) sigue la carga de escritorios de Lima a Ate desde la validación documental hasta el cierre. Muestra el reporte del accidente, el aviso urgente en la cuenta de la empresa, la confirmación de recepción y las vistas finales de ambos roles. La evidencia de navegación de esta entrega se presenta en capturas.
 
 ## Anexo H. Productos desplegados y configuración
 
@@ -172,8 +179,8 @@ La sección 5.2.4.5 contiene el recorrido de la revisión y la captura local de 
 | --- | --- |
 | Landing en GitHub Pages | <https://desarrollo-open-source-grupo-5.github.io/Loadmatch-landing-page/> |
 | Web Application en Vercel | <https://loadmatch-frontend-application.vercel.app/home> |
-| API simulada de Sprint 2 (JSON Server) | <https://loadmatch-api.onrender.com/api/v1> |
-| Configuración de Vercel en el corte histórico del frontend | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/blob/9756bacebe19bb5d317cb675d20a1e9304b0ef28/vercel.json> |
+| API simulada de Sprint 2 (JSON Server) | [Catálogo de vehículos del servicio de demostración](https://loadmatch-api.onrender.com/api/v1/vehicle-types) |
+| Configuración de Vercel en el corte histórico del frontend | <https://raw.githubusercontent.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/9756bacebe19bb5d317cb675d20a1e9304b0ef28/vercel.json> |
 | URL de la API en ese mismo corte | <https://github.com/Desarrollo-Open-Source-grupo-5/Loadmatch-frontend-application/blob/9756bacebe19bb5d317cb675d20a1e9304b0ef28/src/environments/environment.ts> |
 
 Las secciones 5.2.2.6 a 5.2.2.8 conservan la documentación, el despliegue y la colaboración de esa versión.
@@ -186,7 +193,7 @@ Las secciones 5.2.2.6 a 5.2.2.8 conservan la documentación, el despliegue y la 
 | Web Application | <https://loadmatch-frontend-application.vercel.app/home> | HTTP 200. La página de entrada permite elegir el perfil de empresa o de transportista. La captura está en el Anexo K.8. |
 | Web Services en Render | <https://loadmatch-backend-application.onrender.com/v3/api-docs> | HTTP 200. El servicio publicó el documento OpenAPI 3.1.0 de **LoadMatch Platform**, con 19 rutas distintas. Entre ellas figuran cargas, perfiles, vehículos y viajes. |
 
-El contrato público identifica su versión de API como `0.1.0`. En el corte consultado, las rutas de incidentes y notificaciones integradas en `develop` todavía no figuraban en ese contrato. La versión final de esos flujos podrá verificarse cuando aparezcan en el despliegue y se ejecuten desde la aplicación. La documentación interactiva del servicio está en <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html>.
+El 30/11/2026, el contrato de Render incluyó 28 rutas y mantuvo `0.1.0` en `info.version`. El [registro final de despliegue](chapter5.md#5247-software-deployment-evidence-for-sprint-review) muestra los commits de producción de Vercel y Render. La [revisión de servicios](chapter5.md#5246-services-documentation-evidence-for-sprint-review) enlaza las operaciones de incidentes, campana, pagos y calificaciones en Swagger.
 
 ## Anexo I. Videos de Exposiciones
 
@@ -201,29 +208,35 @@ Las grabaciones de CargoLink Labs se consultan en Microsoft Stream. La duración
 <tr>
 <td>AV1 · Exposición de CargoLink Labs</td>
 <td>20:30</td>
-<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQAfEOlBBaoRTpVHZdf8qcmaAUUAqAcKRFX6vd3R_sc80tA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=syuKLg">https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQAfEOlBBaoRTpVHZdf8qcmaAUUAqAcKRFX6vd3R_sc80tA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=syuKLg</a></td>
+<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQAfEOlBBaoRTpVHZdf8qcmaAUUAqAcKRFX6vd3R_sc80tA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=syuKLg">Ver exposición AV1 en Microsoft Stream</a></td>
 </tr>
 <tr>
 <td>TB1 · Exposición de CargoLink Labs</td>
 <td>17:04</td>
-<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDeunCZWVNqTYIoHAKr31CGATYYo5FOV5xr1hnlPSEzz9k?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=YCBq3F">https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDeunCZWVNqTYIoHAKr31CGATYYo5FOV5xr1hnlPSEzz9k?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=YCBq3F</a></td>
+<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQDeunCZWVNqTYIoHAKr31CGATYYo5FOV5xr1hnlPSEzz9k?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=YCBq3F">Ver exposición TB1 en Microsoft Stream</a></td>
 </tr>
 <tr>
 <td>AV2 · Exposición de CargoLink Labs</td>
 <td>15:08</td>
-<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQBSLVvUEL8cTaz80foEALAoAWnnFnYR93IRM7jMbgYfnuQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=pdebEh">https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQBSLVvUEL8cTaz80foEALAoAWnnFnYR93IRM7jMbgYfnuQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=pdebEh</a></td>
+<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQBSLVvUEL8cTaz80foEALAoAWnnFnYR93IRM7jMbgYfnuQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=pdebEh">Ver exposición AV2 en Microsoft Stream</a></td>
 </tr>
 <tr>
 <td>TB2 · Exposición final de CargoLink Labs</td>
-<td>Por confirmar</td>
-<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQBwAJhO-RiuTbh8oZR-hv5PAdgxtm8o1vORKnSm-KZFchg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=nHsTNT">https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQBwAJhO-RiuTbh8oZR-hv5PAdgxtm8o1vORKnSm-KZFchg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=nHsTNT</a></td>
+<td>21:52</td>
+<td><a href="https://upcedupe-my.sharepoint.com/:v:/g/personal/u201823468_upc_edu_pe/IQBwAJhO-RiuTbh8oZR-hv5PAdgxtm8o1vORKnSm-KZFchg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=nHsTNT">Ver exposición TB2 en Microsoft Stream</a></td>
 </tr>
 </tbody>
 </table>
 
-![Presentación de CargoLink Labs para TB1](../assets/images/sprint2/TB1Presentation.png)
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint2/TB1Presentation.png" alt="Presentación de CargoLink Labs para TB1" width="430"><br>
+  <em>Presentación de CargoLink Labs en la exposición de TB1.</em>
+</p>
 
-*Figura. Presentación de CargoLink Labs en la exposición de TB1.*
+<p align="center" style="break-inside: avoid;">
+  <img src="../assets/images/sprint4/exposicion-tb2.jpg" alt="Presentación de CargoLink Labs durante la exposición de TB2" width="430"><br>
+  <em>Exposición TB2 de CargoLink Labs. El archivo MP4 dura 21 min 52 s.</em>
+</p>
 
 ## Anexo J. Evidencias de Jira
 
@@ -356,7 +369,7 @@ Las dos primeras capturas corresponden a la demostración de la sección 5.2.2.5
 
 *Figura. El 29/11/2026 Swagger mostró el contrato de LoadMatch Platform publicado en Render. El Anexo H registra la comprobación del documento OpenAPI y su alcance.* <https://loadmatch-backend-application.onrender.com/swagger-ui/index.html>
 
-La [evidencia de despliegue del Sprint 4](chapter5.md#5247-software-deployment-evidence-for-sprint-review) identifica las ramas consultadas y el registro del proveedor que debe incorporarse cuando se publique la release final.
+La [evidencia de despliegue del Sprint 4](chapter5.md#5247-software-deployment-evidence-for-sprint-review) identifica los commits de la aplicación y la API publicados el 30/11. El [recorrido de ejecución](chapter5.md#5245-execution-evidence-for-sprint-review) muestra el resultado en las dos cuentas.
 
 ## Anexo L. GitHub Contributors de los productos y del informe
 
